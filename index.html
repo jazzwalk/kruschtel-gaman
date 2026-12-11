@@ -233,7 +233,7 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v3';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v4';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
@@ -461,7 +461,7 @@ function noren(){return `<header class="noren"><div class="mon" aria-hidden="tru
 function sayLine(s){if(s.ripe.length)return `Do isch was reif! ${s.ripe.length===1?'Ein Wunsch wartet':s.ripe.length+' Wünsche warten'} aufs Ausgraben.`;return TIPS[tipI%TIPS.length]}
 function vGarten(s){
  if(!S.wishes.length&&!S.seen)return noren()+`<div class="stack" style="margin-top:40px">
-<div class="say" style="grid-template-columns:96px 1fr"><div>${kuruSVG('happy')}</div><div class="bubble">Gude, ich bin Kurumi! Vom Ausmisten kennsch mich vielleicht. Jetzt pass ich auf, dass nix Neues reinkruschtelt.</div></div>
+<div class="say" style="grid-template-columns:96px 1fr"><div>${kuruSVG('happy')}</div><div class="bubble">Hallo zamme, ich bin Kurumi! Vom Ausmisten kennsch mich vielleicht. Jetzt pass ich auf, dass nix Neues reinkruschtelt.</div></div>
 <div class="card"><h3>So geht Gaman</h3><p class="soft" style="margin-top:6px">Jeder Wunsch wird als Nuss eingegraben und reift, je nach Preis ein paar Tage bis einen Monat. Danach schauen wir ihn gemeinsam an: kaufen, gebraucht holen oder loslassen. Was du loslässt, wächst zu einem Baum. Was du kaufst, braucht einen Platz, und dafür darf etwas Altes gehen.</p></div>
 <button class="btn" data-act="start">Ersten Wunsch eingraben</button><button class="btn line" data-act="samples">Mit Beispielen ausprobieren</button></div>`;
  const todo=s.wait.filter(w=>st(w)==='wait'&&!checkedToday(w)).slice(0,3);
