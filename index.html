@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kruschtel-Gaman">
+<meta name="theme-color" content="#2f4f86">
+<title>Kruschtel-Gaman</title>
+<meta name="claude:search" content="Kruschtel-Gaman ist eine verspielte Handy-App gegen Spontankäufe: Wünsche werden als Nüsse im Garten eingegraben und reifen eine Wartezeit lang, danach entscheidet man mit einem kurzen Check, ob man kauft, gebraucht kauft oder loslässt. Losgelassene Wünsche wachsen zu Bäumen, Neuanschaffungen brauchen einen Platz und einen Ausgleich (1 rein, 1 raus). Indigo und Washi-Papier, ein Eichhörnchen als Begleiter; eine Art Wunschliste, Kauf-Bremse und 30-Tage-Regel-Tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#f3ede2;--paper2:#e7dece;--sheet:#fbf8f2;--ink:#1f2a44;--soft:#5d6880;--hair:#d8d0c0;--ai:#2f4f86;--ai2:#24406f;--kaki:#e07b39;--matcha:#6f8a4a;--matchaD:#4f6b3a;--hanko:#b8392c;--sky1:#c6d4e6;--sky2:#f3ede2;--hill:#b4bfd2;--meadow:#cfd4a8;--bed:#dcc6a6;--soil:#a7774f;--soilD:#7d5636;--trunk:#7a5238;--grain:.06;--serif:"Young Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#121827;--paper2:#1d2539;--sheet:#1a2234;--ink:#ece6da;--soft:#a4adc0;--hair:#2e3a54;--ai:#22385f;--ai2:#1a2c4d;--kaki:#f0955a;--matcha:#86a35d;--matchaD:#5f7d46;--hanko:#e0675a;--sky1:#0d1322;--sky2:#26324e;--hill:#28344f;--meadow:#2b3a30;--bed:#3a2f27;--soil:#6b4a33;--soilD:#4a3324;--trunk:#5a3d2a;--grain:.1;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#121827;--paper2:#1d2539;--sheet:#1a2234;--ink:#ece6da;--soft:#a4adc0;--hair:#2e3a54;--ai:#22385f;--ai2:#1a2c4d;--kaki:#f0955a;--matcha:#86a35d;--matchaD:#5f7d46;--hanko:#e0675a;--sky1:#0d1322;--sky2:#26324e;--hill:#28344f;--meadow:#2b3a30;--bed:#3a2f27;--soil:#6b4a33;--soilD:#4a3324;--trunk:#5a3d2a;--grain:.1;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:0 env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--grain);z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.27 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.08}h2{font-size:28px}h3{font-size:20px}p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--kaki);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 20px 130px}
+.noren{position:relative;background:var(--ai);color:#f6f0e4;margin:0 -20px;padding:calc(22px + env(safe-area-inset-top,0)) 20px 20px}
+.noren h1{font-size:clamp(34px,10.5vw,50px);color:#f6f0e4;max-width:11ch}
+.noren p{opacity:.85;margin-top:8px;font-size:15px;max-width:28ch}
+.mon{position:absolute;right:20px;top:calc(22px + env(safe-area-inset-top,0));width:62px;height:62px;border-radius:50%;box-shadow:inset 0 0 0 2px #f6f0e4;display:grid;place-items:center;font:600 19px/1.05 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;writing-mode:vertical-rl;color:#f6f0e4}
+.flaps{position:absolute;left:0;right:0;bottom:-16px;display:flex;gap:7px;pointer-events:none}.flaps i{flex:1;height:16px;background:var(--ai);border-radius:0 0 3px 3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:calc(22px + env(safe-area-inset-top,0))}
+.title{font-size:clamp(36px,11vw,48px)}
+.kick{font-size:14px;color:var(--soft)}
+.stack>*+*{margin-top:20px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:14px 22px;font-weight:600;font-size:16px;background:var(--ai);color:#f6f0e4;cursor:pointer;min-height:52px;text-align:center;text-decoration:none}
+.btn.k{background:var(--kaki);color:#2a1a10}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.text{background:none;color:var(--soft);min-height:44px;padding:10px;text-decoration:underline;text-underline-offset:3px}
+.btn.sm{display:inline-block;width:auto;min-height:42px;padding:9px 16px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.soft{color:var(--soft)}.small{font-size:14px}
+</style>
+<style>
+.scene{margin:34px -6px 0;border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--hair);background:var(--sky2)}
+.scene svg{display:block;width:100%;height:auto}
+.md{cursor:pointer}.md .glow{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{opacity:.6}}
+.mlab{font:600 8px var(--sans);fill:var(--ink)}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.2s cubic-bezier(.3,1.6,.5,1)}@keyframes grow{from{transform:scale(0)}}
+.flake{animation:fall 6s linear infinite}@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(200px)}}
+.mascot{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}.mascot.hop{animation:hop .45s ease 2}
+@keyframes hop{30%{transform:translateY(-10px) scale(1.04,.96)}60%{transform:scale(1.05,.93)}}
+.mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mascot .tail{transform-box:view-box;transform-origin:62px 96px;animation:wag 3.2s ease-in-out infinite}@keyframes wag{50%{transform:rotate(-6deg)}}
+.say{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;margin-top:16px}
+.say svg{width:100%;height:auto;overflow:visible;display:block}
+.bubble{position:relative;background:var(--sheet);border-radius:18px;padding:12px 15px;font-size:15px;line-height:1.4;box-shadow:inset 0 0 0 1px var(--hair)}
+.bubble:before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;background:var(--sheet);transform:translateY(-50%) rotate(45deg);box-shadow:-1px 1px 0 0 var(--hair)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--hair)}
+.figs div{background:var(--sheet);padding:14px 12px}.figs b{display:block;font:400 26px/1 var(--serif);font-variant-numeric:tabular-nums}.figs span{font-size:13px;color:var(--soft)}
+.card{background:var(--sheet);border-radius:22px;padding:18px;box-shadow:inset 0 0 0 1px var(--hair)}
+.card.ripe{background:var(--kaki);color:#2a1a10;box-shadow:none}.card.ripe .btn{background:#2a1a10;color:#fbe9d8;margin-top:12px}
+.card h3+p{margin-top:4px}
+.lc{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--hair)}.lc:first-of-type{border-top:0}
+.nuts{display:flex;gap:2px}.nuts button{width:38px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:var(--hair)}
+.nuts button svg{width:22px;height:24px}.nuts button[aria-pressed=true]{color:var(--kaki)}
+.nm{display:inline-flex;gap:1px;vertical-align:-2px}.nm svg{width:11px;height:12px}
+</style>
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:0;border-radius:999px;padding:8px 14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair);cursor:pointer;font-size:14px;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--ai);color:#f6f0e4;box-shadow:none}
+.wl{list-style:none;margin:0;padding:0}
+.wrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);padding:14px 2px;cursor:pointer}
+.wl li:last-child .wrow{border-bottom:1px solid var(--hair)}
+.wrow b{font-weight:600;display:block;overflow-wrap:anywhere}.wrow small{display:block;color:var(--soft);font-size:13px}
+.ring{width:44px;height:44px}.ring svg{width:100%;height:100%;display:block}
+.bar{display:block;height:4px;border-radius:2px;background:var(--hair);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--matcha);border-radius:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--paper2);color:var(--soft);white-space:nowrap}
+.tag.let{background:var(--matcha);color:#f6f0e4}.tag.buy{background:var(--ai);color:#f6f0e4}.tag.alt{background:var(--kaki);color:#2a1a10}.tag.ripe{background:var(--kaki);color:#2a1a10}
+.empty{text-align:center;padding:26px 10px;color:var(--soft)}
+.neu{background:var(--sheet);border-radius:22px;padding:18px;box-shadow:inset 0 0 0 1px var(--hair);display:flex;flex-direction:column;gap:12px}
+.kv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;border-top:1px solid var(--hair);padding-top:10px}
+.kv>span{color:var(--soft);font-size:13px}
+.linkb{background:none;border:0;padding:4px 0;color:var(--ai);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;min-height:36px}
+:root[data-theme=dark] .linkb{color:#9fbdf0}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .linkb{color:#9fbdf0}}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;background:none;border:0;padding:4px 0;min-height:40px;text-align:left}
+.chk i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--soft);display:grid;place-items:center;flex:none}
+.chk[aria-pressed=true] i{background:var(--matcha);box-shadow:none}.chk i svg{width:18px;height:18px}
+</style>
+<style>
+.big{font:400 clamp(54px,17vw,80px)/.95 var(--serif);font-variant-numeric:tabular-nums;color:var(--ai)}
+:root[data-theme=dark] .big{color:#9fbdf0}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#9fbdf0}}
+.brows{display:flex;flex-direction:column;gap:10px}
+.br{display:grid;grid-template-columns:110px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:14px}
+.br .tr2{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--paper2)}.br .tr2 i{display:block;height:100%}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hanko{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hk{border:0;background:var(--sheet);border-radius:18px;padding:14px 8px;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 1px var(--hair)}
+.hk .s{width:62px;height:62px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:700 24px/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--hanko);box-shadow:inset 0 0 0 2.5px var(--hanko);transform:rotate(-8deg)}
+.hk .s.sq{border-radius:10px}.hk.off .s{color:var(--hair);box-shadow:inset 0 0 0 2px var(--hair);border:0;transform:none;outline:2px dashed var(--hair);outline-offset:-2px;box-shadow:none}
+.hk b{display:block;font-size:13px}.hk span{font-size:12px;color:var(--soft)}
+.panel{background:var(--sheet);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 0 1px var(--hair)}
+.fl{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:15px}
+.fl input,.panel input[type=number],textarea{border:0;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair);padding:12px;font-size:16px;font-weight:400;width:100%}
+textarea{min-height:110px;font:12px ui-monospace,monospace}
+.cb{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}.cb input{width:20px;height:20px;accent-color:var(--ai)}
+.hint{font-size:14px;color:var(--soft);border-left:3px solid var(--kaki);padding-left:10px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--hair);font-size:15px}
+.q .seg button{min-height:38px;padding:6px 12px}
+.verdict{background:var(--paper);border-radius:16px;padding:12px 14px;font-size:15px}
+</style>
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:14px 8px calc(12px + env(safe-area-inset-bottom,0));background:linear-gradient(transparent,var(--paper) 42%);z-index:5;pointer-events:none}
+.tabs div{display:flex;gap:2px;background:var(--ai);border-radius:999px;padding:5px;pointer-events:auto;box-shadow:0 10px 30px rgba(20,30,60,.3)}
+.tabs button{position:relative;border:0;background:none;color:#cfd8ea;border-radius:999px;padding:10px clamp(8px,2.6vw,14px);font-weight:600;font-size:clamp(12.5px,3.5vw,14px);cursor:pointer;min-height:44px;white-space:nowrap}
+.tabs button.on{background:#f6f0e4;color:#1f2a44}
+.tabs .dot{position:absolute;top:5px;right:4px;min-width:17px;height:17px;border-radius:9px;background:var(--kaki);color:#2a1a10;font-size:11px;line-height:17px;padding:0 4px}
+.modal{position:fixed;inset:0;background:rgba(15,22,40,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheetd{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--sheet);border-radius:28px 28px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;gap:16px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);font-size:22px;cursor:pointer;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;z-index:20;max-width:92vw;text-align:center}
+.leaf{position:fixed;top:-20px;width:14px;height:9px;border-radius:0 9px 0 9px;z-index:30;pointer-events:none;animation:drop 2.4s ease-in forwards}
+@keyframes drop{to{transform:translate(var(--dx),105vh) rotate(540deg)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<style>
+:root{--matchaL:#9db46b;--soilL:#c49a6c;--kura:#f6f1e6;--roof:#3d4558;--stone:#aaa69c;--stoneD:#8b877d;--bamboo:#b89b62;--snow:#eef0ee;--aiT:#2f4f86}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--matchaL:#a7c27a;--soilL:#8a6447;--kura:#cfc9bd;--roof:#1b2133;--stone:#5f6470;--stoneD:#4a4f5a;--bamboo:#8a7448;--snow:#c3cad3;--aiT:#9fbdf0}}
+:root[data-theme=dark]{--matchaL:#a7c27a;--soilL:#8a6447;--kura:#cfc9bd;--roof:#1b2133;--stone:#5f6470;--stoneD:#4a4f5a;--bamboo:#8a7448;--snow:#c3cad3;--aiT:#9fbdf0}
+.noren,.flaps i{background:var(--ai) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 20px}
+.noren h1{text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.mon{background:rgba(255,255,255,.06)}
+.scene{box-shadow:0 14px 30px -18px rgba(20,30,60,.45),inset 0 0 0 1px var(--hair)}
+.mlab{fill:#3a2a1e;font-size:7.5px}
+.speech{position:relative;margin-top:14px;background:var(--sheet);border-radius:20px;padding:12px 16px 13px;box-shadow:inset 0 0 0 1px var(--hair);font-size:15px;line-height:1.45}
+.speech:before{content:"";position:absolute;left:40px;top:-7px;width:14px;height:14px;background:var(--sheet);transform:rotate(45deg);box-shadow:-1px -1px 0 0 var(--hair)}
+.speech b{display:block;font:400 13px var(--serif);color:var(--kaki)}
+.figs .ic{width:26px;height:26px;display:block;margin-bottom:8px}.figs b{font-size:23px}
+.card.ripe{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--kaki),#d0652a)}.card.ripe h3,.card.ripe p{padding-right:78px}
+.card.ripe .deco{position:absolute;right:4px;top:4px;width:82px}
+.nuts button[aria-pressed=false]{color:var(--soft);opacity:.55}
+.nuts button[aria-pressed=false] svg>:first-child{fill:none;stroke:currentColor;stroke-width:1.3;stroke-dasharray:2.4 1.8}
+.nuts button[aria-pressed=false] svg>:not(:first-child),.nm svg.o>:not(:first-child){display:none}
+.nuts button[aria-pressed=true] svg{filter:drop-shadow(0 2px 2px rgba(120,60,20,.25))}
+.nm svg.o>:first-child{fill:none;stroke:var(--soft);stroke-width:1.8;opacity:.55}
+.wl{background:var(--sheet);border-radius:22px;padding:0 16px;box-shadow:inset 0 0 0 1px var(--hair)}
+.wl li:first-child .wrow{border-top:0}.wl li:last-child .wrow{border-bottom:0}
+.forest{display:block;width:100%;height:auto;margin-top:16px;border-radius:18px;background:linear-gradient(var(--sky1),var(--sky2))}
+.big{color:var(--aiT)}
+.hk .st{width:68px;height:68px;display:block;margin:0 auto 6px;transform:rotate(-7deg)}.hk.off .st{transform:none}
+.hk:nth-child(2n) .st{transform:rotate(5deg)}.hk.off:nth-child(2n) .st{transform:none}
+.card h3,.panel h3{position:relative;padding-left:14px}.card h3:before,.panel h3:before{content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;border-radius:50%;background:var(--hanko)}
+.card.ripe h3:before{background:#2a1a10}
+</style>
+<style>
+:root{--line:#4a3a3a;--btnS:#1a2d52;--kS:#a8501f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--line:#0a0e18;--btnS:#0c1628;--kS:#8a3f14}}
+:root[data-theme=dark]{--line:#0a0e18;--btnS:#0c1628;--kS:#8a3f14}
+.ol :is(path,circle,ellipse,rect):not(.no){stroke:var(--line);stroke-width:1px;stroke-linejoin:round}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}.tw.d2{animation-delay:-.7s}.tw.d3{animation-delay:-1.4s}
+@keyframes tw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.15);opacity:1}}
+.cloud{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{translate:10px 0}}
+.pop{transform-box:fill-box;transform-origin:30% 100%;animation:pop .35s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{from{transform:scale(0)}}
+.mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.btn{box-shadow:0 4px 0 var(--btnS);transition:transform .08s,box-shadow .08s}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btnS)}
+.btn.k{box-shadow:0 4px 0 var(--kS)}.btn.k:active{box-shadow:0 1px 0 var(--kS)}
+.btn.line{box-shadow:inset 0 0 0 2px var(--ink),0 4px 0 var(--hair)}.btn.line:active{box-shadow:inset 0 0 0 2px var(--ink),0 1px 0 var(--hair)}
+.btn.text{box-shadow:none}.card.ripe .btn{box-shadow:0 4px 0 #000a}
+.card,.panel,.neu,.wl,.figs{box-shadow:inset 0 0 0 1.5px var(--hair),0 4px 0 var(--hair)}.card.ripe{box-shadow:0 4px 0 var(--kS)}
+.scene{box-shadow:inset 0 0 0 2px var(--line),0 5px 0 var(--hair)}
+.speech{box-shadow:inset 0 0 0 2px var(--line);margin-top:18px;padding-top:16px}
+.speech:before{box-shadow:-2px -2px 0 0 var(--line);top:-7px}
+.speech b{position:absolute;left:14px;top:-12px;background:var(--kaki);color:#2a1a10;font:600 12px var(--sans);padding:2px 10px;border-radius:999px;box-shadow:0 0 0 2px var(--line)}
+.bubble{box-shadow:inset 0 0 0 2px var(--line)}.bubble:before{box-shadow:-2px 2px 0 0 var(--line)}
+.tabs button.on{animation:boing .35s cubic-bezier(.3,1.7,.5,1)}@keyframes boing{from{transform:scale(.85)}}
+.seg button[aria-pressed=true],.nuts button[aria-pressed=true]{animation:boing .3s cubic-bezier(.3,1.7,.5,1)}
+.cheer{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0));transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:8px;width:min(92vw,420px);animation:cheer .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.cheer.out{opacity:0;transform:translate(-50%,16px);transition:.35s}
+@keyframes cheer{from{transform:translate(-50%,40px) scale(.8);opacity:0}}
+.ch-k{width:84px;flex:none}.ch-k svg{width:100%;height:auto;display:block;overflow:visible}
+.ch-b{position:relative;background:var(--sheet);border-radius:20px;padding:10px 14px;box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line);flex:1}
+.ch-b:before{content:"";position:absolute;left:-7px;top:50%;width:13px;height:13px;background:var(--sheet);transform:translateY(-50%) rotate(45deg);box-shadow:-2px 2px 0 0 var(--line)}
+.ch-b b{display:block;font:400 22px/1.1 var(--serif);color:var(--kaki)}.ch-b span{font-size:14px}
+.noren:after{content:"✦";position:absolute;right:92px;top:calc(30px + env(safe-area-inset-top,0));color:#f6c66b;font-size:14px;animation:tw 2.4s ease-in-out infinite}
+</style>
+<style>
+.bud-g{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.jar{width:100%;height:auto;display:block}
+.bnum{font:400 30px/1.1 var(--serif);margin-top:4px}.bnum span{font:400 14px var(--sans);color:var(--soft)}
+.kq{margin:12px 0 10px;font-size:15px}.kq b{font-family:var(--serif);font-weight:400;color:var(--kaki)}
+.budin{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;border:0;font:inherit;color:inherit}
+.budin b{display:block;font:400 19px var(--serif)}.budin small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.bnote{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:var(--paper);border-radius:16px;padding:10px 12px;font-size:14.5px}
+.bnote.over{box-shadow:inset 0 0 0 2px var(--hanko)}.bnote.over b{color:var(--hanko)}
+.plinks{display:flex;flex-direction:column}
+.plink{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:11px 2px;border-top:1px solid var(--hair);text-decoration:none;font-weight:400}
+.plink:last-child{border-bottom:1px solid var(--hair)}.plink b{font-weight:600}.plink span{grid-column:1;color:var(--soft);font-size:13.5px}
+.plink i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper2);font-weight:700}
+.fl p,.fl .plink{font-weight:400}.bud .row>*{flex:1 1 auto;white-space:nowrap}
+.usd{background:var(--paper);border-radius:16px;padding:2px 14px}.usd summary{cursor:pointer;padding:12px 0;font-weight:600}
+</style>
+<style>
+.scanbtn{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;background:var(--ai);color:#f6f0e4;border-radius:20px;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 var(--btnS)}
+.scanbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btnS)}.scanbtn input{position:absolute;width:1px;height:1px;opacity:0}
+.scanbtn:focus-within{outline:2px solid var(--kaki);outline-offset:3px}
+.qri{width:48px;height:48px;border-radius:14px;background:#f6f0e4;color:#1f2a44;display:grid;place-items:center}.qri svg{width:28px;height:28px}
+.scanbtn b{display:block}.scanbtn small{display:block;opacity:.8;font-size:13.5px}
+.scanst{font-size:14px;background:var(--paper);border-radius:14px;padding:10px 12px}.scanst.ok{box-shadow:inset 0 0 0 2px var(--matcha)}.scanst.bad{box-shadow:inset 0 0 0 2px var(--hanko)}
+</style>
+<div class="app" id="app"><header class="noren"><div class="mon">我慢</div><p class="kick" style="color:#f6f0e4;opacity:.75">Gaman · geduldig bleiben</p><h1>Kruschtel-Gaman</h1><p>Pressiert's? Erst eingraben, dann entscheiden.</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header></div>
+<nav class="tabs" id="tabs"></nav>
+
+<script>
+{
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
+const now=()=>Date.now();
+const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
+const fdate=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>0?n:0};
+const CATS={kleid:'Kleidung',tech:'Technik',haus:'Haushalt',hobby:'Hobby',deko:'Deko',medien:'Bücher & Medien',spiel:'Spielzeug',sonst:'Sonstiges'};
+const WHYS={ersatz:'Ersatz für Kaputtes',besser:'Besser als meins',lust:'Einfach Lust',angebot:'Angebot / Rabatt',anlass:'Für einen Anlass'};
+const RULES={sanft:[[20,2],[100,5],[300,10],[1e9,21]],std:[[20,3],[100,7],[300,14],[1e9,30]],streng:[[20,7],[100,14],[300,30],[1e9,60]]};
+const RN={sanft:'Sanft',std:'Standard',streng:'Streng'};
+const QS=[{k:'have',q:'Hab ich schon etwas, das das kann?',good:'nein'},{k:'place',q:'Weiß ich genau, wo es wohnen wird?',good:'ja'},{k:'use',q:'Nutz ich es in den nächsten vier Wochen wirklich?',good:'ja'},{k:'full',q:'Würd ich auch den vollen Preis zahlen?',good:'ja'},{k:'alt',q:'Ginge leihen, tauschen oder gebraucht?',good:null}];
+const STAMPS=[
+ {k:'nin',c:'忍',n:'Ausdauer',d:'Den ersten Wunsch losgelassen',ok:s=>s.let.length>=1},
+ {k:'gaman',c:'我慢',n:'Gaman',d:'Fünf Wünsche losgelassen',ok:s=>s.let.length>=5,sq:1},
+ {k:'setsu',c:'節',n:'Sparsam',d:'100 € nicht ausgegeben',ok:s=>s.saved>=100},
+ {k:'ken',c:'倹',n:'Genügsam',d:'500 € nicht ausgegeben',ok:s=>s.saved>=500,sq:1},
+ {k:'sen',c:'選',n:'Gut gewählt',d:'Ein Kauf hat sich bewährt',ok:s=>s.hits>=1},
+ {k:'kin',c:'均',n:'Gleichgewicht',d:'Fünfmal „1 rein, 1 raus“ geschafft',ok:s=>s.outs>=5,sq:1}];
+const TIPS=[
+ 'Pressiert\'s? Was morgen noch wichtig isch, isch\'s übermorgen au noch.',
+ 'Warenkorb parken statt kaufen: reinlegen, Tab zumachen. Meistens isch der Wunsch am nächsten Tag kleiner.',
+ 'Ein Rabatt spart nur, wenn du\'s sowieso gekauft hättsch.',
+ 'Erst Platz, dann Kauf. Was keinen Wohnort hat, wird zu Kruschtel.',
+ 'Newsletter abbestellen: weniger Werbung, weniger Wünsche. Fang mit einem an.',
+ 'Leihen, tauschen, gebraucht: Nachbarn, Bibliothek, Kleinanzeigen. Au des lässt einen Teil-Baum wachsen.',
+ 'Mottainai heißt: nix verschwenden. Au kein Geld für Sachen, die bloß rumliegen.',
+ 'Gaman heißt nicht verzichten, sondern in Ruhe entscheiden.',
+ 'Frag dich: Was hab ich schon, das das au kann?',
+ 'Bei Kleidung: Passt\'s zu drei Teilen, die du schon hast?',
+ 'Ein Wunsch, den du vergisst, war keiner. Darum grab ich alles ein.',
+ 'Wünsch dir Erlebnisse statt Dinge. Ichi-go ichi-e: jeder Moment gibt\'s nur einmal.',
+ 'Kauf nicht, wenn du müde oder gefrustet bisch. Eingraben geht immer.',
+ 'Im Januar mal einen Kauf-Pause-Monat probieren? Nur Verbrauch und Ersatz.',
+ 'Auch „Schon jetzt loslassen“ lässt einen Baum wachsen.',
+ 'Was neu einzieht, darf was Altes ablösen. Des isch mein Lieblingstrick aus Kaizen.'];
+
+let S=load(),F=null,D=null,tipI=Math.floor(Math.random()*TIPS.length);
+function blank(){return{v:1,wishes:[],stamps:[],set:{wage:0,strict:'std',theme:'auto',budget:0,city:''},seen:false,tab:'garten',filt:'wait',lastTree:null}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v)return migrate(d)}catch(e){}return blank()}
+function migrate(d){const b=blank();d=Object.assign(b,d);d.set=Object.assign(blank().set,d.set||{});
+ d.wishes=(d.wishes||[]).map(w=>Object.assign({checks:[],outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,gift:false,link:'',why:'lust',cat:'sonst',urge:3,sample:false,place:''},w));d.stamps=d.stamps||[];return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const W=id=>S.wishes.find(w=>w.id===id);
+const waitFor=p=>{for(const[m,d]of RULES[S.set.strict]||RULES.std)if((p||0)<=m)return d;return 30};
+const st=w=>w.outcome||(now()>=w.due?'ripe':'wait');
+const daysLeft=w=>Math.max(0,Math.ceil((w.due-now())/DAY));
+const prog=w=>Math.max(0,Math.min(1,(now()-w.created)/Math.max(1,w.due-w.created)));
+const lastU=w=>w.checks.length?w.checks[w.checks.length-1].u:w.urge;
+const checkedToday=w=>dk(w.created)===dk(now())||w.checks.some(c=>dk(c.t)===dk(now()));
+const hours=p=>S.set.wage>0&&p>0?' · ≈ '+(p/S.set.wage).toFixed(1).replace('.',',')+' Std. Arbeit':'';
+const revDue=w=>w.decided+30*DAY;
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967295}
+
+function stats(){const ws=S.wishes,L=ws.filter(w=>w.outcome==='let'),B=ws.filter(w=>w.outcome==='buy'),A=ws.filter(w=>w.outcome==='alt');
+ const saved=L.reduce((a,w)=>a+(+w.price||0),0)+A.reduce((a,w)=>a+Math.max(0,(+w.price||0)-(+w.paid||0)),0);
+ const dec=L.length+B.length+A.length,rev=[...B,...A].filter(w=>w.review),hits=rev.filter(w=>w.review.v==='hit').length;
+ const dr=ws.filter(w=>w.checks.length).map(w=>w.urge-lastU(w));
+ return{let:L,buy:B,alt:A,saved,dec,quote:dec?Math.round(L.length/dec*100):null,hits,revN:rev.length,drop:dr.length?dr.reduce((a,b)=>a+b,0)/dr.length:null,
+  outs:[...B,...A].filter(w=>w.outDone).length,wait:ws.filter(w=>!w.outcome),ripe:ws.filter(w=>st(w)==='ripe'),
+  spent:[...B,...A].reduce((a,w)=>a+(+w.paid||0),0)}}
+
+const nutP='<path d="M12 2.5c-4.8 0-8.2 3.6-8.2 8.6 0 5.6 3.7 10.4 8.2 10.4s8.2-4.8 8.2-10.4c0-5-3.4-8.6-8.2-8.6z" fill="currentColor"/><path d="M12 3.5v17" stroke="rgba(0,0,0,.28)" stroke-width="1.3"/><path d="M7.2 8c1.6 1 1.6 3 0 4M16.8 8c-1.6 1-1.6 3 0 4M8.2 15c1.3.8 1.3 2.3.3 3M15.8 15c-1.3.8-1.3 2.3-.3 3" stroke="rgba(0,0,0,.2)" stroke-width="1.1" fill="none"/><ellipse cx="8.6" cy="7" rx="1.7" ry="2.6" fill="#fff" opacity=".3"/>';
+const nut=()=>`<svg viewBox="0 0 24 24" aria-hidden="true">${nutP}</svg>`;
+const nm=(n,c)=>`<span class="nm" aria-label="Lust ${n} von 5">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'':'o'}" style="color:${c||'var(--kaki)'}">${nutP}</svg>`).join('')}</span>`;
+const tick='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#f6f0e4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const star=(x,y,r,c,cl)=>`<path class="${cl||''}" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}"/>`;
+function kuru(mood){const L='stroke="#4a2a18" stroke-width="1.7" stroke-linejoin="round"',hap=mood==='happy';
+ const eye=cx=>`<ellipse cx="${cx}" cy="47" rx="5.6" ry="7.2" fill="#2a1712"/><ellipse cx="${cx}" cy="50.5" rx="4" ry="3.4" fill="#9a5a2e"/><circle cx="${cx-1.8}" cy="43.8" r="2.3" fill="#fff"/><circle cx="${cx+2}" cy="51" r="1.1" fill="#fff"/><path d="M${cx-6.2} 41.6q6.2-4.4 12.4 0" stroke="#2a1712" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ const blush=cx=>`<ellipse cx="${cx}" cy="57" rx="5.2" ry="3" fill="#f08a8a" opacity=".55"/><path d="M${cx-3} 55.6l-1.4 3M${cx} 55.6l-1.4 3M${cx+3} 55.6l-1.4 3" stroke="#e0606a" stroke-width="1" stroke-linecap="round" opacity=".75"/>`;
+ return `<g class="mascot" data-act="kuru">
+<g class="tail"><path d="M58 104C94 104 108 70 98 44 90 22 64 18 60 36c-2 12 12 16 14 27 2 14-9 26-16 33z" fill="#c4773f" ${L}/><path d="M72 30c12-1 20 9 20 20" stroke="#eab27a" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".85"/><path d="M85 66c-3 10-9 17-16 22" stroke="#a65c32" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+<ellipse cx="46" cy="88" rx="18" ry="18" fill="#b8693a" ${L}/><ellipse cx="46" cy="93" rx="11" ry="11.5" fill="#f6e1c4"/>
+<ellipse cx="38" cy="106" rx="7.5" ry="3.8" fill="#a65c32" ${L}/><ellipse cx="55" cy="106" rx="7.5" ry="3.8" fill="#a65c32" ${L}/>
+<path d="M26 67c-4 4-4 9 0 11h40c4-2 4-7 0-11" fill="#2f4f86" ${L}/><path d="M61 76l6 10-8-1z" fill="#2f4f86" ${L}/>
+<ellipse cx="46" cy="85" rx="7" ry="8" fill="#8a5a34" ${L}/><path d="M39.6 83q6.4-6 12.8 0" fill="#6d4426"/><ellipse cx="43.6" cy="81" rx="1.5" ry="2.2" fill="#fff" opacity=".45"/>
+<ellipse cx="38.5" cy="88" rx="4.4" ry="3.4" fill="#b8693a" ${L}/><ellipse cx="53.5" cy="88" rx="4.4" ry="3.4" fill="#b8693a" ${L}/>
+<path d="M24 30 21 6 41 21z" fill="#b8693a" ${L}/><path d="M27 25 25 13 35 21z" fill="#f2a99a"/><path d="M72 30 75 6 55 21z" fill="#b8693a" ${L}/><path d="M69 25 71 13 61 21z" fill="#f2a99a"/>
+<path d="M21 8 18-1 26 5z" fill="#8a4a26"/><path d="M75 8 78-1 70 5z" fill="#8a4a26"/>
+<path d="M22 50 15 55 23 57zM74 50 81 55 73 57z" fill="#b8693a" ${L}/>
+<ellipse cx="48" cy="44" rx="28" ry="25" fill="#b8693a" ${L}/><ellipse cx="48" cy="56" rx="13.5" ry="9.5" fill="#f6e1c4"/>
+<path d="M20.5 36Q48 25 75.5 36v6.5Q48 31.5 20.5 42.5z" fill="#fbf8f2" ${L}/><circle cx="48" cy="33" r="3.4" fill="#d23a2c"/><path d="M75 38 89 30 87 40zM75 40 86 47 77 45z" fill="#fbf8f2" ${L}/>
+${hap?'<path d="M31 49q6-7.5 12 0M53 49q6-7.5 12 0" stroke="#2a1712" stroke-width="2.8" fill="none" stroke-linecap="round"/>':`<g class="eye">${eye(37)}</g><g class="eye">${eye(59)}</g>`}
+${blush(28)}${blush(68)}
+<path d="M46 54.4h4l-2 2.2z" fill="#3a2420"/>
+${hap?'<path d="M43.5 58.4q4.5 6.5 9 0z" fill="#b8434a" stroke="#3a2420" stroke-width="1.2" stroke-linejoin="round"/>':'<path d="M44 58.4q2 2.6 4 0q2 2.6 4 0" stroke="#3a2420" stroke-width="1.4" fill="none" stroke-linecap="round"/>'}
+${hap?star(12,22,5,'#f6c66b','tw')+star(86,16,4,'#f6c66b','tw d2')+star(92,58,3,'#fff','tw d3'):''}</g>`}
+const IC={coin:'<svg class="ic" viewBox="0 0 26 26" aria-hidden="true"><ellipse cx="13" cy="20" rx="9" ry="3.4" style="fill:var(--kaki)" opacity=".5"/><ellipse cx="13" cy="15.5" rx="9" ry="3.4" style="fill:var(--kaki)" opacity=".75"/><ellipse cx="13" cy="11" rx="9" ry="3.4" style="fill:var(--kaki)"/><ellipse cx="13" cy="10.4" rx="5" ry="1.5" fill="#fff" opacity=".4"/></svg>',
+ tree:'<svg class="ic" viewBox="0 0 26 26" aria-hidden="true"><rect x="11.8" y="15" width="2.4" height="9" rx="1" style="fill:var(--trunk)"/><circle cx="8" cy="14" r="6" style="fill:var(--matchaD)"/><circle cx="18" cy="14" r="6" style="fill:var(--matchaD)"/><circle cx="13" cy="9" r="7.5" style="fill:var(--matcha)"/><circle cx="10.5" cy="6.5" r="2.5" style="fill:var(--matchaL)"/></svg>',
+ nut:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:#a86a35">'+nutP+'</svg>',
+ glow:'<svg class="deco" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#fff" opacity=".14"/><circle cx="40" cy="40" r="23" fill="#fff" opacity=".2"/><path d="M40 4v8M40 68v8M4 40h8M68 40h8M15 15l6 6M59 59l6 6M65 15l-6 6M15 65l6-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><g transform="translate(25 24) scale(1.25)" style="color:#7a4a26">'+nutP+'</g></svg>'};
+const kuruSVG=m=>`<svg viewBox="-4 -8 108 120" aria-label="Kurumi">${kuru(m)}</svg>`;
+
+function shade(o){return `<ellipse class="no" cx="0" cy="1" rx="${o}" ry="${(o*.28).toFixed(1)}" fill="#000" opacity=".13"/>`}
+function tree(o){const{x,y,sz,t,w,snow}=o,g=w.id===S.lastTree?'grow':'';let c='';
+ const sn=(cx,cy,rx)=>snow?`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${(rx*.38).toFixed(1)}" fill="#f7f4ee"/>`:'';
+ if(t===1){c=`<path d="M-1 0C-2-10 4-16 1-24S-4-36 0-44" style="stroke:var(--trunk);stroke-width:3.4;fill:none;stroke-linecap:round"/><path d="M0-22 9-26M0-33-9-36" style="stroke:var(--trunk);stroke-width:2;fill:none"/>`+
+  [[10,-27,10],[-10,-37,9],[1,-47,8]].map(([cx,cy,r])=>`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${(r*.55).toFixed(1)}" style="fill:var(--matchaD)"/><ellipse cx="${cx}" cy="${(cy-1.8).toFixed(1)}" rx="${(r*.78).toFixed(1)}" ry="${(r*.3).toFixed(1)}" style="fill:var(--matcha)"/>${sn(cx,(cy-r*.42).toFixed(1),(r*.72).toFixed(1))}`).join('')}
+ else{const col=t===2?['#c4512b','var(--kaki)','#f4ac66']:['var(--matchaD)','var(--matcha)','var(--matchaL)'];
+  c=`<path d="M-2.6 0-1.2-20h2.4L2.6 0z" style="fill:var(--trunk)"/><path d="M0-15 7-21M0-13-6-19" style="stroke:var(--trunk);stroke-width:1.6"/>
+<circle cx="-9" cy="-22" r="10" style="fill:${col[0]}"/><circle cx="10" cy="-23" r="10" style="fill:${col[0]}"/><circle cx="0" cy="-32" r="14" style="fill:${col[1]}"/><circle cx="-8" cy="-26" r="8" style="fill:${col[1]}"/><circle cx="-4" cy="-38" r="6" style="fill:${col[2]};opacity:.85"/><circle cx="7" cy="-30" r="4" style="fill:${col[2]};opacity:.6"/>${sn(0,-44,9)}${sn(-11,-30,5)}${sn(12,-31,5)}`}
+ return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sz.toFixed(2)})">${shade(14)}<g class="ol ${g}"><title>${esc(w.name)} – losgelassen</title>${c}</g></g>`}
+function mound(w,x,y){const p=prog(w),r=st(w)==='ripe',h=6+p*18,f=v=>v.toFixed(1);
+ return `<g class="md ol" data-act="open" data-id="${esc(w.id)}" transform="translate(${f(x)} ${y})"><title>${esc(w.name)}</title>
+<rect class="no" x="-18" y="-${f(h+22)}" width="36" height="${f(h+42)}" fill="transparent"/>
+<ellipse class="no" cx="0" cy="2" rx="17" ry="4.5" fill="#000" opacity=".13"/><path d="M-16 1Q-9-10 0-10T16 1z" style="fill:var(--soil)"/><path d="M-10-4q4-3 8-2" style="stroke:var(--soilL);stroke-width:1.4;fill:none;stroke-linecap:round"/><circle cx="7" cy="-3" r="1" style="fill:var(--soilD)"/><circle cx="-6" cy="-1" r=".9" style="fill:var(--soilD)"/>
+<path d="M0-8V-${f(h)}" style="stroke:var(--matcha);stroke-width:1.8;fill:none;stroke-linecap:round"/>
+<path d="M0-${f(h*.65)}q-7-1-9-8q7 0 9 8z" style="fill:var(--matcha)"/>${p>.4?`<path d="M0-${f(h*.85)}q7-1 9-8q-7 0-9 8z" style="fill:var(--matchaL)"/>`:''}
+${r?`<circle class="glow" cx="0" cy="-${f(h+6)}" r="12" style="fill:var(--kaki);opacity:.3"/><g transform="translate(-6 -${f(h+12)}) scale(.5)" style="color:#a86a35">${nutP}</g><g class="no">${star(-11,-(h+14),4,'#f6c66b','tw no')}${star(11,-(h+18),3,'#fff','tw d2 no')}${star(0,-(h+24),3,'#f6c66b','tw d3 no')}</g>`:''}
+<g transform="translate(0 12) rotate(-3)"><rect x="-16" y="-6" width="32" height="12" rx="2" style="fill:${r?'var(--kaki)':'#ead8b6'};stroke:#9a744d;stroke-width:.8"/><circle cx="-13" cy="0" r=".9" fill="#7a5238"/><circle cx="13" cy="0" r=".9" fill="#7a5238"/><text x="0" y="2.7" text-anchor="middle" class="mlab">${r?'reif!':daysLeft(w)+' Tg.'}</text></g></g>`}
+function kura(snow,night){return `<g class="ol" transform="translate(262 70)">
+<rect x="2" y="16" width="50" height="40" style="fill:var(--kura)"/><rect x="2" y="40" width="50" height="16" style="fill:var(--ai)"/>
+<path class="no" d="M2 46h50M2 52h50M9 40v16M17 40v16M25 40v16M33 40v16M41 40v16M49 40v16" stroke="#f3ede2" stroke-width=".7" opacity=".55"/>
+<path d="M-4 18 27 2 58 18z" style="fill:var(--roof)"/><path d="M-7 19h68" style="stroke:var(--roof);stroke-width:3;stroke-linecap:round"/>
+${snow?'<path d="M-3 17 27 1.5 57 17q-30-5-60 0z" fill="#f7f4ee"/>':''}
+<rect x="21" y="23" width="12" height="10" style="fill:var(--roof)"/>${night?'<rect x="22.5" y="24.5" width="9" height="7" fill="#ffcf7a" opacity=".9"/>':''}
+<circle cx="27" cy="10" r="3.2" fill="none" stroke="#f3ede2" stroke-width=".9"/></g>`}
+function fence(){let p='';for(let x=150;x<=250;x+=12.5)p+=`<rect x="${x}" y="103" width="2.4" height="18" rx="1" style="fill:var(--trunk)"/>`;
+ return `<g opacity=".85">${p}<path d="M147 107h107M147 114h107" style="stroke:var(--bamboo);stroke-width:2.2;stroke-linecap:round"/></g>`}
+function lantern(night,snow){return `<g class="ol" transform="translate(116 168)">${shade(10)}
+<rect x="-6" y="-5" width="12" height="5" rx="1" style="fill:var(--stone)"/><rect x="-2.5" y="-18" width="5" height="13" style="fill:var(--stoneD)"/><rect x="-7.5" y="-21" width="15" height="3.5" rx="1" style="fill:var(--stone)"/>
+<rect x="-5" y="-31" width="10" height="10" style="fill:var(--stoneD)"/><rect x="-3" y="-29" width="6" height="6" style="fill:${night?'#ffcf7a':'var(--paper)'}"/>
+${night?'<circle cx="0" cy="-26" r="16" fill="url(#glo)" opacity=".7"/>':''}
+<path d="M-12-31 0-39 12-31z" style="fill:var(--stone)"/><circle cx="0" cy="-41" r="2" style="fill:var(--stone)"/>${snow?'<path d="M-11-31.5 0-38.5 11-31.5q-11-2.5-22 0z" fill="#f7f4ee"/>':''}</g>`}
+function garden(){const s=stats(),d=new Date(),m=d.getMonth(),h=d.getHours(),snow=m===11||m<2,night=h>=19||h<6;
+ const trees=s.let.slice(-30).map(w=>({w,snow,x:128+hash(w.id)*130,y:122+hash(w.id+'y')*34,sz:.55+Math.min(.85,Math.log10((+w.price||5)+1)/2.8),t:Math.floor(hash(w.id+'t')*3)})).sort((a,b)=>a.y-b.y);
+ const wt=S.wishes.filter(w=>!w.outcome).sort((a,b)=>a.due-b.due).slice(0,6),n=wt.length;
+ const flakes=snow?Array.from({length:22},(_,i)=>`<circle class="flake" cx="${(hash('f'+i)*360).toFixed(0)}" cy="${(hash('g'+i)*20-20).toFixed(0)}" r="${(1+hash('r'+i)*1.4).toFixed(1)}" fill="#fff" opacity=".85" style="animation-delay:-${(hash('d'+i)*6).toFixed(1)}s;animation-duration:${(5+hash('s'+i)*4).toFixed(1)}s"/>`).join(''):'';
+ const stars=night?Array.from({length:16},(_,i)=>`<circle cx="${(hash('st'+i)*360).toFixed(0)}" cy="${(hash('sy'+i)*70).toFixed(0)}" r="${(.5+hash('sr'+i)).toFixed(1)}" fill="#fff" opacity="${(.35+hash('so'+i)*.5).toFixed(2)}"/>`).join(''):'';
+ const cloud=(x,y,k)=>`<g class="cloud" transform="translate(${x} ${y}) scale(${k})" opacity="${night?.1:.95}"><path d="M-26 4q-6-12 8-12q2-12 16-9q8-10 20-2q14-2 12 11q10 4 2 12z" fill="#fff" stroke="#c9d3e3" stroke-width="1.2" stroke-linejoin="round"/><path d="M-22 4q22 4 46 0" stroke="#dfe6f0" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+ return `<svg viewBox="0 0 360 220" role="img" aria-label="Gaman-Garten: ${n} eingegrabene Wünsche, ${s.let.length} Bäume">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<radialGradient id="glo"><stop offset="0" stop-color="#ffd7a1" stop-opacity=".95"/><stop offset="1" stop-color="#ffd7a1" stop-opacity="0"/></radialGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="${night?.05:.4}"/></linearGradient>
+<pattern id="dots" width="16" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" style="fill:var(--soilD)" opacity=".3"/><circle cx="11" cy="8" r=".8" style="fill:var(--soilD)" opacity=".25"/></pattern></defs>
+<rect width="360" height="220" fill="url(#sky)"/>${stars}
+${night?'<circle cx="300" cy="40" r="30" fill="url(#glo)" opacity=".3"/><circle cx="300" cy="40" r="12" fill="#f3ede2"/><circle cx="305" cy="36" r="11" style="fill:var(--sky1)"/>':'<circle cx="300" cy="44" r="38" fill="url(#glo)"/><circle cx="300" cy="44" r="14" style="fill:var(--kaki)"/>'}
+${cloud(70,42,1)}${cloud(196,26,.7)}${night?'':star(140,30,4,'#fff','tw')+star(236,58,3,'#fff','tw d2')+star(30,70,3,'#fff','tw d3')}${night?star(60,24,4,'#fff6d8','tw')+star(220,46,3,'#fff6d8','tw d2')+star(160,14,3,'#fff6d8','tw d3'):''}
+<path d="M0 98Q40 62 90 84T190 70T290 80T360 72V220H0z" style="fill:var(--hill)" opacity=".55"/>
+<path d="M0 110Q60 82 120 102T240 94T360 100V220H0z" style="fill:var(--hill)"/>
+<rect y="78" width="360" height="44" fill="url(#mist)"/>
+${kura(snow,night)}
+<path d="M0 124Q180 104 360 122V220H0z" style="fill:${snow?'var(--snow)':'var(--meadow)'}"/>
+${fence()}${trees.map(tree).join('')}${lantern(night,snow)}
+<ellipse cx="300" cy="150" rx="9" ry="3" style="fill:var(--stone)"/><ellipse cx="322" cy="160" rx="7" ry="2.6" style="fill:var(--stone)"/><ellipse cx="290" cy="166" rx="8" ry="2.8" style="fill:var(--stone)"/>
+<path d="M0 176Q180 164 360 176V220H0z" style="fill:var(--bed)"/><path d="M0 176Q180 164 360 176V220H0z" fill="url(#dots)"/><path d="M0 176Q180 164 360 176" style="stroke:var(--soilD);fill:none;opacity:.3"/>
+<g transform="translate(94 182) rotate(16)"><rect x="-1.5" y="-30" width="3" height="26" rx="1" style="fill:var(--trunk)"/><rect x="-4" y="-33" width="8" height="3" rx="1.5" style="fill:var(--trunk)"/><path d="M-6-6h12l-2 12q-4 3-8 0z" fill="#8c95a6"/></g>
+${wt.map((w,i)=>mound(w,140+(i+.5)*(212/Math.max(n,1)),190)).join('')}
+<g transform="translate(4 124) scale(.8)"><ellipse cx="46" cy="107" rx="28" ry="5" fill="#000" opacity=".14"/>${kuru(s.ripe.length||S.lastTree?'happy':'')}</g>
+${flakes}</svg>`}
+function forest(s){const L=s.let.slice(-24),n=L.length;if(!n)return '';const sp=Math.min(34,300/n);
+ return `<svg class="forest" viewBox="0 0 340 74" role="img" aria-label="${n} Bäume im Gaman-Wald"><path d="M0 62Q170 54 340 62V74H0z" style="fill:var(--meadow)"/>${L.map((w,i)=>tree({w,x:(340-n*sp)/2+i*sp+sp/2,y:64,sz:.62+hash(w.id)*.25,t:Math.floor(hash(w.id+'t')*3),snow:false})).join('')}</svg>`}
+function stampSVG(x,on){const col=on?'var(--hanko)':'var(--hair)',da=on?'':'stroke-dasharray:4 3;';
+ const sh=x.sq?`<rect x="6" y="6" width="52" height="52" rx="7" fill="none" style="stroke:${col};stroke-width:3.4;${da}"/>`:`<circle cx="32" cy="32" r="27" fill="none" style="stroke:${col};stroke-width:3.4;${da}"/>`;
+ const ff='font-family="Hiragino Mincho ProN,Yu Mincho,Noto Serif JP,serif" font-weight="700" text-anchor="middle"';
+ const tx=x.c.length>1?`<text x="32" y="30" font-size="20" ${ff}>${x.c[0]}</text><text x="32" y="51" font-size="20" ${ff}>${x.c[1]}</text>`:`<text x="32" y="42" font-size="28" ${ff}>${x.c}</text>`;
+ return `<svg class="st" viewBox="0 0 64 64" aria-hidden="true"><g ${on?'filter="url(#ink)"':''} style="fill:${col}">${sh}${tx}</g></svg>`}
+function usedLinks(w){const n=String(w.name||'').trim(),q=encodeURIComponent(n),c=w.cat,city=String(S.set.city||'').trim();
+ const L=[['Kleinanzeigen','Gebraucht aus der Nähe, oft zum Abholen',`https://www.kleinanzeigen.de/s-${n.split(/\s+/).map(encodeURIComponent).join('-')}/k0`,1],
+ ['eBay gebraucht','Der Filter „Gebraucht“ ist schon gesetzt',`https://www.ebay.de/sch/i.html?_nkw=${q}&LH_ItemCondition=3000`,1],
+ ['Vinted','Kleidung, Schuhe, Spielzeug, Bücher',`https://www.vinted.de/catalog?search_text=${q}`,['kleid','spiel','medien','deko'].includes(c)],
+ ['Back Market','Generalüberholte Technik mit Garantie',`https://www.backmarket.de/de-de/search?q=${q}`,c==='tech'],
+ ['rebuy','Geprüfte Technik, Bücher und Spiele',`https://www.rebuy.de/kaufen/suchen?q=${q}`,['tech','medien','spiel'].includes(c)],
+ ['medimops','Gebrauchte Bücher, Filme und Spiele','https://www.medimops.de/',c==='medien'],
+ ['nebenan.de','Bei Nachbarn leihen statt kaufen','https://nebenan.de/',['haus','hobby','tech','sonst','spiel'].includes(c)],
+ city?['Second Hand in '+city,'Läden und Sozialkaufhäuser auf der Karte',`https://www.google.com/maps/search/${encodeURIComponent('Second Hand '+city)}`,1]:null].filter(x=>x&&x[3]);
+ return `<div class="plinks">${L.map(([t,d,u])=>`<a class="plink" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span><i>↗</i></a>`).join('')}</div>${city?'':'<p class="small soft">Tipp: Unter „Mehr“ deine Stadt eintragen, dann zeig ich auch Second-Hand-Läden in der Nähe.</p>'}`}
+function monthSpent(){const d=new Date(),m=d.getMonth(),y=d.getFullYear();return S.wishes.filter(w=>(w.outcome==='buy'||w.outcome==='alt')&&w.decided&&new Date(w.decided).getMonth()===m&&new Date(w.decided).getFullYear()===y).reduce((a,w)=>a+(+w.paid||0),0)}
+function budgetInfo(){const b=+S.set.budget||0;if(!b)return null;const sp=monthSpent(),rest=b-sp,d=new Date(),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ return{b,sp,rest,left:last-d.getDate(),mon:d.toLocaleDateString('de-DE',{month:'long'}),f:Math.max(0,Math.min(1,rest/b))}}
+function budgetLine(bi){if(bi.rest<0)return `Des Nuss-Glas isch leer, ${eur(-bi.rest)} drüber. Kein Drama, im neuen Monat isch's wieder voll.`;
+ if(bi.f<.25)return `Nur noch ${eur(bi.rest)} im Glas für ${bi.left} ${bi.left===1?'Tag':'Tage'}. Jetzt heißt's Gaman!`;
+ if(bi.f<.6)return `Noch ${eur(bi.rest)} im ${bi.mon}. Gönn dir was, aber erst nach der Wartezeit.`;
+ return `Im ${bi.mon} hast du noch ${eur(bi.rest)} zum Gönnen. Des Glas isch gut gefüllt!`}
+function budNote(price){const bi=budgetInfo();if(!bi)return '';const a=bi.rest-(+price||0);
+ return `<p class="bnote${a<0?' over':''}">${jar(bi.f)}<span>${a<0?`Gönn-Budget: noch ${eur(Math.max(0,bi.rest))}. Der Kauf würde es um <b>${eur(-a)}</b> sprengen.`:`Gönn-Budget: noch ${eur(bi.rest)}, nach dem Kauf <b>${eur(a)}</b>.`}</span></p>`}
+function jar(f){const top=16,bot=66,lv=bot-(bot-top)*f;let nuts='';
+ for(let i=0;i<16;i++){const r=Math.floor(i/4),x=15+(i%4)*10+(r%2)*4,y=60-r*10;if(y-5>lv)nuts+=`<g transform="translate(${x-6} ${y-6.5}) scale(.5)" style="color:${i%3?'#a86a35':'#8a5a34'}">${nutP}</g>`}
+ return `<svg viewBox="0 0 60 72" class="jar" aria-hidden="true"><defs><clipPath id="jc${Math.round(f*100)}"><rect x="9" y="14" width="42" height="54" rx="11"/></clipPath></defs>
+<rect x="9" y="14" width="42" height="54" rx="11" style="fill:var(--paper)"/><g clip-path="url(#jc${Math.round(f*100)})"><rect y="${lv.toFixed(1)}" width="60" height="80" style="fill:var(--kaki);opacity:.22"/>${nuts}</g>
+<rect x="9" y="14" width="42" height="54" rx="11" fill="none" style="stroke:var(--line);stroke-width:2"/><rect x="12" y="5" width="36" height="11" rx="3.5" style="fill:var(--kaki);stroke:var(--line);stroke-width:2"/>
+<path d="M15.5 26v22" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".65"/><circle cx="15.5" cy="53" r="1.6" fill="#fff" opacity=".65"/></svg>`}
+function budCard(){const bi=budgetInfo();
+ if(!bi)return `<button class="card budin" data-act="budgetSet">${jar(.7)}<span><b>Gönn-Budget festlegen</b><small>Sag mir, wie viel du dir pro Monat gönnst. Ich sag dir dann, was noch im Glas isch.</small></span></button>`;
+ return `<div class="card bud"><div class="bud-g">${jar(bi.f)}<div><h3>Gönn-Budget ${esc(bi.mon)}</h3><p class="bnum">${eur(Math.max(0,bi.rest))}<span> von ${eur(bi.b)} übrig</span></p><span class="bar"><i style="width:${(bi.f*100).toFixed(0)}%;background:${bi.rest<0?'var(--hanko)':'var(--kaki)'}"></i></span></div></div>
+<p class="kq"><b>Kurumi:</b> ${esc(budgetLine(bi))}</p><div class="row"><button class="btn sm line" data-act="quick">Kauf nachtragen</button><button class="btn sm text" data-act="budgetSet">Budget ändern</button></div></div>`}
+function parseQR(t){t=String(t||'').trim();
+ if(/^V0;/.test(t)||t.includes('Kassenbeleg')){const f=t.split(';'),pd=f.find(x=>/^Beleg\^/.test(x));
+  if(pd){const parts=pd.split('^'),sum=(parts[1]||'').split('_').map(x=>parseFloat(x)||0).reduce((a,b)=>a+b,0);
+   const ts=f.find(x=>/^\d{4}-\d{2}-\d{2}T/.test(x));const dt=ts?Date.parse(ts):NaN;
+   return{kind:'bon',sum:Math.round(sum*100)/100,date:isFinite(dt)?dt:null}}}
+ if(/^https?:\/\//i.test(t))return{kind:'url',url:t};
+ if(/^\d{8,14}$/.test(t))return{kind:'ean',ean:t};
+ return{kind:'text',text:t.slice(0,120)}}
+let jsqrP=null;
+function loadJsQR(){if(window.jsQR)return Promise.resolve();if(jsqrP)return jsqrP;
+ jsqrP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';sc.onload=res;sc.onerror=()=>{jsqrP=null;rej()};document.head.appendChild(sc)});return jsqrP}
+async function decodeImage(file){const url=URL.createObjectURL(file);
+ try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  if('BarcodeDetector' in window){try{const bd=new BarcodeDetector({formats:['qr_code','ean_13','ean_8']});const r=await bd.detect(img);if(r.length)return r[0].rawValue}catch(e){}}
+  await loadJsQR();
+  for(const max of [1400,2400,900]){const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k);
+   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+   const r=window.jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'attemptBoth'});if(r&&r.data)return r.data}
+  return null}finally{URL.revokeObjectURL(url)}}
+async function onScan(file){const st2=$('#scanst');if(!file||!st2)return;st2.hidden=false;st2.className='scanst';st2.textContent='Kurumi schaut genau hin …';
+ let raw=null;try{raw=await decodeImage(file)}catch(e){st2.className='scanst bad';st2.textContent='Der QR-Leser konnte nicht geladen werden. Bist du online?';return}
+ if(!raw){st2.className='scanst bad';st2.textContent='Kein QR-Code gefunden. Fotografier ihn möglichst nah, gerade und scharf.';return}
+ const r=parseQR(raw);
+ if(r.kind==='bon'){$('#qp').value=String(r.sum).replace('.',',');F.date=r.date;st2.className='scanst ok';
+  st2.textContent=`Kassenbon erkannt: ${eur(r.sum)}${r.date?' vom '+fdate(r.date):''}. Der Bon verrät nur die Summe, wie das Ding heißt, schreibst du selbst dazu.`;$('#qn').focus()}
+ else if(r.kind==='url'){F.link=r.url;st2.className='scanst ok';st2.textContent='Link erkannt (z. B. digitaler Bon). Ich merk ihn mir beim Kauf, Preis bitte selbst eintragen.'}
+ else if(r.kind==='ean'){st2.className='scanst ok';st2.textContent=`Strichcode ${r.ean} erkannt. Ohne Internet-Datenbank kenn ich den Namen nicht, trag ihn bitte ein.`}
+ else{st2.className='scanst';st2.textContent='QR-Code gelesen, aber kein Kassenbon: „'+r.text+'“'}}
+function render(){const s=stats(),t=S.tab;
+ const v={garten:vGarten,wuensche:vWuensche,neu:vNeu,bilanz:vBilanz,mehr:vMehr}[t]||vGarten;
+ $('#app').innerHTML=v(s);
+ const neuDue=[...s.buy,...s.alt].filter(w=>!w.review&&now()>=revDue(w)).length;
+ const tb=[['garten','Garten'],['wuensche','Wünsche',s.ripe.length],['neu','Neu da',neuDue],['bilanz','Bilanz'],['mehr','Mehr']];
+ $('#tabs').innerHTML='<div role="tablist">'+tb.map(([k,l,c])=>`<button role="tab" data-act="tab" data-v="${k}" class="${t===k?'on':''}" aria-selected="${t===k}">${l}${c?`<span class="dot">${c}</span>`:''}</button>`).join('')+'</div>';
+ if(S.lastTree){S.lastTree=null;save()}
+ applyTheme()}
+function noren(){return `<header class="noren"><div class="mon" aria-hidden="true">我慢</div><p class="kick" style="color:#f6f0e4;opacity:.75">Gaman · geduldig bleiben</p><h1>Kruschtel-Gaman</h1><p>Pressiert's? Erst eingraben, dann entscheiden.</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header>`}
+function sayLine(s){if(s.ripe.length)return `Do isch was reif! ${s.ripe.length===1?'Ein Wunsch wartet':s.ripe.length+' Wünsche warten'} aufs Ausgraben.`;return TIPS[tipI%TIPS.length]}
+function vGarten(s){
+ if(!S.wishes.length&&!S.seen)return noren()+`<div class="stack" style="margin-top:40px">
+<div class="say" style="grid-template-columns:96px 1fr"><div>${kuruSVG('happy')}</div><div class="bubble">Gude, ich bin Kurumi! Vom Ausmisten kennsch mich vielleicht. Jetzt pass ich auf, dass nix Neues reinkruschtelt.</div></div>
+<div class="card"><h3>So geht Gaman</h3><p class="soft" style="margin-top:6px">Jeder Wunsch wird als Nuss eingegraben und reift, je nach Preis ein paar Tage bis einen Monat. Danach schauen wir ihn gemeinsam an: kaufen, gebraucht holen oder loslassen. Was du loslässt, wächst zu einem Baum. Was du kaufst, braucht einen Platz, und dafür darf was Altes gehen.</p></div>
+<button class="btn" data-act="start">Ersten Wunsch eingraben</button><button class="btn line" data-act="samples">Mit Beispielen ausprobieren</button></div>`;
+ const todo=s.wait.filter(w=>st(w)==='wait'&&!checkedToday(w)).slice(0,3);
+ return noren()+`<div class="scene">${garden()}</div>
+<div class="speech"><b>Kurumi</b><span id="tip">${esc(sayLine(s))}</span></div>
+<div class="stack" style="margin-top:20px">
+<div class="figs"><div>${IC.coin}<b>${eur(s.saved)}</b><span>nicht ausgegeben</span></div><div>${IC.tree}<b>${s.let.length}</b><span>${s.let.length===1?'Baum':'Bäume'} im Garten</span></div><div>${IC.nut}<b>${s.wait.length}</b><span>eingegraben</span></div></div>
+${budCard()}
+${s.ripe.length?`<div class="card ripe">${IC.glow}<h3>Reif zum Ausgraben</h3><p>${s.ripe.map(w=>esc(w.name)).join(', ')}</p><button class="btn" data-act="decide" data-id="${esc(s.ripe[0].id)}">${esc(s.ripe[0].name)} anschauen</button></div>`:''}
+${todo.length?`<div class="card"><h3>Wie groß ist die Lust heute?</h3><p class="soft small">Ein Tipp pro Wunsch. So siehst du, ob der Wunsch hält oder verfliegt.</p><div style="margin-top:8px">${todo.map(w=>`<div class="lc"><span><b style="font-weight:600">${esc(w.name)}</b><br><span class="soft small">am Anfang ${nm(w.urge)}</span></span><div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-label="${n} von 5" aria-pressed="false">${nut()}</button>`).join('')}</div></div>`).join('')}</div></div>`:''}
+<button class="btn k" data-act="add">Wunsch eingraben</button></div>`}
+
+function ring(w){const p=prog(w),r=st(w),c=2*Math.PI*18;
+ const col=r==='let'?'var(--matcha)':r==='buy'?'var(--ai)':r==='alt'||r==='ripe'?'var(--kaki)':'var(--matcha)',f=r==='wait'?p:1;
+ return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" style="stroke:var(--hair)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" style="stroke:${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/><g transform="translate(14 13) scale(.66)" style="color:${r==='wait'?'var(--soil)':col}">${nutP}</g></svg>`}
+const OUT={let:'Losgelassen',buy:'Gekauft',alt:'Gebraucht / geliehen'};
+function vWuensche(s){const f=S.filt,ws=S.wishes.filter(w=>f==='done'?w.outcome:f==='ripe'?st(w)==='ripe':st(w)==='wait').sort((a,b)=>f==='done'?b.decided-a.decided:a.due-b.due);
+ const c={wait:s.wait.length-s.ripe.length,ripe:s.ripe.length,done:s.dec};
+ return `<div class="top"><h1 class="title">Wünsche</h1><button class="linkb" data-act="list">Wunschzettel</button></div>
+<div class="stack" style="margin-top:16px"><div class="seg">${[['wait','Wartet'],['ripe','Reif'],['done','Entschieden']].map(([k,l])=>`<button data-act="filt" data-v="${k}" aria-pressed="${f===k}">${l} · ${c[k]}</button>`).join('')}</div>
+${ws.length?`<ul class="wl">${ws.map(w=>`<li><button class="wrow" data-act="open" data-id="${esc(w.id)}"><span class="ring">${ring(w)}</span><span><b>${esc(w.name)}</b><small>${eur(w.price)} · ${CATS[w.cat]||''}${w.sample?' · Beispiel':''}</small>${st(w)==='wait'?`<span class="bar"><i style="width:${(prog(w)*100).toFixed(0)}%"></i></span>`:''}</span><span>${w.outcome?`<span class="tag ${w.outcome}">${OUT[w.outcome]}</span>`:st(w)==='ripe'?'<span class="tag ripe">reif</span>':`<span class="tag">noch ${daysLeft(w)} Tg.</span>`}</span></button></li>`).join('')}</ul>`
+ :`<p class="empty">${f==='wait'?'Grad nix eingegraben. Fein!':f==='ripe'?'Noch nix reif. Gaman!':'Noch nix entschieden.'}</p>`}
+<button class="btn k" data-act="add">Wunsch eingraben</button></div>`}
+
+function vNeu(s){const ws=[...s.buy,...s.alt].sort((a,b)=>b.decided-a.decided);
+ return `<div class="top"><h1 class="title">Neu da</h1></div><p class="soft" style="margin-top:8px">Was neu einzieht, braucht einen festen Platz. Und dafür darf etwas Altes gehen: 1 rein, 1 raus.</p>
+<div class="stack" style="margin-top:20px">${ws.length?ws.map(w=>{const rd=now()>=revDue(w),dl=Math.ceil((revDue(w)-now())/DAY);
+ return `<article class="neu"><div class="sh-h"><div><h3>${esc(w.name)}</h3><p class="soft small">${w.outcome==='alt'?'Gebraucht / geliehen':'Gekauft'} am ${fdate(w.decided)} · ${eur(w.paid)}${w.sample?' · Beispiel':''}</p></div><button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Ändern</button></div>
+<div class="kv"><span>Wohnt</span>${w.home?`<b style="font-weight:600">${esc(w.home)}</b>`:`<button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Platz festlegen</button>`}</div>
+<div class="kv"><span>Dafür geht</span>${w.outNone?'<span class="soft">nix – Ersatz oder Verbrauch</span>':w.out?`<button class="chk" data-act="outDone" data-id="${esc(w.id)}" aria-pressed="${w.outDone}"><i>${w.outDone?tick:''}</i><span>${esc(w.out)}${w.outDone?' – isch furt':' – noch da'}</span></button>`:`<button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Was geht dafür?</button>`}</div>
+<div class="kv"><span>Bewährt?</span>${w.review?(w.review.v==='hit'?'<b style="font-weight:600;color:var(--matcha)">Ja, wird genutzt</b>':`<span>Eher nicht. <a class="linkb" href="https://jazzwalk.github.io/kruschtel-kaizen/" target="_blank" rel="noopener">Ab zu Kaizen auf die Abgabe-Liste</a></span>`)
+ :rd?`<div class="row"><button class="btn sm" data-act="rev" data-v="hit" data-id="${esc(w.id)}">Ja, nutz ich</button><button class="btn sm line" data-act="rev" data-v="miss" data-id="${esc(w.id)}">Eher nicht</button></div>`:`<span class="soft">Check in ${dl} ${dl===1?'Tag':'Tagen'}</span>`}</div></article>`}).join('')
+ :`<p class="empty">Noch nix eingezogen. Was du nach der Wartezeit kaufst, landet hier.</p>`}</div>`}
+
+function vBilanz(s){const cats=Object.keys(CATS).map(k=>{const L=s.let.filter(w=>w.cat===k).length,B=[...s.buy,...s.alt].filter(w=>w.cat===k).length;return{k,L,B,t:L+B}}).filter(x=>x.t);const mx=Math.max(1,...cats.map(x=>x.t));
+ return `<div class="top"><h1 class="title">Bilanz</h1></div>
+<div class="stack" style="margin-top:16px"><div><div class="big">${eur(s.saved)}</div><p class="soft" style="margin-top:6px">nicht ausgegeben, weil du gewartet hast${s.spent?` · ${eur(s.spent)} bewusst ausgegeben`:''}${budgetInfo()?` · im ${budgetInfo().mon} ${eur(budgetInfo().sp)} von ${eur(budgetInfo().b)} Gönn-Budget`:''}</p>${forest(s)}</div>
+<div class="figs"><div><b>${s.quote==null?'–':s.quote+' %'}</b><span>losgelassen</span></div><div><b>${s.drop==null?'–':(s.drop>0?'−':'')+Math.abs(s.drop).toFixed(1).replace('.',',')}</b><span>Nüsse Lust verflogen (Ø)</span></div><div><b>${s.revN?s.hits+'/'+s.revN:'–'}</b><span>Käufe bewährt</span></div></div>
+${cats.length?`<div class="card"><h3>Was du loslässt, was du kaufst</h3><div class="legend" style="margin:8px 0 12px"><span><i style="background:var(--matcha)"></i>losgelassen</span><span><i style="background:var(--ai)"></i>gekauft</span></div><div class="brows">${cats.map(x=>`<div class="br"><span>${CATS[x.k]}</span><span class="tr2" style="width:${(x.t/mx*100).toFixed(0)}%"><i style="width:${(x.L/x.t*100).toFixed(0)}%;background:var(--matcha)"></i><i style="width:${(x.B/x.t*100).toFixed(0)}%;background:var(--ai)"></i></span><span class="soft">${x.L}/${x.t}</span></div>`).join('')}</div></div>`:''}
+<div><h2>Hanko-Heft</h2><p class="soft small" style="margin:4px 0 12px">Stempel für Geduld. Tippen erklärt sie.</p><div class="hanko">${STAMPS.map(x=>{const on=S.stamps.find(y=>y.k===x.k);return `<button class="hk${on?'':' off'}" data-act="stamp" data-k="${x.k}">${stampSVG(x,!!on)}<b>${x.n}</b><span>${on?fdate(on.t):'offen'}</span></button>`}).join('')}</div></div>
+<div class="say"><div>${kuruSVG(s.let.length?'happy':'')}</div><div class="bubble">${s.let.length?`${s.let.length} ${s.let.length===1?'Baum wächst':'Bäume wachsen'} in deinem Garten. Jeder isch ein Ding, des nie Kruschtel wird.`:'Noch kein Baum. Der erste losgelassene Wunsch pflanzt einen.'}</div></div></div>`}
+
+function vMehr(){const r=RULES[S.set.strict];
+ return `<div class="top"><h1 class="title">Mehr</h1><span class="kick">Version ${APP_VERSION}</span></div><div class="stack" style="margin-top:16px">
+<div class="panel"><h3>Wartezeit</h3><div class="seg">${Object.keys(RULES).map(k=>`<button data-act="strict" data-v="${k}" aria-pressed="${S.set.strict===k}">${RN[k]}</button>`).join('')}</div>
+<p class="soft small">Bis 20 € ${r[0][1]} Tage · bis 100 € ${r[1][1]} · bis 300 € ${r[2][1]} · darüber ${r[3][1]} Tage. Gilt für neue Wünsche; beim Eingraben kannst du sie einzeln ändern.</p></div>
+<div class="panel"><h3>Gönn-Budget</h3><p class="soft small">${S.set.budget?`${eur(S.set.budget)} pro Monat. Diesen Monat ausgegeben: ${eur(monthSpent())}.`:'Noch kein Budget festgelegt.'}</p><button class="btn line" data-act="budgetSet">${S.set.budget?'Budget ändern':'Budget festlegen'}</button></div>
+<div class="panel"><h3>Second Hand in der Nähe</h3><label class="fl" style="font-weight:400">Deine Stadt oder PLZ<input type="text" id="city" maxlength="40" value="${esc(S.set.city)}" placeholder="z. B. Karlsruhe"></label><p class="soft small">Dann zeig ich beim Gebraucht-Kauf auch Läden und Sozialkaufhäuser auf der Karte.</p></div>
+<div class="panel"><h3>Preis in Arbeitsstunden</h3><label class="fl" style="font-weight:400">Netto-Stundenlohn in € (bleibt nur auf diesem Gerät)<input type="number" inputmode="decimal" min="0" step="0.5" id="wage" value="${S.set.wage||''}" placeholder="z. B. 22"></label><p class="soft small">Dann zeig ich bei jedem Wunsch, wie viele Stunden Arbeit er kostet.</p></div>
+<div class="panel"><h3>Erscheinungsbild</h3><div class="seg">${[['auto','Automatisch'],['light','Hell'],['dark','Dunkel']].map(([k,l])=>`<button data-act="theme" data-v="${k}" aria-pressed="${S.set.theme===k}">${l}</button>`).join('')}</div></div>
+<div class="panel"><h3>Zusammen mit Kruschtel-Kaizen</h3><p class="soft small">Kaizen bringt Kram raus, Gaman passt auf, was reinkommt. Fehlkäufe und „1 rein, 1 raus“ landen am besten auf Kaizens Abgabe-Liste.</p><a class="btn line" href="https://jazzwalk.github.io/kruschtel-kaizen/" target="_blank" rel="noopener">Kruschtel-Kaizen öffnen</a></div>
+<div class="panel"><h3>Sicherung</h3><p class="soft small">Dein Stand liegt nur in diesem Browser. Kopier ihn ab und zu weg.</p><button class="btn line" data-act="copyBak">Sicherung kopieren</button><textarea id="imp" placeholder="Sicherung hier einfügen …"></textarea><button class="btn line" data-act="imp">Sicherung laden</button></div>
+${S.wishes.some(w=>w.sample)?'<button class="btn line" data-act="samplesOff">Beispiele entfernen</button>':''}
+<button class="btn text" data-act="reset">Alles neu starten</button></div>`}
+
+function sheet(h){closeSheet(true);const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="sheetd" role="dialog" aria-modal="true">'+h+'</div>';m.addEventListener('click',e=>{if(e.target===m)closeSheet()});document.body.appendChild(m);document.body.style.overflow='hidden'}
+function closeSheet(keep){document.querySelectorAll('.modal').forEach(m=>m.remove());document.body.style.overflow='';if(!keep){F=null;D=null}}
+const sb=()=>$('.sheetd');
+const shead=t=>`<div class="sh-h"><h2>${t}</h2><button class="x" data-act="close" aria-label="Schließen">×</button></div>`;
+function cheer(big,t,mood){document.querySelectorAll('.cheer').forEach(x=>x.remove());const d=document.createElement('div');d.className='cheer';d.setAttribute('role','status');
+ d.innerHTML=`<div class="ch-k">${kuruSVG(mood||'happy')}</div><div class="ch-b"><b>${esc(big)}</b><span>${esc(t)}</span></div>`;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3000)}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function leaves(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#6f8a4a','#e07b39','#86a35d','#c4773f'];for(let i=0;i<16;i++){const l=document.createElement('i');l.className='leaf';l.style.left=(Math.random()*100)+'vw';l.style.background=cs[i%4];l.style.animationDelay=(Math.random()*.6)+'s';l.style.setProperty('--dx',(Math.random()*120-60)+'px');document.body.appendChild(l);setTimeout(()=>l.remove(),3200)}}
+function applyTheme(){const t=S.set.theme;if(t==='auto'){if(S._t){delete document.documentElement.dataset.theme;S._t=0}}else{document.documentElement.dataset.theme=t;S._t=1}}
+
+function waitChips(){const sug=waitFor(num(F.price)),sel=F.wait??sug,opts=[...new Set([sug,3,7,14,30,60])].sort((a,b)=>a-b);
+ return `<div class="seg" data-group="wait">${opts.map(d=>`<button data-act="f" data-k="wait" data-v="${d}" aria-pressed="${sel===d}">${d} Tage${d===sug?' (Vorschlag)':''}</button>`).join('')}</div>`}
+function hintText(){const d=F.wait??waitFor(num(F.price));
+ if(F.why==='angebot')return 'Ein Rabatt spart nur, wenn du\'s sowieso gekauft hättsch. Wart\'s ab, Angebote kommen wieder.';
+ if(F.why==='ersatz')return 'Ersatz für Kaputtes? Dann darfsch im Notfall früher ausgraben.';
+ if(!String(F.place).trim())return 'Überleg dir, wo\'s wohnen soll. Ohne Platz zieht nix ein.';
+ if(F.urge>=5)return 'Fünf Nüsse? Grad dann lohnt sich\'s Warten.';
+ return `Ich grab's ein. In ${d} Tagen schauen wir's zamme an.`}
+function addHTML(){return shead('Wunsch eingraben')+`
+<label class="fl">Was wünschst du dir?<input type="text" data-f="name" maxlength="80" placeholder="z. B. Neue Kopfhörer" value="${esc(F.name)}"></label>
+<label class="fl">Ungefährer Preis in €<input type="text" inputmode="decimal" data-f="price" placeholder="0" value="${esc(F.price)}"></label>
+<div class="fl">Was für ein Ding?<div class="seg" data-group="cat">${Object.entries(CATS).map(([k,v])=>`<button data-act="f" data-k="cat" data-v="${k}" aria-pressed="${F.cat===k}">${v}</button>`).join('')}</div></div>
+<div class="fl">Warum gerade jetzt?<div class="seg" data-group="why">${Object.entries(WHYS).map(([k,v])=>`<button data-act="f" data-k="why" data-v="${k}" aria-pressed="${F.why===k}">${v}</button>`).join('')}</div></div>
+<label class="fl">Wo würde es wohnen?<input type="text" data-f="place" maxlength="60" placeholder="z. B. Regal im Flur" value="${esc(F.place)}"></label>
+<div class="fl">Wie groß ist die Lust?<div class="nuts" data-group="urge">${[1,2,3,4,5].map(n=>`<button data-act="f" data-k="urge" data-v="${n}" aria-pressed="${F.urge>=n}" aria-label="${n} von 5">${nut()}</button>`).join('')}</div></div>
+<div class="fl">Wartezeit<div id="waitc">${waitChips()}</div></div>
+<label class="fl">Link (optional)<input type="url" data-f="link" placeholder="https://" value="${esc(F.link)}"></label>
+<label class="cb"><input type="checkbox" data-f="gift" ${F.gift?'checked':''}> Darf auf den Wunschzettel zum Verschenken</label>
+<p class="hint" id="hint">${esc(hintText())}</p>
+<button class="btn k" data-act="addSave">Eingraben</button>`}
+
+function wishHead(w){const days=Math.max(0,Math.round((now()-w.created)/DAY));
+ return `<p class="soft">${eur(w.price)}${hours(+w.price)} · ${CATS[w.cat]||''} · ${WHYS[w.why]||''}</p><p class="small soft">Eingegraben am ${fdate(w.created)} (vor ${days} ${days===1?'Tag':'Tagen'})${w.place?' · soll wohnen: '+esc(w.place):''}</p>${w.link&&/^https?:\/\//.test(w.link)?`<a class="linkb" href="${esc(w.link)}" target="_blank" rel="noopener">Link öffnen</a>`:''}`}
+function urgeHist(w){const pts=[{u:w.urge,t:w.created},...w.checks];
+ return `<div><p class="small soft" style="margin-bottom:6px">Lust im Verlauf</p><div style="display:flex;gap:4px;align-items:flex-end;height:54px">${pts.slice(-14).map(p=>`<span title="${fdate(p.t)}" style="flex:1;max-width:26px;height:${p.u*20}%;background:var(--kaki);border-radius:5px 5px 2px 2px;opacity:${.45+p.u*.11}"></span>`).join('')}</div></div>`}
+function openWish(id){const w=W(id);if(!w)return;const r=st(w);
+ if(r==='ripe')return decide(id);
+ if(r==='wait')return sheet(shead(esc(w.name))+wishHead(w)+`
+<div class="card" style="padding:14px"><b style="font-weight:600">Noch ${daysLeft(w)} ${daysLeft(w)===1?'Tag':'Tage'} Gaman</b><span class="bar"><i style="width:${(prog(w)*100).toFixed(0)}%"></i></span><p class="small soft" style="margin-top:8px">Reif am ${fdate(w.due)}</p></div>
+${urgeHist(w)}
+<div class="fl">Lust heute<div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-pressed="${checkedToday(w)&&w.checks.length&&lastU(w)>=n}" aria-label="${n} von 5">${nut()}</button>`).join('')}</div></div>
+<details class="usd"><summary>Gebraucht oder leihen? Schon mal schauen</summary>${usedLinks(w)}</details>
+<button class="btn" data-act="letNow" data-id="${esc(w.id)}">Schon jetzt loslassen</button>
+${w.why==='ersatz'?`<button class="btn line" data-act="decide" data-id="${esc(w.id)}">Notfall: jetzt entscheiden</button>`:''}
+<button class="btn text" data-act="del" data-id="${esc(w.id)}">Wunsch löschen (zählt nicht)</button>`);
+ sheet(shead(esc(w.name))+wishHead(w)+`<p><span class="tag ${w.outcome}">${OUT[w.outcome]}</span> am ${fdate(w.decided)}${w.outcome!=='let'?' · bezahlt '+eur(w.paid):''}</p>${urgeHist(w)}
+<button class="btn line" data-act="undo" data-id="${esc(w.id)}">Entscheidung zurücknehmen</button><button class="btn text" data-act="del" data-id="${esc(w.id)}">Ganz löschen</button>`)}
+
+function decide(id){D={id,ans:{},step:'check'};sheet(decHTML())}
+function verdict(){const w=W(D.id),a=D.ans,n=Object.keys(a).length;let pro=0;QS.forEach(q=>{if(q.good&&a[q.k]===q.good)pro++});
+ const drop=w.urge-lastU(w),pre=drop>=2?'Dei Lust isch deutlich g\'sunke. ':drop>=1?'Die Lust isch e bissle kleiner worre. ':lastU(w)>=4&&w.checks.length?'Die Lust hält sich. ':'';
+ if(n<3)return pre+'Beantwort ein paar Fragen, dann sag ich dir, was ich denk.';
+ if(pro>=3&&a.alt==='ja')return pre+'Klingt nach echtem Bedarf. Aber gebraucht oder geliehen tät\'s au, des spart und pflanzt trotzdem was.';
+ if(pro>=4)return pre+'Do spricht viel dafür. Gönn dir\'s, mit festem Platz und einem Ausgleich.';
+ if(pro>=2)return pre+'Halb-halb. Noch eine Woche warten schadet nix.';
+ return pre+'Ehrlich? Lass es los. Dann wächst ein Baum, und das Geld bleibt da.'}
+function decHTML(){const w=W(D.id);
+ if(D.step==='check')return shead(esc(w.name))+wishHead(w)+budNote(w.price)+`
+<div class="card" style="padding:14px"><p class="small soft">Lust beim Eingraben ${nm(w.urge)}</p><p class="small soft" style="margin-top:4px">Lust zuletzt ${nm(lastU(w))}</p></div>
+<div><h3>Gaman-Check</h3>${QS.map(q=>`<div class="q"><span>${q.q}</span><div class="seg" data-group="q-${q.k}">${['ja','nein'].map(v=>`<button data-act="ans" data-k="${q.k}" data-v="${v}" aria-pressed="${D.ans[q.k]===v}">${v==='ja'?'Ja':'Nein'}</button>`).join('')}</div></div>`).join('')}</div>
+<div class="verdict" id="verdict"><b style="font-family:var(--serif);font-weight:400">Kurumi meint:</b> ${esc(verdict())}</div>
+<button class="btn" style="background:var(--matcha)" data-act="letNow" data-id="${esc(w.id)}">Loslassen – ein Baum wächst</button>
+<div class="row"><button class="btn line" data-act="step" data-v="buy">Kaufen</button><button class="btn line" data-act="step" data-v="alt">Gebraucht / leihen</button></div>
+<button class="btn text" data-act="wait7" data-id="${esc(w.id)}">Noch 7 Tage warten</button>`;
+ const alt=D.step==='alt';
+ return shead(alt?'Gebraucht oder geliehen':'Willkommen, '+esc(w.name))+`<p class="soft">${alt?'Gute Wahl. Die Differenz zum Neupreis zählt als gespart.':'Damit\'s kein Kruschtel wird: fester Platz, und dafür darf was gehen.'}</p>
+${alt?`<div class="fl">Wo finde ich's gebraucht oder zum Leihen?${usedLinks(w)}</div>`:budNote(w.price)}
+<label class="fl">Was hast du bezahlt (€)?<input type="text" inputmode="decimal" id="paid" value="${alt?'':esc(w.price)}" placeholder="${alt?'z. B. 0 bei geliehen':''}"></label>
+<label class="fl">Wo wohnt es?<input type="text" id="home" maxlength="60" value="${esc(w.place)}" placeholder="z. B. Regal im Flur"></label>
+<label class="fl">1 rein, 1 raus: Was geht dafür?<input type="text" id="out" maxlength="60" placeholder="z. B. die alten Kopfhörer"></label>
+<label class="cb"><input type="checkbox" id="noout"> Nix, ist Ersatz für Kaputtes oder Verbrauch</label>
+<button class="btn k" data-act="buySave">Einziehen lassen</button><button class="btn text" data-act="step" data-v="check">Zurück</button>`}
+
+function neuEdit(id){const w=W(id);sheet(shead(esc(w.name))+`
+<label class="fl">Wo wohnt es?<input type="text" id="home" maxlength="60" value="${esc(w.home)}"></label>
+<label class="fl">1 rein, 1 raus: Was geht dafür?<input type="text" id="out" maxlength="60" value="${esc(w.out)}"></label>
+<label class="cb"><input type="checkbox" id="noout" ${w.outNone?'checked':''}> Nix, ist Ersatz oder Verbrauch</label>
+<button class="btn" data-act="neuSave" data-id="${esc(w.id)}">Speichern</button>`)}
+
+function checkStamps(){const s=stats();let d=600;for(const x of STAMPS)if(x.ok(s)&&!S.stamps.find(y=>y.k===x.k)){S.stamps.push({k:x.k,t:now()});save();setTimeout(()=>cheer('Sugoi! すごい！','Neuer Hanko-Stempel: '+x.c+' '+x.n),d+=3200)}}
+const mk=(o)=>Object.assign({id:'w'+now().toString(36)+Math.random().toString(36).slice(2,6),checks:[],outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,gift:false,link:'',place:'',sample:false},o);
+function samples(){const t=now(),d=n=>t-n*DAY;
+ S.wishes.push(
+  mk({name:'Kabellose Kopfhörer',price:129,cat:'tech',why:'besser',urge:4,place:'Schreibtisch',created:d(12),due:d(1),checks:[{t:d(8),u:3},{t:d(4),u:3},{t:d(2),u:2}],sample:true}),
+  mk({name:'Leinenhemd',price:49,cat:'kleid',why:'angebot',urge:3,place:'',created:d(3),due:d(-4),checks:[{t:d(1),u:2}],sample:true}),
+  mk({name:'Espressomaschine',price:349,cat:'haus',why:'lust',urge:5,place:'Küche, neben dem Toaster',gift:true,created:d(6),due:d(-24),checks:[{t:d(3),u:4}],sample:true}),
+  mk({name:'Hängesessel',price:89,cat:'deko',why:'lust',urge:4,place:'',gift:true,created:d(1),due:d(-6),sample:true}),
+  mk({name:'Puzzle mit 1000 Teilen',price:19,cat:'hobby',why:'lust',urge:3,created:d(30),due:d(27),checks:[{t:d(28),u:1}],outcome:'let',decided:d(26),sample:true}),
+  mk({name:'Duftkerzen-Set',price:24,cat:'deko',why:'angebot',urge:2,created:d(22),due:d(19),outcome:'let',decided:d(18),sample:true}),
+  mk({name:'Smartwatch',price:199,cat:'tech',why:'lust',urge:4,created:d(40),due:d(26),checks:[{t:d(33),u:3},{t:d(28),u:1}],outcome:'let',decided:d(25),sample:true}),
+  mk({name:'Laufschuhe',price:110,cat:'kleid',why:'ersatz',urge:4,place:'Schuhregal im Flur',created:d(40),due:d(33),outcome:'buy',paid:95,home:'Schuhregal im Flur',out:'Alte Laufschuhe',outDone:true,decided:d(33),sample:true}),
+  mk({name:'Brettspiel „Wald“',price:45,cat:'spiel',why:'anlass',urge:3,created:d(14),due:d(7),outcome:'alt',paid:15,home:'Spieleregal',out:'Doppeltes Kartenspiel',decided:d(6),sample:true}));
+ S.seen=true;save();checkStamps();render()}
+
+const A={
+ tab:b=>{S.tab=b.dataset.v;save();render();scrollTo(0,0)},
+ close:()=>closeSheet(),
+ start:()=>{S.seen=true;save();A.add()},
+ samples:()=>{samples();toast('Beispiele eingepflanzt')},
+ samplesOff:()=>{S.wishes=S.wishes.filter(w=>!w.sample);save();render();toast('Beispiele entfernt')},
+ add:()=>{F={name:'',price:'',cat:'sonst',why:'lust',place:'',urge:3,link:'',gift:false,wait:null};sheet(addHTML())},
+ f:b=>{const k=b.dataset.k;let v=b.dataset.v;if(k==='urge'||k==='wait')v=+v;F[k]=v;
+  b.closest('[data-group]').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',k==='urge'?+x.dataset.v<=v:x===b));
+  const h=$('#hint');if(h)h.textContent=hintText()},
+ addSave:()=>{const name=String(F.name).trim();if(!name){toast('Wie heißt der Wunsch?');$('[data-f=name]').focus();return}
+  const price=num(F.price),wait=F.wait??waitFor(price),t=now();
+  S.wishes.push(mk({name,price,cat:F.cat,why:F.why,place:String(F.place).trim(),urge:F.urge,link:String(F.link).trim(),gift:!!F.gift,created:t,due:t+wait*DAY,wait}));
+  S.seen=true;save();closeSheet();S.tab='garten';render();scrollTo(0,0);cheer('Ganbatte! 頑張って',`Eingegraben. In ${wait} Tagen schauen wir's zamme an.`,'n')},
+ open:b=>openWish(b.dataset.id),
+ decide:b=>decide(b.dataset.id),
+ urge:b=>{const w=W(b.dataset.id),u=+b.dataset.u,today=w.checks.findIndex(c=>dk(c.t)===dk(now()));
+  if(today>=0)w.checks[today]={t:now(),u};else w.checks.push({t:now(),u});save();
+  const inSheet=b.closest('.sheetd');if(inSheet){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.u<=u))}
+  render();toast(u<w.urge?'Die Lust wird kleiner. Gaman wirkt!':u>w.urge?'Die Lust wächst? Dann erst recht warten.':'Notiert.')},
+ kuru:b=>{tipI++;const t=$('#tip');if(t)t.textContent=TIPS[tipI%TIPS.length];const m=b.closest('.mascot');if(m){m.classList.remove('hop');void m.getBBox();m.classList.add('hop');m.querySelectorAll('.pop').forEach(x=>x.remove());const e=['♪','!','✦','♡','?'][tipI%5];
+  m.insertAdjacentHTML('beforeend',`<g class="pop"><circle cx="90" cy="4" r="11" fill="#fff" stroke="#4a2a18" stroke-width="1.6"/><path d="M82 12l-4 6 8-3z" fill="#fff" stroke="#4a2a18" stroke-width="1.4" stroke-linejoin="round"/><text x="90" y="9.5" text-anchor="middle" font-size="15" font-weight="700" fill="#e07b39">${e}</text></g>`);setTimeout(()=>m.querySelectorAll('.pop').forEach(x=>x.remove()),1400)}},
+ ans:b=>{D.ans[b.dataset.k]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#verdict').innerHTML='<b style="font-family:var(--serif);font-weight:400">Kurumi meint:</b> '+esc(verdict())},
+ step:b=>{D.step=b.dataset.v;sb().innerHTML=decHTML();sb().scrollTop=0},
+ letNow:b=>{const w=W(b.dataset.id);w.outcome='let';w.decided=now();S.lastTree=w.id;save();closeSheet();S.tab='garten';render();scrollTo(0,0);leaves();cheer('Yatta! やった！',`Losgelassen – ein Baum wächst. ${eur(w.price)} gespart.`);checkStamps()},
+ wait7:b=>{const w=W(b.dataset.id);w.due=now()+7*DAY;save();closeSheet();render();toast('Noch 7 Tage Gaman')},
+ buySave:()=>{const w=W(D.id),alt=D.step==='alt',no=$('#noout').checked;
+  w.outcome=alt?'alt':'buy';w.paid=num($('#paid').value);w.home=$('#home').value.trim();w.out=no?'':$('#out').value.trim();w.outNone=no;w.outDone=false;w.decided=now();
+  save();closeSheet();S.tab='neu';render();scrollTo(0,0);cheer(alt?'Kashikoi! 賢い':'Okaeri! おかえり',(alt?`Gebraucht geholt – ${eur(Math.max(0,w.price-w.paid))} gespart.`:'Willkommen daheim! Jetzt noch Platz und Ausgleich.')+(budgetInfo()?` Im Glas noch ${eur(budgetInfo().rest)}.`:''));checkStamps()},
+ undo:b=>{const w=W(b.dataset.id);Object.assign(w,{outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,decided:null});save();closeSheet();render();toast('Wieder eingegraben')},
+ del:b=>sheet(shead('Wirklich löschen?')+`<p class="soft">Der Wunsch verschwindet ganz und zählt in keiner Bilanz.</p><button class="btn" data-act="delGo" data-id="${esc(b.dataset.id)}">Löschen</button><button class="btn text" data-act="close">Abbrechen</button>`),
+ delGo:b=>{S.wishes=S.wishes.filter(w=>w.id!==b.dataset.id);save();closeSheet();render();toast('Gelöscht')},
+ filt:b=>{S.filt=b.dataset.v;save();render()},
+ rev:b=>{const w=W(b.dataset.id);w.review={v:b.dataset.v,t:now()};save();render();toast(b.dataset.v==='hit'?'Gut gewählt!':'Passiert. Jetzt weißt du\'s fürs nächste Mal.');checkStamps()},
+ outDone:b=>{const w=W(b.dataset.id);w.outDone=!w.outDone;save();render();if(w.outDone)toast('Furt demit! 1 rein, 1 raus');checkStamps()},
+ editNeu:b=>neuEdit(b.dataset.id),
+ neuSave:b=>{const w=W(b.dataset.id),no=$('#noout').checked,o=$('#out').value.trim();if(o!==w.out)w.outDone=false;w.home=$('#home').value.trim();w.out=no?'':o;w.outNone=no;save();closeSheet();render();checkStamps()},
+ list:()=>{const g=S.wishes.filter(w=>w.gift&&!w.outcome);const txt='Mein Wunschzettel:\n'+g.map(w=>`– ${w.name}${w.price?' (ca. '+eur(w.price)+')':''}`).join('\n');
+  sheet(shead('Wunschzettel')+`<p class="soft">Wünsche mit Häkchen „Darf auf den Wunschzettel“. Geschenkt ist schön, aber auch Geschenke brauchen einen Platz.</p>${g.length?`<ul class="wl">${g.map(w=>`<li class="wrow" style="cursor:default"><span class="ring">${ring(w)}</span><span><b>${esc(w.name)}</b><small>${eur(w.price)}</small></span><span></span></li>`).join('')}</ul><textarea id="wz" readonly>${esc(txt)}</textarea><button class="btn" data-act="copyList">Text kopieren</button>`:'<p class="empty">Noch kein Wunsch markiert. Das geht beim Eingraben.</p>'}`)},
+ copyList:()=>{const t=$('#wz').value;navigator.clipboard.writeText(t).then(()=>toast('Kopiert')).catch(()=>{$('#wz').select();toast('Markiert – jetzt kopieren')})},
+ stamp:b=>{const x=STAMPS.find(y=>y.k===b.dataset.k),on=S.stamps.find(y=>y.k===x.k);sheet(shead(x.c+' · '+x.n)+`<p>${x.d}.</p><p class="soft">${on?'Gestempelt am '+fdate(on.t):'Noch offen.'}</p>`)},
+ strict:b=>{S.set.strict=b.dataset.v;save();render()},
+ theme:b=>{S.set.theme=b.dataset.v;save();render()},
+ copyBak:()=>{const t=JSON.stringify(S);navigator.clipboard.writeText(t).then(()=>toast('Sicherung kopiert')).catch(()=>{$('#imp').value=t;$('#imp').select();toast('Steht im Feld – jetzt kopieren')})},
+ imp:()=>{try{const d=JSON.parse($('#imp').value);if(!d||!Array.isArray(d.wishes))throw 0;S=migrate(d);save();render();toast('Sicherung geladen')}catch(e){toast('Das sieht nicht nach einer Sicherung aus')}},
+ reset:()=>sheet(shead('Alles neu starten?')+'<p class="soft">Alle Wünsche, Bäume und Stempel werden gelöscht. Mach vorher eine Sicherung.</p><button class="btn" data-act="resetGo">Ja, neu starten</button><button class="btn text" data-act="close">Abbrechen</button>'),
+ budgetSet:()=>sheet(shead('Gönn-Budget')+`<p class="soft">Wie viel gönnst du dir pro Monat für neue Dinge? Verbrauch wie Essen oder Drogerie zählt nicht mit, nur was in Gaman landet.</p>
+<label class="fl">Betrag pro Monat in €<input type="text" inputmode="decimal" id="bud" value="${S.set.budget||''}" placeholder="z. B. 100"></label>
+<div class="seg">${[50,100,150,250].map(v=>`<button data-act="budPre" data-v="${v}">${v} €</button>`).join('')}</div>
+<button class="btn k" data-act="budgetSave">Speichern</button>${S.set.budget?'<button class="btn text" data-act="budgetOff">Kein Budget mehr</button>':''}`),
+ budPre:b=>{$('#bud').value=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))},
+ budgetSave:()=>{S.set.budget=num($('#bud').value);save();closeSheet();render();const bi=budgetInfo();if(bi)cheer('Itadakimasu!',`${eur(bi.b)} im Monat. Ich pass aufs Nuss-Glas auf.`)},
+ budgetOff:()=>{S.set.budget=0;save();closeSheet();render();toast('Budget ausgeschaltet')},
+ quick:()=>{F={cat:'sonst',date:null,link:''};sheet(shead('Kauf nachtragen')+`<p class="soft">Was ohne Eingraben gekauft wurde, kommt hier rein. Es zählt fürs Gönn-Budget und landet bei „Neu da“.</p>
+<label class="scanbtn"><input type="file" accept="image/*" capture="environment" id="scanf"><span class="qri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg></span><span><b>Kassenbon-QR scannen</b><small>Foto vom QR-Code auf dem Bon, die Summe trag ich ein</small></span></label>
+<p id="scanst" class="scanst" hidden></p>
+<label class="fl">Was hast du gekauft?<input type="text" id="qn" maxlength="80" placeholder="z. B. Pulli"></label><label class="fl">Preis in €<input type="text" inputmode="decimal" id="qp" placeholder="0"></label>
+<div class="fl">Was für ein Ding?<div class="seg" data-group="cat">${Object.entries(CATS).map(([k,v])=>`<button data-act="f" data-k="cat" data-v="${k}" aria-pressed="${F.cat===k}">${v}</button>`).join('')}</div></div>
+<button class="btn k" data-act="quickSave">Nachtragen</button>`)},
+ quickSave:()=>{const n=$('#qn').value.trim();if(!n){toast('Was war\'s denn?');return}const p2=num($('#qp').value),t=now();
+  const dd=F.date&&F.date<=t?F.date:t;S.wishes.push(mk({name:n,price:p2,paid:p2,cat:F.cat,why:'lust',urge:3,created:dd,due:dd,outcome:'buy',decided:dd,quick:true,link:F.link||''}));save();closeSheet();render();
+  const bi=budgetInfo();toast(bi?`Nachgetragen – im Glas noch ${eur(bi.rest)}`:'Nachgetragen')},
+ resetGo:()=>{S=blank();save();closeSheet();render();scrollTo(0,0)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=A[b.dataset.act];if(a){if(b.tagName!=='A')e.preventDefault();a(b)}});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&F){F[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+ if(f==='price'){const c=$('#waitc');if(c)c.innerHTML=waitChips()}const h=$('#hint');if(h)h.textContent=hintText()}
+ if(e.target.id==='wage'){S.set.wage=num(e.target.value);save()}if(e.target.id==='city'){S.set.city=e.target.value;save()}});
+document.addEventListener('change',e=>{if(e.target.id==='scanf'){onScan(e.target.files[0]);e.target.value=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
