@@ -7,6 +7,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kruschtel-Gaman">
 <meta name="theme-color" content="#2f4f86">
+<meta name="description" content="Pressiert's? Erst eingraben, dann entscheiden. Kurumi hilft dir, Wünsche reifen zu lassen statt spontan zu kaufen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kruschtel-Gaman">
+<meta property="og:title" content="Kruschtel-Gaman – Wünsche reifen lassen">
+<meta property="og:description" content="Pressiert's? Erst eingraben, dann entscheiden. Kurumi hilft dir, Wünsche reifen zu lassen statt spontan zu kaufen.">
+<meta property="og:url" content="https://jazzwalk.github.io/kruschtel-gaman/">
+<meta property="og:image" content="https://jazzwalk.github.io/kruschtel-gaman/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eichhörnchen Kurumi im Nuss-Garten mit Bäumen und eingegrabenen Wünschen">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jazzwalk.github.io/kruschtel-gaman/og-image.jpg">
 <title>Kruschtel-Gaman</title>
 <meta name="claude:search" content="Kruschtel-Gaman ist eine verspielte Handy-App gegen Spontankäufe: Wünsche werden als Nüsse im Garten eingegraben und reifen eine Wartezeit lang, danach entscheidet man mit einem kurzen Check, ob man kauft, gebraucht kauft oder loslässt. Losgelassene Wünsche wachsen zu Bäumen, Neuanschaffungen brauchen einen Platz und einen Ausgleich (1 rein, 1 raus). Indigo und Washi-Papier, ein Eichhörnchen als Begleiter; eine Art Wunschliste, Kauf-Bremse und 30-Tage-Regel-Tracker.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -220,7 +233,7 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v1';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v2';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
