@@ -311,12 +311,25 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 .dust{animation:dust 2.8s ease-out both}@keyframes dust{0%,28%{opacity:0;transform:translate(0,0)}30%{opacity:1}52%,100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
 @media (prefers-reduced-motion:reduce){.fallnut,.dust{display:none}}
 </style>
+<style>
+.card.word{position:relative;overflow:hidden}
+.card.word.jp{background:var(--ai);color:#f6f0e4;box-shadow:0 4px 0 var(--btnS)}
+.card.word.jp .hl,.card.word.jp .wm{color:#cfd8ea}.card.word.jp .kq{color:#f6f0e4}.card.word.jp .kq b{color:#f6c66b}
+.card.word.jp:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M20 10a20 20 0 0 1 40 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 20px}
+.card.word.bad{background:#ead8b6;color:#3a2a1e;box-shadow:inset 0 0 0 2px #9a744d,0 4px 0 #9a744d}.card.word.bad .hl,.card.word.bad .wm{color:#6b5238}
+.wrd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 4px;position:relative;z-index:1}
+.wrd b{font:400 clamp(30px,9vw,40px)/1.1 var(--serif)}.wrd b.kj{font:700 clamp(32px,10vw,44px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.04em}
+.wrd .rd{font:italic 16px var(--sans);opacity:.85}
+.wm{font-size:15.5px;position:relative;z-index:1}.card.word .kq{position:relative;z-index:1;margin-top:10px}
+.wnext{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:inherit;font-size:18px;cursor:pointer}
+.card.word.bad .wnext{background:rgba(255,255,255,.5)}
+</style>
 <div class="app" id="app"><header class="noren"><div class="mon">我慢</div><p class="kick" style="color:#f6f0e4;opacity:.75">Gaman · geduldig bleiben</p><h1>Kruschtel-Gaman</h1><p>Pressiert's? Erst eingraben, dann entscheiden.</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header></div>
 <nav class="tabs" id="tabs"></nav>
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v8';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v9';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
@@ -790,6 +803,44 @@ function checkFriends(){S.friends=S.friends||[];if(frPend)return;const o=ownProg
  const go=()=>{if($('.cheer')){setTimeout(go,1800);return}frPend=false;if($('.modal')||$('.tour')||S.friends.includes(f.id))return;S.friends.push(f.id);save();if(S.tab==='garten')render();sheet(friendHTML(f,true));leaves()};setTimeout(go,3400)}
 function friendsRow(){const m=(S.friends||[]).map(id=>FRIENDS.find(x=>x.id===id)).filter(Boolean);if(!m.length)return '';
  return `<div><h2>Besuch im Garten</h2><div class="frow">${m.map(f=>`<button class="frb" data-act="friend" data-v="${f.id}">${friendBig(f.id)}<b>${f.name}</b><span>${f.kind}</span></button>`).join('')}${FRIENDS.filter(f=>!m.includes(f)).map(f=>`<div class="frb off"><span class="q">?</span><b>Noch offen</b><span>${f.why}</span></div>`).join('')}</div></div>`}
+const WJ=[
+ ['我慢','gaman','geduldig durchhalten','Des isch unser Wort! Nicht verzichten, sondern in Ruhe abwarten.'],
+ ['もったいない','mottainai','zu schade zum Verschwenden','Was rumliegt und nie benutzt wird, isch mottainai. Drum grab ich Wünsche erst ein.'],
+ ['足るを知る','taru o shiru','wissen, was genug ist','Genug isch ein schönes Gefühl. Man merkt\'s oft erst, wenn man nix Neues braucht.'],
+ ['断捨離','danshari','ablehnen, loslassen, sich lösen','Danshari fängt beim Ablehnen an: Was gar nicht erst reinkommt, muss nie raus.'],
+ ['一期一会','ichi-go ichi-e','jede Begegnung gibt\'s nur einmal','Ein Erlebnis bleibt, ein Ding verstaubt. Wünsch dir öfter mal einen Moment.'],
+ ['侘び寂び','wabi-sabi','die Schönheit des Unvollkommenen','Des alte Ding mit Kratzer darf bleiben. Neu isch nicht immer besser.'],
+ ['金継ぎ','kintsugi','Reparieren mit Gold','Erst reparieren, dann kaufen. Ein Riss erzählt eine Geschichte.'],
+ ['間','ma','der freie Raum dazwischen','Leere Regalfächer sind kein Mangel. Des isch Ma, Platz zum Atmen.'],
+ ['腹八分目','hara hachi bu','nur bis zu acht Zehnteln satt','Beim Essen wie beim Kaufen: aufhören, bevor\'s zu viel isch.'],
+ ['積ん読','tsundoku','Bücher kaufen und ungelesen stapeln','Liegt bei dir auch ein Stapel? Dann darf des nächste Buch erst mal reifen.'],
+ ['風呂敷','furoshiki','Tuch zum Einwickeln und Tragen','Ein Tuch statt hundert Tüten. Weniger Kruschtel fängt im Kleinen an.'],
+ ['七転び八起き','nana korobi ya oki','siebenmal hinfallen, achtmal aufstehen','Spontan gekauft? Passiert. Morgen grabsch wieder ein.'],
+ ['家計簿','kakeibo','Haushaltsbuch','Wer aufschreibt, wofür des Geld geht, gibt automatisch weniger aus.'],
+ ['木漏れ日','komorebi','Sonnenlicht, das durch Blätter fällt','Jeder Baum in deinem Garten macht ein bissle mehr Komorebi.'],
+ ['生き甲斐','ikigai','das, wofür es sich zu leben lohnt','Dinge sind selten dein Ikigai. Zeit für die Leute, die du magst, schon eher.']];
+const WB=[
+ ['Kruschtel','','Kram, Krempel, Zeug','Was keinen festen Platz hat, wird zu Kruschtel. Drum frag ich immer: Wo soll\'s wohne?'],
+ ['Furt demit!','','Weg damit!','Mein Lieblingsspruch aus Kaizen. Bei „1 rein, 1 raus“ heißt\'s: furt demit!'],
+ ['Pressiert\'s?','','Ist es eilig?','Die wichtigste Frage vor jedem Kauf. Meistens: nä.'],
+ ['Sach','','Sachen, Habseligkeiten','„Mei Sach“ wird schnell viel. Lieber weniger Sach und mehr Platz.'],
+ ['ebbes','','etwas','Ebbes Neues muss nicht immer sein. Ebbes Altes reparieren tut\'s au.'],
+ ['gschwind','','schnell','Gschwind gekauft isch selten gut gekauft. Lass es reifen.'],
+ ['Grumbiere','','Kartoffeln','Grumbiere wachsen unter der Erde, so wie deine Wünsche. Beide brauchen Zeit.'],
+ ['bruddle','','vor sich hin schimpfen','Wenn du über einen Fehlkauf bruddelsch: notier\'s bei „Bewährt?“, dann lernsch draus.'],
+ ['schwätze','','reden, plaudern','Schwätz mit jemand, bevor du was Großes kaufsch. Vielleicht kann man\'s leihe.'],
+ ['Gell?','','Nicht wahr?','Du wartesch jetzt erst mal ab, gell?'],
+ ['Gugg emol!','','Schau mal!','Gugg emol in deinen Garten: Jeder Baum isch Geld, des noch da isch.'],
+ ['nimmi','','nicht mehr','Was du nimmi brauchsch, darf zu Kaizen auf die Abgabe-Liste.'],
+ ['e Muggeseggele','','ein winziges bisschen','Manchmal fehlt nur e Muggeseggele Geduld. Dann isch der Habenwill weg.'],
+ ['Ade!','','Tschüss!','Ade sagen fällt bei Abos am leichtesten. Kündigen, Kirschbaum pflanzen, fertig.']];
+const WORDS=[];for(let i=0;i<Math.max(WJ.length,WB.length);i++){if(WJ[i])WORDS.push(['jp',...WJ[i]]);if(WB[i])WORDS.push(['bad',...WB[i]])}
+const dayNo=()=>{const d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/DAY)};
+let wOff=0;
+function wordCard(){const w=WORDS[((dayNo()+wOff)%WORDS.length+WORDS.length)%WORDS.length],jp=w[0]==='jp';
+ return `<div class="card word ${jp?'jp':'bad'}" id="wort"><div class="sh-h"><p class="hl" style="margin:0">${wOff?'Noch ein Wort':'Wort des Tages'} · ${jp?'Japanisch':'Badisch'}</p><button class="wnext" data-act="wortNext" aria-label="Noch ein Wort">↻</button></div>
+<div class="wrd"><b class="${jp?'kj':''}" lang="${jp?'ja':'de'}">${esc(w[1])}</b>${jp?`<span class="rd">${esc(w[2])}</span>`:''}</div>
+<p class="wm">„${esc(w[3])}“</p><p class="kq" style="margin-bottom:0"><b>Kurumi:</b> ${esc(w[4])}</p></div>`}
 function render(){const s=stats(),t=S.tab;checkQuests();checkFriends();
  const v={garten:vGarten,wuensche:vWuensche,neu:vNeu,bilanz:vBilanz,mehr:vMehr,abo:vAbo}[t]||vGarten;
  $('#app').innerHTML=v(s);
@@ -810,6 +861,7 @@ function vGarten(s){
 <div class="stack" style="margin-top:20px">
 ${heute(s)}
 ${questCard()}
+${wordCard()}
 ${isK()&&budgetInfo()?`<div class="figs"><div>${IC.coin}<b>${eur(Math.max(0,budgetInfo().rest))}</b><span>im ${esc(budgetInfo().mon)} übrig</span></div><div>${IC.nut}<b class="${pace().free<0?'neg':''}">${pace().free<0?'−':''}${eur(Math.round(Math.abs(pace().free)))}</b><span>${pace().free<0?'vor dem Plan':'bis heute frei'}</span></div><div>${IC.sack}<b>${eur(vault())}</b><span>Wintervorrat</span></div></div>`:
 `<div class="figs"><div>${IC.coin}<b>${eur(s.saved)}</b><span>nicht ausgegeben</span></div><div>${IC.tree}<b>${s.let.length}</b><span>${s.let.length===1?'Baum':'Bäume'} im Garten</span></div><div>${IC.nut}<b>${s.wait.length}</b><span>eingegraben</span></div></div>`}
 ${budCard()}${isK()?goalCard():''}${aboCard()}
@@ -1089,6 +1141,7 @@ ${isK()?kkSeg(F.kk,'f'):''}
  aboDel:b=>sheet(shead('Abo löschen?')+`<p class="soft">Das Abo verschwindet ganz, auch aus der Bilanz.</p><button class="btn" data-act="aboDelGo" data-id="${esc(b.dataset.id)}">Löschen</button><button class="btn text" data-act="close">Abbrechen</button>`),
  aboDelGo:b=>{S.abos=S.abos.filter(a=>a.id!==b.dataset.id);save();closeSheet();render();toast('Gelöscht')},
  friend:b=>{const f=FRIENDS.find(x=>x.id===b.dataset.v);if(f)sheet(friendHTML(f,false))},
+ wortNext:()=>{wOff++;const e=$('#wort');if(e){e.outerHTML=wordCard()}},
  resetGo:()=>{S=blank();save();closeSheet();render();scrollTo(0,0)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=A[b.dataset.act];if(a){if(b.tagName!=='A')e.preventDefault();a(b)}});
