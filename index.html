@@ -290,7 +290,7 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v5';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v6';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
@@ -299,7 +299,7 @@ const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.g
 const fdate=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>0?n:0};
 const CATS={kleid:'Kleidung',tech:'Technik',haus:'Haushalt',hobby:'Hobby',deko:'Deko',medien:'Bücher & Medien',spiel:'Spielzeug',sonst:'Sonstiges'};
-const WHYS={ersatz:'Ersatz für Kaputtes',besser:'Besser als meins',lust:'Einfach Lust',angebot:'Angebot / Rabatt',anlass:'Für einen Anlass'};
+const WHYS={ersatz:'Ersatz für Kaputtes',besser:'Besser als meins',lust:'Einfach haben wollen',angebot:'Angebot / Rabatt',anlass:'Für einen Anlass'};
 const RULES={sanft:[[20,2],[100,5],[300,10],[1e9,21]],std:[[20,3],[100,7],[300,14],[1e9,30]],streng:[[20,7],[100,14],[300,30],[1e9,60]]};
 const RN={sanft:'Sanft',std:'Standard',streng:'Streng'};
 const QS=[{k:'have',q:'Habe ich schon etwas, das dasselbe kann?',good:'nein'},{k:'place',q:'Weiß ich genau, wo es wohnen wird?',good:'ja'},{k:'use',q:'Nutze ich es in den nächsten vier Wochen wirklich?',good:'ja'},{k:'full',q:'Würde ich auch den vollen Preis zahlen?',good:'ja'},{k:'alt',q:'Könnte ich es leihen, tauschen oder gebraucht kaufen?',good:null}];
@@ -358,7 +358,7 @@ function stats(){const ws=S.wishes,L=ws.filter(w=>w.outcome==='let'),B=ws.filter
 
 const nutP='<path d="M12 2.5c-4.8 0-8.2 3.6-8.2 8.6 0 5.6 3.7 10.4 8.2 10.4s8.2-4.8 8.2-10.4c0-5-3.4-8.6-8.2-8.6z" fill="currentColor"/><path d="M12 3.5v17" stroke="rgba(0,0,0,.28)" stroke-width="1.3"/><path d="M7.2 8c1.6 1 1.6 3 0 4M16.8 8c-1.6 1-1.6 3 0 4M8.2 15c1.3.8 1.3 2.3.3 3M15.8 15c-1.3.8-1.3 2.3-.3 3" stroke="rgba(0,0,0,.2)" stroke-width="1.1" fill="none"/><ellipse cx="8.6" cy="7" rx="1.7" ry="2.6" fill="#fff" opacity=".3"/>';
 const nut=()=>`<svg viewBox="0 0 24 24" aria-hidden="true">${nutP}</svg>`;
-const nm=(n,c)=>`<span class="nm" aria-label="Lust ${n} von 5">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'':'o'}" style="color:${c||'var(--kaki)'}">${nutP}</svg>`).join('')}</span>`;
+const nm=(n,c)=>`<span class="nm" aria-label="Kauflust ${n} von 5">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'':'o'}" style="color:${c||'var(--kaki)'}">${nutP}</svg>`).join('')}</span>`;
 const tick='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#f6f0e4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const star=(x,y,r,c,cl)=>`<path class="${cl||''}" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}"/>`;
@@ -579,7 +579,7 @@ function nutRain(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)retu
 const own=()=>S.wishes.filter(w=>!w.sample);
 const QUESTS=[
  {k:'wish',t:'Ersten Wunsch eingraben',h:'Tipp auf „Los geht\'s“, dann gehen wir\'s zusammen durch.',ok:()=>own().length>0,go:'add'},
- {k:'urge',t:'Die Lust zum ersten Mal eintragen',h:'Ab dem Tag nach dem Eingraben frag ich dich hier im Garten danach.',ok:()=>own().some(w=>w.checks.length),go:'wishes'},
+ {k:'urge',t:'Die Kauflust zum ersten Mal eintragen',h:'Ab dem Tag nach dem Eingraben frag ich dich hier im Garten danach.',ok:()=>own().some(w=>w.checks.length),go:'wishes'},
  {k:'decide',t:'Einen Wunsch entscheiden',h:'Wenn ein Wunsch reif isch, machst du den Gaman-Check. Loslassen geht auch schon vorher.',ok:()=>own().some(w=>w.outcome),go:'wishes'},
  {k:'let',t:'Einen Wunsch loslassen',h:'Jeder losgelassene Wunsch pflanzt einen Baum.',ok:()=>own().some(w=>w.outcome==='let'),go:'wishes'},
  {k:'budget',t:'Ein Monatsbudget festlegen',h:'Dann führe ich auch Haushaltsbuch: Wochen-Ration, Monatsabschluss, Wintervorrat.',ok:()=>!!+S.set.budget,go:'budget'},
@@ -597,13 +597,13 @@ function questCard(){if(S.questOff)return '';const q=questState();if(!q.next)ret
 function heute(s){const items=[],pc=isK()?pendingClose():null,todo=s.wait.filter(w=>st(w)==='wait'&&!checkedToday(w)).slice(0,3);
  if(pc)items.push({k:'close',l:'Monatsabschluss',html:closeCard()});
  if(s.ripe.length)items.push({k:'ripe',l:s.ripe.length===1?'1 reifer Wunsch':s.ripe.length+' reife Wünsche',html:`<div class="card ripe">${IC.glow}<h3>Reif zum Ausgraben</h3><p>${s.ripe.map(w=>esc(w.name)).join(', ')}</p><button class="btn" data-act="decide" data-id="${esc(s.ripe[0].id)}">${esc(s.ripe[0].name)} anschauen</button></div>`});
- if(todo.length)items.push({k:'lust',l:'Lust-Check',html:`<div class="card"><h3>Wie groß ist die Lust heute?</h3><p class="soft small">Pro Wunsch einmal antippen. So siehst du, ob die Lust bleibt oder verfliegt.</p><div style="margin-top:8px">${todo.map(w=>`<div class="lc"><span><b style="font-weight:600">${esc(w.name)}</b><br><span class="soft small">am Anfang ${nm(w.urge)}</span></span><div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-label="${n} von 5" aria-pressed="false">${nut()}</button>`).join('')}</div></div>`).join('')}</div></div>`});
+ if(todo.length)items.push({k:'lust',l:'Kauflust-Check',html:`<div class="card"><h3>Wie groß ist die Kauflust heute?</h3><p class="soft small">Pro Wunsch einmal antippen. So siehst du, ob die Kauflust bleibt oder verfliegt.</p><div style="margin-top:8px">${todo.map(w=>`<div class="lc"><span><b style="font-weight:600">${esc(w.name)}</b><br><span class="soft small">am Anfang ${nm(w.urge)}</span></span><div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-label="${n} von 5" aria-pressed="false">${nut()}</button>`).join('')}</div></div>`).join('')}</div></div>`});
  if(!items.length)return `<div id="heute"><p class="hl">Heute</p><div class="card calm"><h3>Heute isch alles erledigt</h3><p class="soft">Gaman! Wenn dich was reizt, grab's einfach ein.</p></div></div>`;
  const i=Math.max(0,items.findIndex(x=>x.k===S.hpick)),main=items[i],rest=items.filter((_,j)=>j!==i);
  return `<div id="heute"><p class="hl">Heute dran</p>${main.html}${rest.length?`<div class="also"><span>Danach:</span>${rest.map(r=>`<button class="chip2" data-act="hpick" data-v="${r.k}">${r.l}</button>`).join('')}</div>`:''}</div>`}
 const TOUR=[
  {sel:'.scene',t:'Des isch dein Garten. Jede Nuss im Beet isch ein eingegrabener Wunsch, jeder Baum ein losgelassener.'},
- {sel:'#heute',t:'Hier steht immer nur des, was heute dran isch: ein reifer Wunsch, der Lust-Check oder der Monatsabschluss.'},
+ {sel:'#heute',t:'Hier steht immer nur des, was heute dran isch: ein reifer Wunsch, der Kauflust-Check oder der Monatsabschluss.'},
  {sel:'.card.quest',t:'Deine ersten Schritte. Ich sag dir immer, was als Nächstes kommt.'},
  {sel:'.card.bud',t:'Des Nuss-Glas zeigt dein Monatsbudget. Gestrichelte Nüsse sind schon für Wünsche vorgemerkt.'},
  {sel:'.btn.k[data-act=add]',t:'Hier gräbst du einen neuen Wunsch ein. Je teurer er isch, desto länger reift er.'},
@@ -626,7 +626,7 @@ const WZ=[
  {k:'price',q:'Und was kostet\'s ungefähr?',type:'num',ph:'Preis in €',hint:'Je teurer, desto länger darf\'s reifen.'},
  {k:'why',q:'Warum gerade jetzt?',type:'seg',opts:WHYS,showHint:1},
  {k:'place',q:'Wo würde es bei dir wohnen?',type:'text',ph:'z. B. Regal im Flur',hint:'Ohne Platz zieht nix ein. Wenn dir nix einfällt, isch des auch schon eine Antwort.'},
- {k:'urge',q:'Wie groß isch die Lust grad?',type:'nuts',hint:'Eine Nuss: nett. Fünf Nüsse: Ich will\'s sofort!'},
+ {k:'urge',q:'Wie groß isch die Kauflust grad?',type:'nuts',hint:'Eine Nuss: nett. Fünf Nüsse: Ich will\'s sofort!'},
  {k:'cat',q:'Was für ein Ding isch des?',type:'seg',opts:CATS}];
 function wizHTML(){const i=F.wz,tp=WZ[i],dots=`<div class="wzd">${WZ.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}<i class="${i>=WZ.length?'on':''}"></i></div>`;
  if(!tp){const d=F.wait??waitFor(num(F.price));return `<div class="sh-h">${dots}<button class="x" data-act="close" aria-label="Schließen">×</button></div>
@@ -694,7 +694,7 @@ function vNeu(s){const ws=[...s.buy,...s.alt].sort((a,b)=>b.decided-a.decided);
 function vBilanz(s){const cats=Object.keys(CATS).map(k=>{const L=s.let.filter(w=>w.cat===k).length,B=[...s.buy,...s.alt].filter(w=>w.cat===k).length;return{k,L,B,t:L+B}}).filter(x=>x.t);const mx=Math.max(1,...cats.map(x=>x.t));
  return `<div class="top"><h1 class="title">Bilanz</h1></div>
 <div class="stack" style="margin-top:16px">${isK()?bilanzK():''}<div>${isK()?'<h2>Geduld</h2>':''}<div class="big">${eur(s.saved)}</div><p class="soft" style="margin-top:6px">nicht ausgegeben, weil du gewartet hast${s.spent?` · ${eur(s.spent)} bewusst ausgegeben`:''}${budgetInfo()?` · im ${budgetInfo().mon} ${eur(budgetInfo().sp)} von ${eur(budgetInfo().b)} Gönn-Budget genutzt`:''}</p>${forest(s)}</div>
-<div class="figs"><div><b>${s.quote==null?'–':s.quote+' %'}</b><span>der Wünsche losgelassen</span></div><div><b>${s.drop==null?'–':(s.drop>0?'−':'')+Math.abs(s.drop).toFixed(1).replace('.',',')}</b><span>Nüsse weniger Lust im Schnitt</span></div><div><b>${s.revN?s.hits+'/'+s.revN:'–'}</b><span>Käufe haben sich bewährt</span></div></div>
+<div class="figs"><div><b>${s.quote==null?'–':s.quote+' %'}</b><span>der Wünsche losgelassen</span></div><div><b>${s.drop==null?'–':(s.drop>0?'−':'')+Math.abs(s.drop).toFixed(1).replace('.',',')}</b><span>Nüsse weniger Kauflust im Schnitt</span></div><div><b>${s.revN?s.hits+'/'+s.revN:'–'}</b><span>Käufe haben sich bewährt</span></div></div>
 ${cats.length?`<div class="card"><h3>Was du loslässt, was du kaufst</h3><div class="legend" style="margin:8px 0 12px"><span><i style="background:var(--matcha)"></i>losgelassen</span><span><i style="background:var(--ai)"></i>gekauft</span></div><div class="brows">${cats.map(x=>`<div class="br"><span>${CATS[x.k]}</span><span class="tr2" style="width:${(x.t/mx*100).toFixed(0)}%"><i style="width:${(x.L/x.t*100).toFixed(0)}%;background:var(--matcha)"></i><i style="width:${(x.B/x.t*100).toFixed(0)}%;background:var(--ai)"></i></span><span class="soft">${x.L}/${x.t}</span></div>`).join('')}</div></div>`:''}
 <div><h2>Hanko-Heft</h2><p class="soft small" style="margin:4px 0 12px">Stempel für deine Geduld. Tipp einen an, dann erkläre ich ihn.</p><div class="hanko">${STAMPS.map(x=>{const on=S.stamps.find(y=>y.k===x.k);return `<button class="hk${on?'':' off'}" data-act="stamp" data-k="${x.k}">${stampSVG(x,!!on)}<b>${x.n}</b><span>${on?fdate(on.t):'offen'}</span></button>`}).join('')}</div></div>
 <div class="say"><div>${kuruSVG(s.let.length?'happy':'')}</div><div class="bubble">${s.let.length?`${s.let.length} ${s.let.length===1?'Baum wächst':'Bäume wachsen'} in deinem Garten. Jeder isch ein Ding, des nie Kruschtel wird.`:'Noch kein Baum. Der erste losgelassene Wunsch pflanzt einen.'}</div></div></div>`}
@@ -738,7 +738,7 @@ function addHTML(){return shead('Wunsch eingraben')+`<button class="linkb small"
 <div class="fl">Was für ein Ding?<div class="seg" data-group="cat">${Object.entries(CATS).map(([k,v])=>`<button data-act="f" data-k="cat" data-v="${k}" aria-pressed="${F.cat===k}">${v}</button>`).join('')}</div></div>
 <div class="fl">Warum gerade jetzt?<div class="seg" data-group="why">${Object.entries(WHYS).map(([k,v])=>`<button data-act="f" data-k="why" data-v="${k}" aria-pressed="${F.why===k}">${v}</button>`).join('')}</div></div>
 <label class="fl">Wo würde es wohnen?<input type="text" data-f="place" maxlength="60" placeholder="z. B. Regal im Flur" value="${esc(F.place)}"></label>
-<div class="fl">Wie groß ist die Lust?<div class="nuts" data-group="urge">${[1,2,3,4,5].map(n=>`<button data-act="f" data-k="urge" data-v="${n}" aria-pressed="${F.urge>=n}" aria-label="${n} von 5">${nut()}</button>`).join('')}</div></div>
+<div class="fl">Wie groß ist die Kauflust?<div class="nuts" data-group="urge">${[1,2,3,4,5].map(n=>`<button data-act="f" data-k="urge" data-v="${n}" aria-pressed="${F.urge>=n}" aria-label="${n} von 5">${nut()}</button>`).join('')}</div></div>
 <div class="fl">Wartezeit<div id="waitc">${waitChips()}</div></div>
 <label class="fl">Link (optional)<input type="url" data-f="link" placeholder="https://" value="${esc(F.link)}"></label>
 <label class="cb"><input type="checkbox" data-f="gift" ${F.gift?'checked':''}> Darf auf den Wunschzettel (zum Verschenken)</label>
@@ -748,7 +748,7 @@ function addHTML(){return shead('Wunsch eingraben')+`<button class="linkb small"
 function wishHead(w){const days=Math.max(0,Math.round((now()-w.created)/DAY));
  const bi=budgetInfo();return `<p class="soft">${eur(w.price)}${hours(+w.price)} · ${CATS[w.cat]||''} · ${WHYS[w.why]||''}</p>${isK()?`<p class="small soft">≈ ${nutTxt(w.price)}${bi?` · ${Math.round(w.price/bi.b*100)} % vom Monatsbudget`:''}</p>`:''}<p class="small soft">Eingegraben am ${fdate(w.created)} (vor ${days} ${days===1?'Tag':'Tagen'})${w.place?' · soll wohnen: '+esc(w.place):''}</p>${w.link&&/^https?:\/\//.test(w.link)?`<a class="linkb" href="${esc(w.link)}" target="_blank" rel="noopener">Link öffnen</a>`:''}`}
 function urgeHist(w){const pts=[{u:w.urge,t:w.created},...w.checks];
- return `<div><p class="small soft" style="margin-bottom:6px">Lust im Verlauf</p><div style="display:flex;gap:4px;align-items:flex-end;height:54px">${pts.slice(-14).map(p=>`<span title="${fdate(p.t)}" style="flex:1;max-width:26px;height:${p.u*20}%;background:var(--kaki);border-radius:5px 5px 2px 2px;opacity:${.45+p.u*.11}"></span>`).join('')}</div></div>`}
+ return `<div><p class="small soft" style="margin-bottom:6px">Kauflust im Verlauf</p><div style="display:flex;gap:4px;align-items:flex-end;height:54px">${pts.slice(-14).map(p=>`<span title="${fdate(p.t)}" style="flex:1;max-width:26px;height:${p.u*20}%;background:var(--kaki);border-radius:5px 5px 2px 2px;opacity:${.45+p.u*.11}"></span>`).join('')}</div></div>`}
 function openWish(id){const w=W(id);if(!w)return;const r=st(w);
  if(r==='ripe')return decide(id);
  if(r==='fit'){const bi=budgetInfo();return sheet(shead(esc(w.name))+wishHead(w)+(isSpar(w)?sparBox(w):`<div class="card" style="padding:14px"><b style="font-weight:600">Die Wartezeit isch um, aber des Glas isch zu leer.</b><p class="small soft" style="margin-top:6px">Noch ${eur(Math.max(0,bi.rest))} im ${esc(bi.mon)}, der Wunsch kostet ${eur(w.price)}. Im neuen Monat isch's Glas wieder voll, dann wird er reif.</p></div>`)+`
@@ -758,7 +758,7 @@ function openWish(id){const w=W(id);if(!w)return;const r=st(w);
  if(r==='wait')return sheet(shead(esc(w.name))+wishHead(w)+(isSpar(w)?sparBox(w):'')+`
 <div class="card" style="padding:14px"><b style="font-weight:600">Noch ${daysLeft(w)} ${daysLeft(w)===1?'Tag':'Tage'} Gaman</b><span class="bar"><i style="width:${(prog(w)*100).toFixed(0)}%"></i></span><p class="small soft" style="margin-top:8px">Reif am ${fdate(w.due)}</p></div>
 ${urgeHist(w)}
-<div class="fl">Lust heute<div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-pressed="${checkedToday(w)&&w.checks.length&&lastU(w)>=n}" aria-label="${n} von 5">${nut()}</button>`).join('')}</div></div>
+<div class="fl">Kauflust heute<div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-pressed="${checkedToday(w)&&w.checks.length&&lastU(w)>=n}" aria-label="${n} von 5">${nut()}</button>`).join('')}</div></div>
 <details class="usd"><summary>Gebraucht kaufen oder leihen? Schon mal nachschauen</summary>${usedLinks(w)}</details>
 <button class="btn" data-act="letNow" data-id="${esc(w.id)}">Schon jetzt loslassen</button>
 ${w.why==='ersatz'?`<button class="btn line" data-act="decide" data-id="${esc(w.id)}">Notfall: jetzt entscheiden</button>`:''}
@@ -768,7 +768,7 @@ ${w.why==='ersatz'?`<button class="btn line" data-act="decide" data-id="${esc(w.
 
 function decide(id){D={id,ans:{},step:'check',kk:kkDef(W(id))};sheet(decHTML())}
 function verdict(){const w=W(D.id),a=D.ans,n=Object.keys(a).length;let pro=0;QS.forEach(q=>{if(q.good&&a[q.k]===q.good)pro++});
- const bi=budgetInfo(),drop=w.urge-lastU(w),pre=(bi&&+w.price>bi.rest?'Des passt grad nicht mehr ins Glas. ':'')+(drop>=2?'Dei Lust isch deutlich g\'sunke. ':drop>=1?'Die Lust isch e bissle kleiner worre. ':lastU(w)>=4&&w.checks.length?'Die Lust hält sich. ':'');
+ const bi=budgetInfo(),drop=w.urge-lastU(w),pre=(bi&&+w.price>bi.rest?'Des passt grad nicht mehr ins Glas. ':'')+(drop>=2?'Dei Kauflust isch deutlich g\'sunke. ':drop>=1?'Die Kauflust isch e bissle kleiner worre. ':lastU(w)>=4&&w.checks.length?'Die Kauflust hält sich. ':'');
  if(n<3)return pre+'Beantworte ein paar Fragen, dann sag ich dir, was ich denke.';
  if(pro>=3&&a.alt==='ja')return pre+'Klingt nach echtem Bedarf. Aber gebraucht oder geliehen tät\'s au, des spart Geld und Ressourcen.';
  if(pro>=4)return pre+'Do spricht viel dafür. Gönn dir\'s, mit festem Platz und einem Ausgleich.';
@@ -776,7 +776,7 @@ function verdict(){const w=W(D.id),a=D.ans,n=Object.keys(a).length;let pro=0;QS.
  return pre+'Ehrlich? Lass es los. Dann wächst ein Baum, und das Geld bleibt da.'}
 function decHTML(){const w=W(D.id);
  if(D.step==='check')return shead(esc(w.name))+wishHead(w)+budNote(effPrice(w))+`
-<div class="card" style="padding:14px"><p class="small soft">Lust beim Eingraben ${nm(w.urge)}</p><p class="small soft" style="margin-top:4px">Lust zuletzt ${nm(lastU(w))}</p></div>
+<div class="card" style="padding:14px"><p class="small soft">Kauflust beim Eingraben ${nm(w.urge)}</p><p class="small soft" style="margin-top:4px">Kauflust zuletzt ${nm(lastU(w))}</p></div>
 <div><h3>Gaman-Check</h3>${QS.map(q=>`<div class="q"><span>${q.q}</span><div class="seg" data-group="q-${q.k}">${['ja','nein'].map(v=>`<button data-act="ans" data-k="${q.k}" data-v="${v}" aria-pressed="${D.ans[q.k]===v}">${v==='ja'?'Ja':'Nein'}</button>`).join('')}</div></div>`).join('')}</div>
 <div class="verdict" id="verdict"><b style="font-family:var(--serif);font-weight:400">Kurumi meint:</b> ${esc(verdict())}</div>
 <button class="btn" style="background:var(--matcha)" data-act="letNow" data-id="${esc(w.id)}">Loslassen – ein Baum wächst</button>
@@ -849,7 +849,7 @@ const A={
  urge:b=>{const w=W(b.dataset.id),u=+b.dataset.u,today=w.checks.findIndex(c=>dk(c.t)===dk(now()));
   if(today>=0)w.checks[today]={t:now(),u};else w.checks.push({t:now(),u});save();
   const inSheet=b.closest('.sheetd');if(inSheet){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.u<=u))}
-  render();toast(u<w.urge?'Die Lust wird kleiner. Gaman wirkt!':u>w.urge?'Die Lust wächst? Dann erst recht warten.':'Notiert.')},
+  render();toast(u<w.urge?'Die Kauflust wird kleiner. Gaman wirkt!':u>w.urge?'Die Kauflust wächst? Dann erst recht warten.':'Notiert.')},
  kuru:b=>{tipI++;const t=$('#tip');if(t)t.textContent=TIPS[tipI%TIPS.length];const m=b.closest('.mascot');if(m){m.classList.remove('hop');void m.getBBox();m.classList.add('hop');m.querySelectorAll('.pop').forEach(x=>x.remove());const e=['♪','!','✦','♡','?'][tipI%5];
   m.insertAdjacentHTML('beforeend',`<g class="pop"><circle cx="90" cy="4" r="11" fill="#fff" stroke="#4a2a18" stroke-width="1.6"/><path d="M82 12l-4 6 8-3z" fill="#fff" stroke="#4a2a18" stroke-width="1.4" stroke-linejoin="round"/><text x="90" y="9.5" text-anchor="middle" font-size="15" font-weight="700" fill="#e07b39">${e}</text></g>`);setTimeout(()=>m.querySelectorAll('.pop').forEach(x=>x.remove()),1400)}},
  ans:b=>{D.ans[b.dataset.k]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
