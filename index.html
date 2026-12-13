@@ -339,12 +339,18 @@ details.how{background:var(--paper);border-radius:16px;padding:2px 14px}details.
 details.how summary::-webkit-details-marker{display:none}details.how summary:after{content:"+";font:600 18px var(--sans);color:var(--soft)}details.how[open] summary:after{content:"–"}
 details.how p{padding-bottom:12px;font-size:15px}
 </style>
+<style>
+.mainact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.btn.scanq{width:auto;display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ai),0 4px 0 var(--ai)}
+.btn.scanq svg{width:24px;height:24px;color:var(--ai)}.btn.scanq span{font-weight:600}
+:root[data-theme=dark] .btn.scanq svg{color:#9fbdf0}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.scanq svg{color:#9fbdf0}}
+</style>
 <div class="app" id="app"><header class="noren"><div class="mon">我慢</div><p class="kick" style="color:#f6f0e4;opacity:.75">Gaman · geduldig bleiben</p><h1>Kruschtel-Gaman</h1><p>Pressiert's? Erst eingraben, dann entscheiden.</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header></div>
 <nav class="tabs" id="tabs"></nav>
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v10';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v11';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
@@ -667,7 +673,7 @@ function heute(s){const items=[],pc=isK()?pendingClose():null,todo=s.wait.filter
 const TOUR=[
  {sel:'.scene',t:'Des isch dein Garten. Jede Nuss im Beet isch ein eingegrabener Wunsch, jeder Baum ein losgelassener.'},
  {sel:'#heute',t:'Hier steht immer nur des, was heute dran isch: ein reifer Wunsch, der Habenwill-Check oder der Monatsabschluss.'},
- {sel:'.btn.k[data-act=add]',t:'Hier gräbst du einen neuen Wunsch ein. Je teurer er isch, desto länger reift er. Wie stark du ihn willsch, zeigsch mit Flammen.'},
+ {sel:'.mainact',t:'Links gräbst du einen neuen Wunsch ein: Je teurer, desto länger reift er, und den Habenwill zeigsch mit Flammen. Rechts trägsch du ein, was du schon gekauft hast, auch per Kassenbon-QR.'},
  {sel:'.card.quest',t:'Deine ersten Schritte. Ich sag dir immer, was als Nächstes kommt.'},
  {sel:'.tiles',t:'Deine Kacheln: was du gespart hast, des Nuss-Glas mit deinem Budget und des Abo-Beet. Nüsse sind bei mir Geld. Tipp drauf, dann geht\'s in die Ansicht.'},
  {sel:'#wort',t:'Jeden Tag ein Wort, mal japanisch, mal badisch. Mit ↻ gibt\'s noch eins.'},
@@ -876,7 +882,7 @@ function guideHTML(){const sec=(t,b)=>`<details class="how"><summary>${t}</summa
 <div class="howl">${sec('1. Wünsche eingraben','Alles, was du kaufen möchtest, gräbst du als Nuss im Garten ein: mit Preis, Grund, Auslöser und dem Platz, wo es wohnen würde. Je teurer, desto länger reift der Wunsch: bis 20 € drei Tage, bis 100 € eine Woche, bis 300 € zwei Wochen, darüber einen Monat. Die Stufe stellst du unter „Mehr“ ein.')}
 ${sec('2. Habenwill in Flammen','Wie stark du etwas willst, zeigst du mit 1 bis 5 Flammen. Während der Wartezeit fragt Kurumi ab und zu nach. So siehst du, ob der Habenwill bleibt oder verfliegt.')}
 ${sec('3. Reif? Gaman-Check','Ist die Wartezeit um, beantwortest du fünf kurze Fragen. Dann entscheidest du: loslassen (ein Baum wächst und der Preis zählt als gespart), kaufen, gebraucht oder geliehen holen oder noch eine Woche warten.')}
-${sec('4. Neu da','Was du kaufst, bekommt einen festen Platz. Nach „1 rein, 1 raus“ darf dafür etwas Altes gehen, am besten über Kaizens Abgabe-Liste. Nach 30 Tagen fragt Kurumi, ob sich der Kauf bewährt hat.')}
+${sec('4. Neu da','Was du kaufst, bekommt einen festen Platz. Nach „1 rein, 1 raus“ darf dafür etwas Altes gehen, am besten über Kaizens Abgabe-Liste. Nach 30 Tagen fragt Kurumi, ob sich der Kauf bewährt hat. Spontan gekauft? Mit „Gekauft?“ im Garten trägst du es nach, auch per Foto vom QR-Code auf dem Kassenbon.')}
 ${sec('5. Nuss-Glas und Haushaltsbuch','Nüsse sind Geld. Mit einem Monatsbudget füllt sich das Nuss-Glas. Eingegrabene Wünsche sind darin schon vorgemerkt. Ein Wunsch wird erst reif, wenn er ins Glas passt. Am Monatsende schließt du ab, und der Rest wandert in den Wintervorrat für dein Sparziel. Teure Wünsche bekommen ein eigenes Spar-Säckchen.')}
 ${sec('6. Abo-Beet','Abos sind Ranken, die jeden Monat Nüsse ziehen. Ab dem 20. fragt Kurumi, welche du genutzt hast, und erinnert vor dem Ende von Probeabos. Kündigst du, blüht ein Kirschbaum.')}
 ${sec('7. Belohnungen','Bäume für Losgelassenes, Kirschbäume für gekündigte Abos, Hanko-Stempel für besondere Momente und Besuch aus Kaizen: Pon, Hari, Fuku und Tsuru kommen bei Meilensteinen vorbei.')}</div>
@@ -900,7 +906,7 @@ function vGarten(s){
 <div class="speech"><b>Kurumi</b><span id="tip">${esc(sayLine(s))}</span></div>
 <div class="stack" style="margin-top:20px">
 ${heute(s)}
-<button class="btn k" data-act="add">Wunsch eingraben</button>
+<div class="mainact"><button class="btn k" data-act="add">Wunsch eingraben</button><button class="btn scanq" data-act="quickScan" aria-label="Gekauft? Kassenbon scannen oder Kauf nachtragen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3z" fill="currentColor"/></svg><span>Gekauft?</span></button></div>
 ${questCard()}
 ${tiles(s)}
 ${wordCard()}</div>`}
@@ -918,7 +924,7 @@ ${ws.length?`<ul class="wl">${ws.map(w=>`<li><button class="wrow" data-act="open
 <button class="btn k" data-act="add">Wunsch eingraben</button></div>`}
 
 function vNeu(s){const ws=[...s.buy,...s.alt].sort((a,b)=>b.decided-a.decided);
- return `<div class="top"><h1 class="title">Neu da</h1></div><p class="soft" style="margin-top:8px">Was neu einzieht, braucht einen festen Platz. Und dafür darf etwas Altes gehen: 1 rein, 1 raus.</p>
+ return `<div class="top"><h1 class="title">Neu da</h1></div><button class="scanbtn" data-act="quick" style="margin:14px 0 16px;width:100%;border:0;font:inherit;text-align:left"><span class="qri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3z" fill="currentColor"/></svg></span><span><b>Kauf nachtragen</b><small>Was ohne Eingraben gekauft wurde – auch per Kassenbon-QR</small></span></button><p class="soft" style="margin-top:8px">Was neu einzieht, braucht einen festen Platz. Und dafür darf etwas Altes gehen: 1 rein, 1 raus.</p>
 <div class="stack" style="margin-top:20px">${ws.length?ws.map(w=>{const rd=now()>=revDue(w),dl=Math.ceil((revDue(w)-now())/DAY);
  return `<article class="neu"><div class="sh-h"><div><h3>${esc(w.name)}</h3><p class="soft small">${w.outcome==='alt'?'Gebraucht / geliehen':'Gekauft'} am ${fdate(w.decided)} · ${eur(w.paid)}${w.sample?' · Beispiel':''}</p></div><button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Ändern</button></div>
 <div class="kv"><span>Platz</span>${w.home?`<b style="font-weight:600">${esc(w.home)}</b>`:`<button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Platz festlegen</button>`}</div>
@@ -1188,6 +1194,7 @@ ${isK()?kkSeg(F.kk,'f'):''}
  btab:b=>{S.btab=b.dataset.v;save();render()},
  tabB:b=>{S.btab=b.dataset.v;S.tab='bilanz';save();render();scrollTo(0,0)},
  guide:()=>sheet(guideHTML()),
+ quickScan:()=>{A.quick();const f=$('#scanf');if(f)try{f.click()}catch(e){}},
  resetGo:()=>{S=blank();save();closeSheet();render();scrollTo(0,0)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=A[b.dataset.act];if(a){if(b.tagName!=='A')e.preventDefault();a(b)}});
