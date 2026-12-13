@@ -143,7 +143,7 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 @keyframes drop{to{transform:translate(var(--dx),105vh) rotate(540deg)}}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="olf" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="d"/><feFlood flood-color="#4a3a3a"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <style>
 :root{--matchaL:#9db46b;--soilL:#c49a6c;--kura:#f6f1e6;--roof:#3d4558;--stone:#aaa69c;--stoneD:#8b877d;--bamboo:#b89b62;--snow:#eef0ee;--aiT:#2f4f86}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--matchaL:#a7c27a;--soilL:#8a6447;--kura:#cfc9bd;--roof:#1b2133;--stone:#5f6470;--stoneD:#4a4f5a;--bamboo:#8a7448;--snow:#c3cad3;--aiT:#9fbdf0}}
@@ -285,12 +285,38 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 .wzin{border:0;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);padding:14px;font-size:18px;width:100%}
 .nuts.big button{width:52px;height:56px}.nuts.big button svg{width:34px;height:38px}
 </style>
+<style>
+.uses{display:flex;gap:4px;margin-top:6px}.uses i{width:10px;height:10px;border-radius:50%;display:block}
+.u-ja{background:var(--matcha)}.u-kaum{background:#d9b44a}.u-nein{background:var(--hanko)}
+.uses.big{gap:12px;font-size:12px;color:var(--soft)}.uses.big span{display:flex;flex-direction:column;align-items:center;gap:4px}.uses.big i{width:16px;height:16px}
+.lc .seg button{min-height:36px;padding:5px 10px;font-size:13px}
+.lc{grid-template-columns:minmax(0,1fr);}
+@media(min-width:420px){.lc{grid-template-columns:minmax(0,1fr) auto}}
+</style>
+<style>
+.vis{transform-box:fill-box;transform-origin:50% 100%}
+.vis-tsuru{animation:fly 6s ease-in-out infinite}@keyframes fly{50%{transform:translate(14px,-5px) rotate(-4deg)}}
+.vis-pon,.vis-hari{animation:bob 3.4s ease-in-out infinite}.vis-hari{animation-delay:-1.7s}@keyframes bob{50%{transform:translateY(-1.5px)}}
+.fvisit{display:flex;justify-content:center;align-items:flex-end;gap:6px;padding-top:8px}.fv{width:120px}.fk{width:92px}.fv svg,.fk svg{width:100%;height:auto;display:block;overflow:visible}
+.center{text-align:center}
+.frow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.frb{border:0;background:var(--sheet);border-radius:18px;padding:10px 6px;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--hair),0 4px 0 var(--hair);font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.frb svg{width:54px;height:54px;overflow:visible}.frb b{font-size:13px}.frb span{font-size:11.5px;color:var(--soft);line-height:1.25}
+.frb.off{cursor:default;opacity:.7}.frb .q{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 26px var(--serif);color:var(--soft);box-shadow:inset 0 0 0 2px var(--hair);outline:2px dashed var(--hair);outline-offset:-2px}
+.kdig{transform-box:fill-box;transform-origin:50% 100%;animation:kgo 2.8s ease-in-out}
+@keyframes kgo{0%{transform:translate(0,0)}11%{transform:translate(calc(var(--dx)*.5),-16px)}22%,28%{transform:translate(var(--dx),0)}32%{transform:translate(var(--dx),2px) rotate(-7deg)}38%{transform:translate(var(--dx),0) rotate(7deg)}44%{transform:translate(var(--dx),2px) rotate(-7deg)}50%,60%{transform:translate(var(--dx),0) rotate(0)}71%{transform:translate(calc(var(--dx)*.5),-16px)}82%,100%{transform:translate(0,0)}}
+.digwrap{transform-box:fill-box;transform-origin:50% 100%;animation:mgrow 2.8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes mgrow{0%,52%{transform:scale(.2,0)}70%{transform:scale(1.12,.9)}80%,100%{transform:scale(1)}}
+.fallnut{animation:nfall 2.8s ease-in both}@keyframes nfall{0%,36%{transform:translateY(-70px);opacity:0}40%{opacity:1;transform:translateY(-70px)}52%{transform:translateY(0);opacity:1}58%,100%{transform:translateY(4px);opacity:0}}
+.dust{animation:dust 2.8s ease-out both}@keyframes dust{0%,28%{opacity:0;transform:translate(0,0)}30%{opacity:1}52%,100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
+@media (prefers-reduced-motion:reduce){.fallnut,.dust{display:none}}
+</style>
 <div class="app" id="app"><header class="noren"><div class="mon">我慢</div><p class="kick" style="color:#f6f0e4;opacity:.75">Gaman · geduldig bleiben</p><h1>Kruschtel-Gaman</h1><p>Pressiert's? Erst eingraben, dann entscheiden.</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header></div>
 <nav class="tabs" id="tabs"></nav>
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v7';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v8';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
@@ -300,6 +326,7 @@ const fdate=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'shor
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>0?n:0};
 const CATS={kleid:'Kleidung',tech:'Technik',haus:'Haushalt',hobby:'Hobby',deko:'Deko',medien:'Bücher & Medien',spiel:'Spielzeug',sonst:'Sonstiges'};
 const WHYS={ersatz:'Ersatz für Kaputtes',besser:'Besser als meins',lust:'Einfach haben wollen',angebot:'Angebot / Rabatt',anlass:'Für einen Anlass'};
+const TRIG={werbung:'Werbung',social:'Social Media',laden:'Im Laden gesehen',andere:'Andere haben\'s',langeweile:'Langeweile',frust:'Frust oder Stress',bedarf:'Echter Bedarf'};
 const RULES={sanft:[[20,2],[100,5],[300,10],[1e9,21]],std:[[20,3],[100,7],[300,14],[1e9,30]],streng:[[20,7],[100,14],[300,30],[1e9,60]]};
 const RN={sanft:'Sanft',std:'Standard',streng:'Streng'};
 const QS=[{k:'have',q:'Habe ich schon etwas, das dasselbe kann?',good:'nein'},{k:'place',q:'Weiß ich genau, wo es wohnen wird?',good:'ja'},{k:'use',q:'Nutze ich es in den nächsten vier Wochen wirklich?',good:'ja'},{k:'full',q:'Würde ich auch den vollen Preis zahlen?',good:'ja'},{k:'alt',q:'Könnte ich es leihen, tauschen oder gebraucht kaufen?',good:null}];
@@ -312,6 +339,9 @@ const STAMPS=[
  {k:'kin',c:'均',n:'Gleichgewicht',d:'Fünfmal „1 rein, 1 raus“ geschafft',ok:s=>s.outs>=5,sq:1},
  {k:'chiku',c:'蓄',n:'Vorrat',d:'Zum ersten Mal etwas in den Wintervorrat gelegt',ok:()=>vault()>0||(S.goalsDone||0)>0},
  {k:'kakei',c:'家計',n:'Kakeibo',d:'Einen Monat im Budget abgeschlossen',ok:()=>Object.values(S.closed||{}).some(c=>c.left>=0),sq:1},
+ {k:'kai',c:'解',n:'Losgelöst',d:'Das erste Abo gekündigt',ok:()=>aboDone().length>0},
+ {k:'nen',c:'年',n:'Jahresplus',d:'Gekündigte Abos sparen 100 € im Jahr',ok:()=>aboDone().reduce((x,a)=>x+aboM(a)*12,0)>=100,sq:1},
+ {k:'ken2',c:'見',n:'Durchblick',d:'Alle Abos in einem Monat geprüft',ok:()=>aboActive().length>0&&aboActive().every(a=>aboUse(a,mkey(now())))},
  {k:'fuyu',c:'冬',n:'Winterfest',d:'Ein Sparziel erreicht',ok:()=>(S.goalsDone||0)>0||(+(S.set.goal||{}).amount>0&&vault()>=S.set.goal.amount)}];
 const TIPS=[
  'Pressiert\'s? Was morgen noch wichtig isch, isch\'s übermorgen au noch.',
@@ -332,7 +362,7 @@ const TIPS=[
  'Was neu einzieht, darf was Altes ablösen. Des isch mein Lieblingstrick aus Kaizen.'];
 
 let S=load(),F=null,D=null,tipI=Math.floor(Math.random()*TIPS.length);
-function blank(){return{v:1,wishes:[],stamps:[],set:{wage:0,strict:'std',theme:'auto',budget:0,city:'',mode:'gaman',nut:5,goal:{name:'',amount:0}},closed:{},vaultX:[],startM:null,goalsDone:0,qinit:true,qseen:[],questOff:false,toured:false,hpick:null,seen:false,tab:'garten',filt:'wait',lastTree:null}}
+function blank(){return{v:1,wishes:[],stamps:[],set:{wage:0,strict:'std',theme:'auto',budget:0,city:'',mode:'gaman',nut:5,goal:{name:'',amount:0}},closed:{},vaultX:[],abos:[],startM:null,goalsDone:0,qinit:true,qseen:[],questOff:false,toured:false,hpick:null,seen:false,tab:'garten',filt:'wait',lastTree:null}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v)return migrate(d)}catch(e){}return blank()}
 function migrate(d){const hq='qinit' in d,b=blank();d=Object.assign(b,d);if(!hq)d.qinit=false;d.set=Object.assign(blank().set,d.set||{});
  d.wishes=(d.wishes||[]).map(w=>Object.assign({checks:[],outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,gift:false,link:'',why:'lust',cat:'sonst',urge:3,sample:false,place:''},w));d.stamps=d.stamps||[];return d}
@@ -393,7 +423,7 @@ function tree(o){const{x,y,sz,t,w,snow}=o,g=w.id===S.lastTree?'grow':'';let c=''
  const sn=(cx,cy,rx)=>snow?`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${(rx*.38).toFixed(1)}" fill="#f7f4ee"/>`:'';
  if(t===1){c=`<path d="M-1 0C-2-10 4-16 1-24S-4-36 0-44" style="stroke:var(--trunk);stroke-width:3.4;fill:none;stroke-linecap:round"/><path d="M0-22 9-26M0-33-9-36" style="stroke:var(--trunk);stroke-width:2;fill:none"/>`+
   [[10,-27,10],[-10,-37,9],[1,-47,8]].map(([cx,cy,r])=>`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${(r*.55).toFixed(1)}" style="fill:var(--matchaD)"/><ellipse cx="${cx}" cy="${(cy-1.8).toFixed(1)}" rx="${(r*.78).toFixed(1)}" ry="${(r*.3).toFixed(1)}" style="fill:var(--matcha)"/>${sn(cx,(cy-r*.42).toFixed(1),(r*.72).toFixed(1))}`).join('')}
- else{const col=t===2?['#c4512b','var(--kaki)','#f4ac66']:['var(--matchaD)','var(--matcha)','var(--matchaL)'];
+ else{const col=t===2?['#c4512b','var(--kaki)','#f4ac66']:t===3?['#e98fae','#f4b6c8','#fde4ec']:['var(--matchaD)','var(--matcha)','var(--matchaL)'];
   c=`<path d="M-2.6 0-1.2-20h2.4L2.6 0z" style="fill:var(--trunk)"/><path d="M0-15 7-21M0-13-6-19" style="stroke:var(--trunk);stroke-width:1.6"/>
 <circle cx="-9" cy="-22" r="10" style="fill:${col[0]}"/><circle cx="10" cy="-23" r="10" style="fill:${col[0]}"/><circle cx="0" cy="-32" r="14" style="fill:${col[1]}"/><circle cx="-8" cy="-26" r="8" style="fill:${col[1]}"/><circle cx="-4" cy="-38" r="6" style="fill:${col[2]};opacity:.85"/><circle cx="7" cy="-30" r="4" style="fill:${col[2]};opacity:.6"/>${sn(0,-44,9)}${sn(-11,-30,5)}${sn(12,-31,5)}`}
  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sz.toFixed(2)})">${shade(14)}<g class="ol ${g}"><title>${esc(w.name)} – losgelassen</title>${c}</g></g>`}
@@ -419,8 +449,8 @@ function lantern(night,snow){return `<g class="ol" transform="translate(116 168)
 <rect x="-5" y="-31" width="10" height="10" style="fill:var(--stoneD)"/><rect x="-3" y="-29" width="6" height="6" style="fill:${night?'#ffcf7a':'var(--paper)'}"/>
 ${night?'<circle cx="0" cy="-26" r="16" fill="url(#glo)" opacity=".7"/>':''}
 <path d="M-12-31 0-39 12-31z" style="fill:var(--stone)"/><circle cx="0" cy="-41" r="2" style="fill:var(--stone)"/>${snow?'<path d="M-11-31.5 0-38.5 11-31.5q-11-2.5-22 0z" fill="#f7f4ee"/>':''}</g>`}
-function garden(){const s=stats(),d=new Date(),m=d.getMonth(),h=d.getHours(),snow=m===11||m<2,night=h>=19||h<6;
- const trees=s.let.slice(-30).map(w=>({w,snow,x:128+hash(w.id)*130,y:122+hash(w.id+'y')*34,sz:.55+Math.min(.85,Math.log10((+w.price||5)+1)/2.8),t:Math.floor(hash(w.id+'t')*3)})).sort((a,b)=>a.y-b.y);
+function garden(){let digX=null;const s=stats(),d=new Date(),m=d.getMonth(),h=d.getHours(),snow=m===11||m<2,night=h>=19||h<6;
+ const trees=[...s.let.slice(-30).map(w=>({w,snow,x:128+hash(w.id)*130,y:122+hash(w.id+'y')*34,sz:.55+Math.min(.85,Math.log10((+w.price||5)+1)/2.8),t:Math.floor(hash(w.id+'t')*3)})),...aboDone().slice(-10).map(a=>({w:{id:a.id,name:a.name+' (gekündigt)'},snow,x:128+hash(a.id)*130,y:122+hash(a.id+'y')*34,sz:.6+Math.min(.6,aboM(a)/40),t:3}))].sort((a,b)=>a.y-b.y);
  const wt=S.wishes.filter(w=>!w.outcome).sort((a,b)=>a.due-b.due).slice(0,6),n=wt.length;
  const flakes=snow?Array.from({length:22},(_,i)=>`<circle class="flake" cx="${(hash('f'+i)*360).toFixed(0)}" cy="${(hash('g'+i)*20-20).toFixed(0)}" r="${(1+hash('r'+i)*1.4).toFixed(1)}" fill="#fff" opacity=".85" style="animation-delay:-${(hash('d'+i)*6).toFixed(1)}s;animation-duration:${(5+hash('s'+i)*4).toFixed(1)}s"/>`).join(''):'';
  const stars=night?Array.from({length:16},(_,i)=>`<circle cx="${(hash('st'+i)*360).toFixed(0)}" cy="${(hash('sy'+i)*70).toFixed(0)}" r="${(.5+hash('sr'+i)).toFixed(1)}" fill="#fff" opacity="${(.35+hash('so'+i)*.5).toFixed(2)}"/>`).join(''):'';
@@ -438,12 +468,13 @@ ${cloud(70,42,1)}${cloud(196,26,.7)}${night?'':star(140,30,4,'#fff','tw')+star(2
 <rect y="78" width="360" height="44" fill="url(#mist)"/>
 ${kura(snow,night)}
 <path d="M0 124Q180 104 360 122V220H0z" style="fill:${snow?'var(--snow)':'var(--meadow)'}"/>
-${fence()}${vaultPile()}${trees.map(tree).join('')}${lantern(night,snow)}
+${fence()}${vines()}${vaultPile()}${trees.map(tree).join('')}${lantern(night,snow)}${visitors()}
 <ellipse cx="300" cy="150" rx="9" ry="3" style="fill:var(--stone)"/><ellipse cx="322" cy="160" rx="7" ry="2.6" style="fill:var(--stone)"/><ellipse cx="290" cy="166" rx="8" ry="2.8" style="fill:var(--stone)"/>
 <path d="M0 176Q180 164 360 176V220H0z" style="fill:var(--bed)"/><path d="M0 176Q180 164 360 176V220H0z" fill="url(#dots)"/><path d="M0 176Q180 164 360 176" style="stroke:var(--soilD);fill:none;opacity:.3"/>
 <g transform="translate(94 182) rotate(16)"><rect x="-1.5" y="-30" width="3" height="26" rx="1" style="fill:var(--trunk)"/><rect x="-4" y="-33" width="8" height="3" rx="1.5" style="fill:var(--trunk)"/><path d="M-6-6h12l-2 12q-4 3-8 0z" fill="#8c95a6"/></g>
-${wt.map((w,i)=>mound(w,140+(i+.5)*(212/Math.max(n,1)),190)).join('')}
-<g transform="translate(4 124) scale(.8)"><ellipse cx="46" cy="107" rx="28" ry="5" fill="#000" opacity=".14"/>${kuru(s.ripe.length||S.lastTree?'happy':'')}</g>
+${wt.map((w,i)=>{const mx=140+(i+.5)*(212/Math.max(n,1));if(w.id===S.digId)digX=mx;return w.id===S.digId?`<g class="digwrap">${mound(w,mx,190)}</g>`:mound(w,mx,190)}).join('')}
+${digX!=null?`<g transform="translate(${digX.toFixed(1)} 186)" aria-hidden="true"><g class="fallnut"><g transform="translate(-6 -14) scale(.5)" style="color:#a86a35">${nutP}</g></g>${[[-16,-14],[-9,-22],[0,-26],[9,-21],[16,-12],[-12,-4],[13,-5]].map(([tx,ty],j)=>`<circle class="dust" r="${j%2?2:2.8}" style="fill:var(--soil);--tx:${tx}px;--ty:${ty}px"/>`).join('')}</g>`:''}
+<g transform="translate(4 124) scale(.8)"><g class="${digX!=null?'kdig':''}" style="--dx:${digX!=null?((digX-34-40.8)/.8).toFixed(1):0}px"><ellipse cx="46" cy="107" rx="28" ry="5" fill="#000" opacity=".14"/>${kuru(s.ripe.length||S.lastTree||digX!=null?'happy':'')}</g></g>
 ${flakes}</svg>`}
 function forest(s){const L=s.let.slice(-24),n=L.length;if(!n)return '';const sp=Math.min(34,300/n);
  return `<svg class="forest" viewBox="0 0 340 74" role="img" aria-label="${n} Bäume im Gaman-Wald"><path d="M0 62Q170 54 340 62V74H0z" style="fill:var(--meadow)"/>${L.map((w,i)=>tree({w,x:(340-n*sp)/2+i*sp+sp/2,y:64,sz:.62+hash(w.id)*.25,t:Math.floor(hash(w.id+'t')*3),snow:false})).join('')}</svg>`}
@@ -521,7 +552,7 @@ const nutsOf=e=>Math.round((+e||0)/(+S.set.nut||5));
 const nutTxt=e=>{const n=nutsOf(e);return n+' '+(n===1?'Nuss':'Nüsse')};
 const kkDef=w=>w.why==='ersatz'?'bedarf':['medien','hobby'].includes(w.cat)?'kultur':'goennen';
 IC.sack='<svg class="ic" viewBox="0 0 26 26" aria-hidden="true"><path d="M9.5 6.5h7l-1.8 3c5 1.8 7.3 5.6 7.3 8.6 0 4-4 6-9 6s-9-2-9-6c0-3 2.3-6.8 7.3-8.6z" style="fill:var(--bamboo);stroke:var(--line);stroke-width:1.2;stroke-linejoin:round"/><path d="M9 6.5h8" style="stroke:var(--trunk);stroke-width:2.2;stroke-linecap:round"/><g transform="translate(8.6 12.4) scale(.38)" style="color:#8a5a34">'+nutP+'</g></svg>';
-function vault(){return Object.values(S.closed||{}).reduce((a,c)=>a+(+c.toVault||0),0)+(S.vaultX||[]).reduce((a,x)=>a+(+x.a||0),0)}
+function vault(){return Object.values(S.closed||{}).reduce((a,c)=>a+(+c.toVault||0)+(+c.aboVault||0),0)+(S.vaultX||[]).reduce((a,x)=>a+(+x.a||0),0)}
 function pace(){const bi=budgetInfo();if(!bi)return null;const d=new Date(),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),rate=bi.b/dim;
  const mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)).getTime(),ms=new Date(d.getFullYear(),d.getMonth(),1).getTime(),ws=Math.max(mon,ms);
  const wsp=bought().filter(w=>w.decided>=ws&&mkey(w.decided)===mkey(now())).reduce((a,w)=>a+paidNet(w),0);
@@ -543,6 +574,7 @@ function closeHTML(k){const b=+S.set.budget,sp=spentIn(k),left=b-sp;
  return shead('Monatsabschluss '+esc(mname(k)))+`<div class="figs"><div><b>${eur(sp)}</b><span>ausgegeben</span></div><div><b>${eur(b)}</b><span>Budget</span></div><div><b>${eur(Math.abs(left))}</b><span>${left>=0?'übrig':'drüber'}</span></div></div>
 <div><h3>Wofür das Geld ging</h3><div style="margin-top:10px">${kkBars(k)}</div></div>
 ${left>0?`<div class="fl">Wohin mit den ${eur(left)}?<div class="dests"><label class="cb"><input type="radio" name="dest" value="vault" checked> In den Wintervorrat</label>${S.wishes.filter(w=>!w.outcome&&isSpar(w)).map(w=>`<label class="cb"><input type="radio" name="dest" value="${esc(w.id)}"> Ins Säckchen für „${esc(w.name)}“ <span class="soft small">(${eur(+w.saved||0)} von ${eur(w.price)})</span></label>`).join('')}<label class="cb"><input type="radio" name="dest" value="none"> Nirgends hin</label></div></div>`:''}
+${aboSavedMonth(k)>0?`<label class="cb"><input type="checkbox" id="tova" checked> ${eur(Math.round(aboSavedMonth(k)*100)/100)} aus gekündigten Abos in den Wintervorrat</label>`:''}
 ${S.wishes.some(w=>!w.outcome)?`<div class="fl">Diese Wünsche sind noch eingegraben. Kommen sie mit in den neuen Monat?<div class="dests">${S.wishes.filter(w=>!w.outcome).map(w=>`<label class="cb"><input type="checkbox" class="clet" value="${esc(w.id)}"> „${esc(w.name)}“ loslassen <span class="soft small">(${eur(w.price)})</span></label>`).join('')}</div><span class="small soft" style="font-weight:400">Nicht angehakte Wünsche bleiben eingegraben.</span></div>`:''}
 <p class="soft small">Kakeibo-Rückblick: Ein, zwei Sätze reichen. Alles ist freiwillig.</p>
 <label class="fl">Was hat sich diesen Monat gelohnt?<textarea class="ta" id="q1" rows="2"></textarea></label>
@@ -596,8 +628,11 @@ function questCard(){if(S.questOff)return '';const q=questState();if(!q.next)ret
 <button class="linkb small" data-act="questOff">Ausblenden</button></div>`}
 function heute(s){const items=[],pc=isK()?pendingClose():null,todo=s.wait.filter(w=>st(w)==='wait'&&!checkedToday(w)).slice(0,3);
  if(pc)items.push({k:'close',l:'Monatsabschluss',html:closeCard()});
+ aboActive().filter(trialSoon).forEach(a=>items.push({k:'trial-'+a.id,l:'Probeabo '+cut(a.name,14),html:`<div class="card ripe">${IC.glow}<h3>Probeabo endet bald</h3><p>„${esc(a.name)}“ läuft nur noch bis ${fdate(a.trial)}. Danach kostet's ${eur(a.price)} ${a.per==='y'?'im Jahr':'im Monat'}.</p><div class="row" style="margin-top:12px"><button class="btn" style="margin-top:0" data-act="aboCancel" data-id="${esc(a.id)}">Kündigen</button><button class="btn" style="margin-top:0;background:#fbe9d8;color:#2a1a10" data-act="aboKeep" data-id="${esc(a.id)}">Behalten</button></div></div>`}));
  if(s.ripe.length)items.push({k:'ripe',l:s.ripe.length===1?'1 reifer Wunsch':s.ripe.length+' reife Wünsche',html:`<div class="card ripe">${IC.glow}<h3>Reif zum Ausgraben</h3><p>${s.ripe.map(w=>esc(w.name)).join(', ')}</p><button class="btn" data-act="decide" data-id="${esc(s.ripe[0].id)}">${esc(s.ripe[0].name)} anschauen</button></div>`});
  if(todo.length)items.push({k:'lust',l:'Habenwill-Check',html:`<div class="card"><h3>Wie stark ist dein Habenwill heute?</h3><p class="soft small">Pro Wunsch einmal antippen. So siehst du, ob dein Habenwill bleibt oder verfliegt.</p><div style="margin-top:8px">${todo.map(w=>`<div class="lc"><span><b style="font-weight:600">${esc(w.name)}</b><br><span class="soft small">am Anfang ${nm(w.urge)}</span></span><div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-label="${n} von 5" aria-pressed="false">${nut()}</button>`).join('')}</div></div>`).join('')}</div></div>`});
+ const ac=new Date().getDate()>=20?aboActive().filter(a=>!aboUse(a,mkey(now()))&&now()-(a.start||0)>7*DAY):[];
+ if(ac.length)items.push({k:'abo',l:'Abo-Check',html:`<div class="card"><h3>Abo-Check für den ${esc(new Date().toLocaleDateString('de-DE',{month:'long'}))}</h3><p class="soft small">Hast du diese Abos diesen Monat wirklich genutzt?</p><div style="margin-top:8px">${ac.map(a=>`<div class="lc"><span><b style="font-weight:600">${esc(a.name)}</b><br><span class="soft small">${eur(aboM(a))} im Monat</span></span><div class="seg">${Object.entries(USEL).map(([v,l])=>`<button data-act="aboUse" data-id="${esc(a.id)}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div></div>`).join('')}</div></div>`});
  if(!items.length)return `<div id="heute"><p class="hl">Heute</p><div class="card calm"><h3>Heute isch alles erledigt</h3><p class="soft">Gaman! Wenn dich was reizt, grab's einfach ein.</p></div></div>`;
  const i=Math.max(0,items.findIndex(x=>x.k===S.hpick)),main=items[i],rest=items.filter((_,j)=>j!==i);
  return `<div id="heute"><p class="hl">Heute dran</p>${main.html}${rest.length?`<div class="also"><span>Danach:</span>${rest.map(r=>`<button class="chip2" data-act="hpick" data-v="${r.k}">${r.l}</button>`).join('')}</div>`:''}</div>`}
@@ -606,6 +641,7 @@ const TOUR=[
  {sel:'#heute',t:'Hier steht immer nur des, was heute dran isch: ein reifer Wunsch, der Habenwill-Check oder der Monatsabschluss.'},
  {sel:'.card.quest',t:'Deine ersten Schritte. Ich sag dir immer, was als Nächstes kommt.'},
  {sel:'.card.bud',t:'Des Nuss-Glas zeigt dein Monatsbudget. Gestrichelte Nüsse sind schon für Wünsche vorgemerkt.'},
+ {sel:'.card.abo',t:'Im Abo-Beet wachsen deine Abos als Ranken. Einmal im Monat frag ich, welche du nutzt. Was du kündigst, blüht als Kirschbaum.'},
  {sel:'.btn.k[data-act=add]',t:'Hier gräbst du einen neuen Wunsch ein. Je teurer er isch, desto länger reift er.'},
  {sel:'#tabs [data-v=wuensche]',t:'Unter „Wünsche“ findest du alles, was wartet, reif oder schon entschieden isch.'},
  {sel:'#tabs [data-v=neu]',t:'„Neu da“: Was du kaufst, kriegt einen festen Platz, und dafür darf was Altes gehen.'},
@@ -624,6 +660,7 @@ function tourShow(){document.querySelectorAll('.tour').forEach(x=>x.remove());co
 const WZ=[
  {k:'name',q:'Was wünschst du dir denn?',type:'text',ph:'z. B. Neue Kopfhörer'},
  {k:'price',q:'Und was kostet\'s ungefähr?',type:'num',ph:'Preis in €',hint:'Je teurer, desto länger darf\'s reifen.'},
+ {k:'trig',q:'Woher kam der Habenwill?',type:'seg',opts:TRIG,showHint:1,hint:'Kein Urteil, nur zum Verstehen. Später zeig ich dir, welche Auslöser bei dir verfliegen.'},
  {k:'why',q:'Warum gerade jetzt?',type:'seg',opts:WHYS,showHint:1},
  {k:'place',q:'Wo würde es bei dir wohnen?',type:'text',ph:'z. B. Regal im Flur',hint:'Ohne Platz zieht nix ein. Wenn dir nix einfällt, isch des auch schon eine Antwort.'},
  {k:'urge',q:'Wie stark isch dein Habenwill grad?',type:'nuts',hint:'Eine Nuss: nett. Fünf Nüsse: Ich will\'s sofort!'},
@@ -644,13 +681,122 @@ ${inp}<p class="hint" id="hint" ${tp.showHint?'':'hidden'}>${esc(hintText())}</p
 <div class="row">${i?'<button class="btn line" data-act="wzBack">Zurück</button>':''}<button class="btn k" data-act="wzNext">Weiter</button></div>
 <button class="linkb small" data-act="wzFull">Lieber alles auf einmal</button>`}
 function wzRender(){sb().innerHTML=wizHTML();sb().scrollTop=0;const x=sb().querySelector('.wzin');if(x)setTimeout(()=>x.focus(),50)}
-function render(){const s=stats(),t=S.tab;checkQuests();
- const v={garten:vGarten,wuensche:vWuensche,neu:vNeu,bilanz:vBilanz,mehr:vMehr}[t]||vGarten;
+function trigStats(){return Object.keys(TRIG).map(k=>{const ws=S.wishes.filter(w=>w.trig===k),L=ws.filter(w=>w.outcome==='let').length,B=ws.filter(w=>w.outcome==='buy'||w.outcome==='alt').length;return{k,n:ws.length,L,B,W:ws.length-L-B}}).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
+function trigLine(T){const dec=T.filter(x=>x.L+x.B>=2);if(!dec.length)return T.length?`Am häufigsten kommt dein Habenwill von „${TRIG[T[0].k]}“. Wenn mehr Wünsche entschieden sind, sag ich dir, welche Auslöser zu Fehlkäufen führen.`:'';
+ const buy=[...dec].sort((a,b)=>b.B/(b.L+b.B)-a.B/(a.L+a.B))[0],let_=[...dec].sort((a,b)=>b.L/(b.L+b.B)-a.L/(a.L+a.B))[0];
+ let t='';if(let_.L)t+=`Wünsche aus „${TRIG[let_.k]}“ verfliegen bei dir am ehesten: ${let_.L} von ${let_.L+let_.B} losgelassen. `;
+ if(buy!==let_&&buy.B)t+=`Bei „${TRIG[buy.k]}“ kaufsch am häufigsten (${buy.B} von ${buy.L+buy.B}). Da lohnt sich Gaman besonders.`;return t.trim()}
+function trigCard(){const T=trigStats();if(!T.length)return '';const mx=Math.max(...T.map(x=>x.n));
+ return `<div class="card"><h3>Deine Habenwill-Auslöser</h3><div class="legend" style="margin:8px 0 12px"><span><i style="background:var(--matcha)"></i>losgelassen</span><span><i style="background:var(--ai)"></i>gekauft</span><span><i style="background:var(--hair)"></i>wartet</span></div>
+<div class="brows">${T.map(x=>`<div class="br kkr"><span>${TRIG[x.k]}</span><span class="tr2" style="width:${(x.n/mx*100).toFixed(0)}%"><i style="width:${(x.L/x.n*100).toFixed(0)}%;background:var(--matcha)"></i><i style="width:${(x.B/x.n*100).toFixed(0)}%;background:var(--ai)"></i><i style="width:${(x.W/x.n*100).toFixed(0)}%;background:var(--hair)"></i></span><span class="soft">${x.n}</span></div>`).join('')}</div>
+${trigLine(T)?`<p class="kq" style="margin-bottom:0"><b>Kurumi:</b> ${esc(trigLine(T))}</p>`:''}</div>`}
+const trigSeg=sel=>`<div class="seg" data-group="trig">${Object.entries(TRIG).map(([k,v])=>`<button data-act="f" data-k="trig" data-v="${k}" aria-pressed="${sel===k}">${v}</button>`).join('')}</div>`;
+
+const ABOC={stream:'Streaming',musik:'Musik & Hörbücher',app:'Apps & Cloud',zeit:'Zeitung & Magazine',sport:'Sport & Fitness',sonst:'Sonstiges'};
+const ABOP=['Netflix','Spotify','Disney+','Amazon Prime','YouTube Premium','Audible','iCloud','Fitnessstudio','Zeitung','Handyvertrag'];
+const USEL={ja:'Ja, oft',kaum:'Kaum',nein:'Gar nicht'};
+const aboM=a=>a.per==='y'?(+a.price||0)/12:(+a.price||0);
+const aboActive=()=>(S.abos||[]).filter(a=>!a.cancelled);
+const aboDone=()=>(S.abos||[]).filter(a=>a.cancelled);
+const aboSaved=a=>a.cancelled?aboM(a)*Math.max(0,(now()-a.cancelled)/(30.44*DAY)):0;
+const aboUse=(a,k)=>(a.uses||[]).find(u=>u.m===k);
+const AB=id=>(S.abos||[]).find(a=>a.id===id);
+function aboHint(a){const u=(a.uses||[]).slice(-2);return u.length===2&&u.every(x=>x.v!=='ja')}
+const trialSoon=a=>a.trial&&!a.cancelled&&a.trial-now()<4*DAY&&a.trial>=now()-DAY;
+function aboSavedMonth(k){const[y,m]=k.split('-').map(Number),st0=new Date(y,m-1,1).getTime();return aboDone().filter(a=>a.cancelled<=st0).reduce((x,a)=>x+aboM(a),0)}
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+IC.vine='<svg class="ic" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 25C9 20 17 16 13 11S15 4 13 1" style="stroke:var(--matchaD);stroke-width:2;fill:none;stroke-linecap:round"/><path d="M12 20q-6-1-7-6q6 0 7 6zM14 14q6-1 7-6q-6 0-7 6zM12 8q-5-1-6-5q5 0 6 5z" style="fill:var(--matcha)"/></svg>';
+IC.sakura='<svg class="ic" viewBox="0 0 26 26" aria-hidden="true">'+[0,72,144,216,288].map(r=>`<ellipse cx="13" cy="7.5" rx="3.6" ry="5.4" transform="rotate(${r} 13 13)" fill="#f4b6c8" stroke="#d9789a" stroke-width=".8"/>`).join('')+'<circle cx="13" cy="13" r="2.4" fill="#e98fae"/></svg>';
+function vines(){const A1=aboActive().slice(0,8);return A1.map((a,i)=>{const x=151.2+i*12.5,h=Math.min(34,10+aboM(a)*1.4);let lv='';for(let j=0;j<Math.floor(h/6);j++){const y=120-j*6-4,s2=j%2?1:-1;lv+=`<path d="M${x+1.2} ${y}q${5*s2} -1 ${6*s2} -5q${-4*s2} 0 ${-6*s2} 5z" style="fill:var(--matcha)"/>`}
+ return `<g><title>${esc(a.name)}: ${eur(aboM(a))} im Monat</title><path d="M${x+1.2} 121C${x-3} ${121-h*.3} ${x+5} ${121-h*.6} ${x+1.2} ${121-h}" style="stroke:var(--matchaD);stroke-width:1.4;fill:none"/>${lv}</g>`}).join('')}
+function aboScene(){const A1=aboActive(),D1=aboDone(),n=Math.max(1,A1.length);
+ const sak=D1.slice(-8).map((a,i)=>({w:{id:a.id,name:a.name+' (gekündigt)'},x:30+hash(a.id)*300,y:96+hash(a.id+'y')*10,sz:.6+Math.min(.5,aboM(a)/40),t:3,snow:false})).sort((a,b)=>a.y-b.y).map(tree).join('');
+ const vn=A1.slice(0,7).map((a,i)=>{const x=40+(i+.5)*(280/Math.min(7,n)),h=24+Math.min(70,aboM(a)*2.6),warn=aboHint(a);let lv='';
+  for(let j=0;j<Math.floor(h/9);j++){const y=128-j*9-6,s2=j%2?1:-1;lv+=`<path d="M${x} ${y}q${8*s2} -2 ${10*s2} -8q${-7*s2} 0 ${-10*s2} 8z" style="fill:${warn&&j%3===0?'#c9b25a':'var(--matcha)'}"/>`}
+  return `<g class="ol" data-act="aboOpen" data-id="${esc(a.id)}" style="cursor:pointer"><title>${esc(a.name)}</title><rect class="no" x="${x-18}" y="${128-h-6}" width="36" height="${h+30}" fill="transparent"/>
+<path d="M${x} 129C${x-7} ${129-h*.33} ${x+7} ${129-h*.66} ${x} ${129-h}" style="stroke:var(--matchaD);stroke-width:2.2;fill:none;stroke-linecap:round"/>${lv}
+<g class="no" transform="translate(${(x+1).toFixed(1)} ${(121-h).toFixed(1)}) scale(.36)" style="color:#a86a35"><g transform="translate(-12 -12)">${nutP}</g></g>
+<g transform="translate(${x.toFixed(1)} 139) rotate(-2)"><rect x="-19" y="-6" width="38" height="12" rx="2" style="fill:${warn?'#f2d9a0':'#ead8b6'};stroke:#9a744d;stroke-width:.8"/><text x="0" y="2.6" text-anchor="middle" class="mlab">${esc(cut(a.name,10))}</text></g></g>`}).join('');
+ return `<svg viewBox="0 0 360 160" role="img" aria-label="Abo-Beet mit ${A1.length} Abos und ${D1.length} gekündigten"><defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<rect width="360" height="160" fill="url(#sky2)"/><path d="M0 92Q90 74 180 86T360 82V160H0z" style="fill:var(--hill)"/><path d="M0 104Q180 92 360 104V160H0z" style="fill:var(--meadow)"/>${sak}
+<g class="ol"><rect x="20" y="22" width="4" height="108" rx="1.5" style="fill:var(--bamboo)"/><rect x="336" y="22" width="4" height="108" rx="1.5" style="fill:var(--bamboo)"/>${[34,58,82,106].map(y=>`<rect x="20" y="${y}" width="320" height="2.6" rx="1.3" style="fill:var(--bamboo)"/>`).join('')}</g>
+<path d="M0 128Q180 122 360 128V160H0z" style="fill:var(--bed)"/><path d="M0 128Q180 122 360 128V160H0z" fill="url(#dots)"/>
+${vn||'<text x="180" y="80" text-anchor="middle" class="mlab" style="font-size:11px;fill:var(--soft)">Noch keine Abos eingepflanzt</text>'}</svg>`}
+function aboLine(m){const A1=aboActive(),h=A1.find(aboHint);if(!A1.length)return 'Trag deine Abos ein: Streaming, Musik, Fitnessstudio, Zeitung. Jedes zieht jeden Monat ein paar Nüsse aus dem Glas.';
+ if(h)return `„${h.name}“ hast du zuletzt kaum genutzt. Kündigen spart ${eur(Math.round(aboM(h)*12))} im Jahr, und ein Kirschbaum blüht.`;
+ return `Deine Abos kosten ${eur(Math.round(m*12))} im Jahr${S.set.wage>0?`, des sind ${Math.round(m*12/S.set.wage)} Stunden Arbeit`:''}. Einmal im Monat frag ich dich, welche du wirklich nutzt.`}
+function aboCard(){const A1=aboActive(),D1=aboDone();
+ if(!A1.length&&!D1.length)return QUESTS[2].ok()||S.wishes.some(w=>w.sample)?`<button class="card budin abo" data-act="tab" data-v="abo">${IC.vine.replace('class="ic"','class="ic big2"')}<span><b>Abo-Beet anlegen</b><small>Streaming, Musik, Fitnessstudio: Abos ziehen jeden Monat Nüsse. Schauen wir, welche sich lohnen.</small></span></button>`:'';
+ const m=A1.reduce((x,a)=>x+aboM(a),0),hn=A1.filter(aboHint).length;
+ return `<button class="card budin abo" data-act="tab" data-v="abo">${IC.vine.replace('class="ic"','class="ic big2"')}<span><b>Abo-Beet</b><small>${A1.length} ${A1.length===1?'Abo':'Abos'} · ${eur(m)} im Monat · ${eur(Math.round(m*12))} im Jahr${hn?` · <span class="neg">${hn} zum Überdenken</span>`:''}</small></span></button>`}
+function aboRow(a){const k=mkey(now()),u=aboUse(a,k),last=(a.uses||[]).slice(-3);
+ return `<li><button class="wrow" data-act="aboOpen" data-id="${esc(a.id)}"><span class="ring">${a.cancelled?IC.sakura.replace('class="ic"','class="ic big2"'):IC.vine.replace('class="ic"','class="ic big2"')}</span><span><b>${esc(a.name)}</b><small>${a.cancelled?`gekündigt ab ${fdate(a.cancelled)} · bisher ${eur(Math.round(aboSaved(a)))} gespart`:`${eur(a.price)} ${a.per==='y'?'im Jahr':'im Monat'}${a.per==='y'?' · '+eur(aboM(a))+' im Monat':''} · ${ABOC[a.cat]||''}${a.sample?' · Beispiel':''}`}</small>
+${!a.cancelled&&last.length?`<span class="uses">${last.map(x=>`<i class="u-${x.v}" title="${esc(mname(x.m))}: ${USEL[x.v]}"></i>`).join('')}</span>`:''}</span>
+<span>${a.cancelled?'<span class="tag let">gekündigt</span>':trialSoon(a)?'<span class="tag ripe">Probe endet</span>':aboHint(a)?'<span class="tag ripe">Kündigen?</span>':u?'':'<span class="tag">prüfen</span>'}</span></button></li>`}
+function vAbo(){const A1=aboActive().sort((a,b)=>aboM(b)-aboM(a)),D1=aboDone(),m=A1.reduce((x,a)=>x+aboM(a),0),sv=D1.reduce((x,a)=>x+aboSaved(a),0),ys=D1.reduce((x,a)=>x+aboM(a)*12,0);
+ return `<div class="top"><button class="linkb" data-act="tab" data-v="garten">← Zurück zum Garten</button></div><h1 class="title" style="margin-top:4px">Abo-Beet</h1>
+<p class="soft" style="margin-top:6px">Abos sind Ranken: Sie ziehen jeden Monat Nüsse. Was du kündigst, blüht als Kirschbaum.</p>
+<div class="scene" style="margin-top:16px">${aboScene()}</div>
+<div class="stack" style="margin-top:18px"><div class="figs"><div>${IC.vine}<b>${eur(Math.round(m))}</b><span>im Monat</span></div><div>${IC.coin}<b>${eur(Math.round(m*12))}</b><span>im Jahr</span></div><div>${IC.sakura}<b>${eur(Math.round(sv))}</b><span>gespart durch Kündigen${ys?` (${eur(Math.round(ys))} im Jahr)`:''}</span></div></div>
+<div class="speech"><b>Kurumi</b><span>${esc(aboLine(m))}</span></div>
+${A1.length?`<ul class="wl">${A1.map(aboRow).join('')}</ul>`:''}
+<button class="btn k" data-act="aboForm">Abo eintragen</button>
+${D1.length?`<div><h3 style="margin-bottom:10px">Gekündigt</h3><ul class="wl">${D1.sort((a,b)=>b.cancelled-a.cancelled).map(aboRow).join('')}</ul></div>`:''}
+<p class="small soft">Tipp: Seit Juli 2022 brauchen online abgeschlossene Verträge in Deutschland einen gut sichtbaren Kündigungsbutton.</p></div>`}
+function aboFormHTML(a){a=a||{};F={cat:a.cat||'stream',per:a.per||'m'};const tr=a.trial?new Date(a.trial):null,trv=tr?`${tr.getFullYear()}-${String(tr.getMonth()+1).padStart(2,'0')}-${String(tr.getDate()).padStart(2,'0')}`:'';
+ return shead(a.id?'Abo bearbeiten':'Abo eintragen')+`<label class="fl">Was für ein Abo?<input type="text" id="an" maxlength="40" value="${esc(a.name||'')}" placeholder="z. B. Streamingdienst"></label>
+${a.id?'':`<div class="seg">${ABOP.map(p=>`<button data-act="aboPre" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div>`}
+<label class="fl">Preis in €<input type="text" inputmode="decimal" id="ap" value="${a.price?String(a.price).replace('.',','):''}" placeholder="z. B. 9,99"></label>
+<div class="fl">Wie oft wird abgebucht?<div class="seg" data-group="per">${[['m','monatlich'],['y','jährlich']].map(([k,l])=>`<button data-act="f" data-k="per" data-v="${k}" aria-pressed="${F.per===k}">${l}</button>`).join('')}</div></div>
+<div class="fl">Art<div class="seg" data-group="cat">${Object.entries(ABOC).map(([k,v])=>`<button data-act="f" data-k="cat" data-v="${k}" aria-pressed="${F.cat===k}">${v}</button>`).join('')}</div></div>
+<label class="fl">Probeabo endet am (optional)<input type="date" id="at" value="${trv}"></label>
+<p class="small soft">Ich erinnere dich drei Tage vorher, damit du rechtzeitig kündigen kannst.</p>
+<button class="btn k" data-act="aboSave" data-id="${esc(a.id||'')}">${a.id?'Speichern':'Einpflanzen'}</button>`}
+function aboOpenHTML(a){const k=mkey(now()),u=aboUse(a,k),uses=(a.uses||[]).slice(-6);
+ if(a.cancelled)return shead(esc(a.name))+`<p class="soft">Gekündigt ab ${fdate(a.cancelled)}. Bisher gespart: <b>${eur(Math.round(aboSaved(a)))}</b>, aufs Jahr ${eur(Math.round(aboM(a)*12))}.</p>
+<button class="btn line" data-act="aboUndo" data-id="${esc(a.id)}">Doch wieder abonniert</button><button class="btn text" data-act="aboDel" data-id="${esc(a.id)}">Ganz löschen</button>`;
+ return shead(esc(a.name))+`<p class="soft">${eur(a.price)} ${a.per==='y'?'im Jahr':'im Monat'} · ${eur(Math.round(aboM(a)*12))} im Jahr${hours(aboM(a)*12)}${isK()?' · '+nutTxt(aboM(a))+' im Monat':''}</p>
+${a.trial&&a.trial>now()-DAY?`<p class="bnote over"><span></span><span>Probeabo endet am <b>${fdate(a.trial)}</b>. Vorher kündigen, sonst wird's teuer.</span></p>`:''}
+<div class="fl">Hast du es diesen Monat genutzt?<div class="seg">${Object.entries(USEL).map(([v,l])=>`<button data-act="aboUse" data-id="${esc(a.id)}" data-v="${v}" aria-pressed="${!!u&&u.v===v}">${l}</button>`).join('')}</div></div>
+${uses.length?`<div class="uses big">${uses.map(x=>`<span><i class="u-${x.v}"></i>${esc(mname(x.m).split(' ')[0].slice(0,3))}</span>`).join('')}</div>`:''}
+${aboHint(a)?`<p class="kq"><b>Kurumi:</b> Zweimal hintereinander kaum genutzt. Wie wär's mit Kündigen? Des spart ${eur(Math.round(aboM(a)*12))} im Jahr.</p>`:''}
+<button class="btn" style="background:var(--matcha)" data-act="aboCancel" data-id="${esc(a.id)}">Gekündigt! Kirschbaum pflanzen</button>
+<div class="row"><button class="btn line" data-act="aboEdit" data-id="${esc(a.id)}">Bearbeiten</button><button class="btn text" data-act="aboDel" data-id="${esc(a.id)}">Löschen</button></div>`}
+function aboCancelHTML(a){const d=new Date(),v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ return shead(esc(a.name)+' kündigen')+`<p class="soft">Bis wann läuft das Abo noch? Ab dann zählt jeder Monat als gespart.</p>
+<label class="fl">Läuft noch bis<input type="date" id="ac" value="${v}"></label>
+<p class="small soft">Seit Juli 2022 brauchen online abgeschlossene Verträge in Deutschland einen gut sichtbaren Kündigungsbutton. Heb dir die Kündigungsbestätigung auf.</p>
+<button class="btn k" data-act="aboCancelGo" data-id="${esc(a.id)}">Kündigung eintragen</button>`}
+const dateVal=v=>{if(!v)return null;const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d,12).getTime()};
+const FRIENDS=[
+ {id:'pon',name:'Pon',art:'der',kind:'Tanuki',why:'ab 5 Bäumen im Garten',ok:o=>o.trees>=5,line:'Grüß dich! I bin Pon, en Tanuki. Eigentlich wollt i dir was andrehe. Aber fünf Bäume im Garten? Du lässt dich ja nix aufschwätze!'},
+ {id:'hari',name:'Hari',art:'der',kind:'Igel',why:'ab 100 € nicht ausgegeben',ok:o=>o.saved>=100,line:'Hari heißt auf Japanisch Nadel. Hundert Euro nicht ausgegeben! Do stell i vor Freud die Stacheln auf.'},
+ {id:'fuku',name:'Fuku',art:'die',kind:'Eule',why:'ab 300 € nicht ausgegeben',ok:o=>o.saved>=300,line:'Fukurō heißt Eule, und Fuku heißt Glück. Dreihundert Euro bleibe im Nest, des bringt Glück ins Haus.'},
+ {id:'tsuru',name:'Tsuru',art:'der',kind:'Origami-Kranich',why:'ab 20 Bäumen im Garten',ok:o=>o.trees>=20,line:'Ich bin aus einem einzigen Blatt gefaltet, mehr brauch ich nicht. Zwanzig Bäume: Dein Garten wird zum Wald.'}];
+const FRP={pon:[288,142,34],hari:[220,150,28],fuku:[176,78,28],tsuru:[206,16,32]};
+function friendInner(id){if(id==='pon')return '<path d="M44 50q12-2 10-14" stroke="#7a6555" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M49 45l4-2M52 40l4 0" stroke="#3a2a26" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="29" cy="44" rx="14" ry="12" fill="#8b7462"/><ellipse cx="29" cy="47" rx="8" ry="7" fill="#e9dccb"/><circle cx="18" cy="17" r="5" fill="#5b4a3f"/><circle cx="40" cy="17" r="5" fill="#5b4a3f"/><circle cx="29" cy="27" r="13" fill="#8b7462"/><path d="M17 27q5-7 11 0q-3 5-11 0zM30 27q6-7 11 0q-8 5-11 0z" fill="#4a3a31"/><circle cx="23" cy="26" r="1.8" fill="#fff"/><circle cx="35" cy="26" r="1.8" fill="#fff"/><ellipse cx="29" cy="33" rx="5" ry="3.6" fill="#e9dccb"/><ellipse cx="29" cy="31.6" rx="1.8" ry="1.3" fill="#3a2a26"/>';
+ if(id==='hari')return '<path d="M8 50Q6 22 30 18Q52 20 52 46Z" fill="#7a5a3e"/>'+[[12,30],[18,22],[27,17],[37,18],[45,24],[50,33],[9,40]].map(p=>'<path d="M'+p[0]+' '+p[1]+'l-3-5 6 1z" fill="#5b4330"/>').join('')+'<path d="M30 50q-2-16 12-18q12 2 12 14q-10 6-24 4z" fill="#ecd7b8"/><circle cx="45" cy="38" r="1.7" fill="#3a2a26"/><circle cx="54.5" cy="44" r="2" fill="#3a2a26"/><circle cx="41" cy="44" r="2.4" fill="#c97a7e" fill-opacity=".5"/><ellipse cx="26" cy="53" rx="4" ry="2" fill="#5b4330"/><ellipse cx="42" cy="53" rx="4" ry="2" fill="#5b4330"/>';
+ if(id==='fuku')return '<path d="M14 18l5 7M46 18l-5 7" stroke="#8a6a52" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="36" rx="17" ry="20" fill="#a07b5c"/><ellipse cx="30" cy="42" rx="10" ry="12" fill="#ecd7b8"/><path d="M24 40l2 2M30 44l2 2M34 39l2 2M27 48l2 2" stroke="#a07b5c" stroke-width="1.3" stroke-linecap="round"/><circle cx="23" cy="27" r="6.5" fill="#fbf5ec"/><circle cx="37" cy="27" r="6.5" fill="#fbf5ec"/><circle cx="23" cy="27.5" r="3.4" fill="#3a2a26"/><circle cx="37" cy="27.5" r="3.4" fill="#3a2a26"/><circle cx="24" cy="26.3" r="1" fill="#fff"/><circle cx="38" cy="26.3" r="1" fill="#fff"/><path d="M28 32l2 3.6 2-3.6z" fill="#e0a43a"/><path d="M24 55h4M32 55h4" stroke="#e0a43a" stroke-width="2.4" stroke-linecap="round"/>';
+ return '<path d="M30 52L12 34 30 38z" fill="#e7d4c0"/><path d="M30 52L48 34 30 38z" fill="#f6ebdd"/><path d="M30 38L22 12 34 30z" fill="#c8483c"/><path d="M30 38L50 20 38 34z" fill="#f2c9cc"/><path d="M22 12l-6 4 7-1z" fill="#c8483c"/><path d="M30 38L8 24 24 36z" fill="#d9a6a8"/><path d="M30 38v14" stroke="#3a2a26" stroke-opacity=".18"/>'}
+const friendBig=id=>`<svg viewBox="-4 -4 68 68" class="friend" aria-hidden="true"><ellipse cx="30" cy="57" rx="18" ry="2.4" fill="#000" opacity=".14"/><g filter="url(#olf)">${friendInner(id)}</g></svg>`;
+function visitors(){return (S.friends||[]).map(id=>{const f=FRIENDS.find(x=>x.id===id),q=FRP[id];if(!f||!q)return '';const[x,y,w]=q;
+ return `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="-4 -4 68 68" data-act="friend" data-v="${id}" class="vis vis-${id}" style="cursor:pointer;overflow:visible"><title>${f.name} ${f.art} ${f.kind}</title>${id==='tsuru'||id==='fuku'?'':'<ellipse cx="30" cy="57" rx="18" ry="2.4" fill="#000" opacity=".14"/>'}<g filter="url(#olf)">${friendInner(id)}</g></svg>`}).join('')}
+function ownProg(){const o=own(),L=o.filter(w=>w.outcome==='let');return{trees:L.length,saved:L.reduce((a,w)=>a+(+w.price||0),0)+o.filter(w=>w.outcome==='alt').reduce((a,w)=>a+Math.max(0,(+w.price||0)-(+w.paid||0)),0)}}
+function friendHTML(f,isNew){return `<div class="fvisit"><div class="fv">${friendBig(f.id)}</div><div class="fk">${kuruSVG('happy')}</div></div>
+<p class="soft small center">${isNew?'Besuch im Garten! '+f.why.replace(/^ab/,'Ab'):'Zu Besuch '+f.why}</p><h2 class="center">${f.name} ${f.art} ${f.kind}</h2><p class="center">${esc(f.line)}</p>
+<button class="btn k" data-act="close">${isNew?'Willkommen, '+f.name+'!':'Fertig'}</button>`}
+let frPend=false;
+function checkFriends(){S.friends=S.friends||[];if(frPend)return;const o=ownProg(),f=FRIENDS.find(x=>x.ok(o)&&!S.friends.includes(x.id));if(!f)return;frPend=true;
+ const go=()=>{if($('.cheer')){setTimeout(go,1800);return}frPend=false;if($('.modal')||$('.tour')||S.friends.includes(f.id))return;S.friends.push(f.id);save();if(S.tab==='garten')render();sheet(friendHTML(f,true));leaves()};setTimeout(go,3400)}
+function friendsRow(){const m=(S.friends||[]).map(id=>FRIENDS.find(x=>x.id===id)).filter(Boolean);if(!m.length)return '';
+ return `<div><h2>Besuch im Garten</h2><div class="frow">${m.map(f=>`<button class="frb" data-act="friend" data-v="${f.id}">${friendBig(f.id)}<b>${f.name}</b><span>${f.kind}</span></button>`).join('')}${FRIENDS.filter(f=>!m.includes(f)).map(f=>`<div class="frb off"><span class="q">?</span><b>Noch offen</b><span>${f.why}</span></div>`).join('')}</div></div>`}
+function render(){const s=stats(),t=S.tab;checkQuests();checkFriends();
+ const v={garten:vGarten,wuensche:vWuensche,neu:vNeu,bilanz:vBilanz,mehr:vMehr,abo:vAbo}[t]||vGarten;
  $('#app').innerHTML=v(s);
  const neuDue=[...s.buy,...s.alt].filter(w=>!w.review&&now()>=revDue(w)).length;
  const tb=[['garten','Garten'],['wuensche','Wünsche',s.ripe.length],['neu','Neu da',neuDue],['bilanz','Bilanz'],['mehr','Mehr']];
  $('#tabs').innerHTML='<div role="tablist">'+tb.map(([k,l,c])=>`<button role="tab" data-act="tab" data-v="${k}" class="${t===k?'on':''}" aria-selected="${t===k}">${l}${c?`<span class="dot">${c}</span>`:''}</button>`).join('')+'</div>';
- if(S.lastTree){S.lastTree=null;save()}
+ if(S.lastTree||S.digId){S.lastTree=null;S.digId=null;save()}
  applyTheme()}
 function noren(){const k=false;return `<header class="noren"><div class="mon${k?' m3':''}" aria-hidden="true">${k?'家計簿':'我慢'}</div><p class="kick" style="color:#f6f0e4;opacity:.75">${k?'Kakeibo · Haushaltsbuch':'Gaman · geduldig bleiben'}</p><h1>Kruschtel-Gaman</h1><p>${k?'Jeder Euro zählt. Was übrig bleibt, kommt in den Wintervorrat.':'Pressiert\'s? Erst eingraben, dann entscheiden.'}</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header>`}
 function sayLine(s){if(isK()&&pendingClose())return 'Ein neuer Monat! Komm, wir schließen den alten ab und füllen den Wintervorrat.';if(s.ripe.length)return `Do isch was reif! ${s.ripe.length===1?'Ein Wunsch wartet':s.ripe.length+' Wünsche warten'} aufs Ausgraben.`;return TIPS[tipI%TIPS.length]}
@@ -666,7 +812,7 @@ ${heute(s)}
 ${questCard()}
 ${isK()&&budgetInfo()?`<div class="figs"><div>${IC.coin}<b>${eur(Math.max(0,budgetInfo().rest))}</b><span>im ${esc(budgetInfo().mon)} übrig</span></div><div>${IC.nut}<b class="${pace().free<0?'neg':''}">${pace().free<0?'−':''}${eur(Math.round(Math.abs(pace().free)))}</b><span>${pace().free<0?'vor dem Plan':'bis heute frei'}</span></div><div>${IC.sack}<b>${eur(vault())}</b><span>Wintervorrat</span></div></div>`:
 `<div class="figs"><div>${IC.coin}<b>${eur(s.saved)}</b><span>nicht ausgegeben</span></div><div>${IC.tree}<b>${s.let.length}</b><span>${s.let.length===1?'Baum':'Bäume'} im Garten</span></div><div>${IC.nut}<b>${s.wait.length}</b><span>eingegraben</span></div></div>`}
-${budCard()}${isK()?goalCard():''}
+${budCard()}${isK()?goalCard():''}${aboCard()}
 <button class="btn k" data-act="add">Wunsch eingraben</button></div>`}
 
 function ring(w){const p=prog(w),r=st(w),c=2*Math.PI*18;
@@ -696,6 +842,8 @@ function vBilanz(s){const cats=Object.keys(CATS).map(k=>{const L=s.let.filter(w=
 <div class="stack" style="margin-top:16px">${isK()?bilanzK():''}<div>${isK()?'<h2>Geduld</h2>':''}<div class="big">${eur(s.saved)}</div><p class="soft" style="margin-top:6px">nicht ausgegeben, weil du gewartet hast${s.spent?` · ${eur(s.spent)} bewusst ausgegeben`:''}${budgetInfo()?` · im ${budgetInfo().mon} ${eur(budgetInfo().sp)} von ${eur(budgetInfo().b)} Gönn-Budget genutzt`:''}</p>${forest(s)}</div>
 <div class="figs"><div><b>${s.quote==null?'–':s.quote+' %'}</b><span>der Wünsche losgelassen</span></div><div><b>${s.drop==null?'–':(s.drop>0?'−':'')+Math.abs(s.drop).toFixed(1).replace('.',',')}</b><span>Nüsse weniger Habenwill im Schnitt</span></div><div><b>${s.revN?s.hits+'/'+s.revN:'–'}</b><span>Käufe haben sich bewährt</span></div></div>
 ${cats.length?`<div class="card"><h3>Was du loslässt, was du kaufst</h3><div class="legend" style="margin:8px 0 12px"><span><i style="background:var(--matcha)"></i>losgelassen</span><span><i style="background:var(--ai)"></i>gekauft</span></div><div class="brows">${cats.map(x=>`<div class="br"><span>${CATS[x.k]}</span><span class="tr2" style="width:${(x.t/mx*100).toFixed(0)}%"><i style="width:${(x.L/x.t*100).toFixed(0)}%;background:var(--matcha)"></i><i style="width:${(x.B/x.t*100).toFixed(0)}%;background:var(--ai)"></i></span><span class="soft">${x.L}/${x.t}</span></div>`).join('')}</div></div>`:''}
+${trigCard()}${(S.abos||[]).length?`<button class="card budin abo" data-act="tab" data-v="abo">${IC.sakura.replace('class="ic"','class="ic big2"')}<span><b>Abo-Beet</b><small>${eur(Math.round(aboActive().reduce((x,a)=>x+aboM(a),0)*12))} im Jahr für ${aboActive().length} Abos · ${eur(Math.round(aboDone().reduce((x,a)=>x+aboSaved(a),0)))} gespart durch ${aboDone().length} Kündigungen</small></span></button>`:''}
+${friendsRow()}
 <div><h2>Hanko-Heft</h2><p class="soft small" style="margin:4px 0 12px">Stempel für deine Geduld. Tipp einen an, dann erkläre ich ihn.</p><div class="hanko">${STAMPS.map(x=>{const on=S.stamps.find(y=>y.k===x.k);return `<button class="hk${on?'':' off'}" data-act="stamp" data-k="${x.k}">${stampSVG(x,!!on)}<b>${x.n}</b><span>${on?fdate(on.t):'offen'}</span></button>`}).join('')}</div></div>
 <div class="say"><div>${kuruSVG(s.let.length?'happy':'')}</div><div class="bubble">${s.let.length?`${s.let.length} ${s.let.length===1?'Baum wächst':'Bäume wachsen'} in deinem Garten. Jeder isch ein Ding, des nie Kruschtel wird.`:'Noch kein Baum. Der erste losgelassene Wunsch pflanzt einen.'}</div></div></div>`}
 
@@ -727,6 +875,9 @@ function applyTheme(){const t=S.set.theme;if(t==='auto'){if(S._t){delete documen
 function waitChips(){const sug=waitFor(num(F.price)),sel=F.wait??sug,opts=[...new Set([sug,3,7,14,30,60])].sort((a,b)=>a-b);
  return `<div class="seg" data-group="wait">${opts.map(d=>`<button data-act="f" data-k="wait" data-v="${d}" aria-pressed="${sel===d}">${d} Tage${d===sug?' (Vorschlag)':''}</button>`).join('')}</div>`}
 function hintText(){const d=F.wait??waitFor(num(F.price));
+ if(F.trig==='frust')return 'Frust-Käufe trösten nur kurz. Grab\'s ein, morgen sieht die Welt anders aus.';
+ if(F.trig==='langeweile')return 'Langeweile isch ein schlechter Einkaufsberater. Wart\'s ab, vielleicht reicht ein Spaziergang.';
+ if(F.trig==='social'||F.trig==='werbung')return 'Werbung will genau des: dass du sofort kaufst. Drum grab ich\'s erst mal ein.';
  if(F.why==='angebot')return 'Ein Rabatt spart nur, wenn du\'s sowieso gekauft hättsch. Wart\'s ab, Angebote kommen wieder.';
  if(F.why==='ersatz')return 'Ersatz für Kaputtes? Dann darfsch im Notfall früher ausgraben.';
  if(!String(F.place).trim())return 'Überleg dir, wo\'s wohnen soll. Ohne Platz zieht nix ein.';
@@ -736,6 +887,7 @@ function addHTML(){return shead('Wunsch eingraben')+`<button class="linkb small"
 <label class="fl">Was wünschst du dir?<input type="text" data-f="name" maxlength="80" placeholder="z. B. Neue Kopfhörer" value="${esc(F.name)}"></label>
 <label class="fl">Ungefährer Preis in €<input type="text" inputmode="decimal" data-f="price" placeholder="0" value="${esc(F.price)}"></label>
 <div class="fl">Was für ein Ding?<div class="seg" data-group="cat">${Object.entries(CATS).map(([k,v])=>`<button data-act="f" data-k="cat" data-v="${k}" aria-pressed="${F.cat===k}">${v}</button>`).join('')}</div></div>
+<div class="fl">Woher kam der Habenwill?${trigSeg(F.trig)}</div>
 <div class="fl">Warum gerade jetzt?<div class="seg" data-group="why">${Object.entries(WHYS).map(([k,v])=>`<button data-act="f" data-k="why" data-v="${k}" aria-pressed="${F.why===k}">${v}</button>`).join('')}</div></div>
 <label class="fl">Wo würde es wohnen?<input type="text" data-f="place" maxlength="60" placeholder="z. B. Regal im Flur" value="${esc(F.place)}"></label>
 <div class="fl">Wie stark ist dein Habenwill?<div class="nuts" data-group="urge">${[1,2,3,4,5].map(n=>`<button data-act="f" data-k="urge" data-v="${n}" aria-pressed="${F.urge>=n}" aria-label="${n} von 5">${nut()}</button>`).join('')}</div></div>
@@ -802,15 +954,18 @@ function checkStamps(){const s=stats();let d=600;for(const x of STAMPS)if(x.ok(s
 const mk=(o)=>Object.assign({id:'w'+now().toString(36)+Math.random().toString(36).slice(2,6),checks:[],outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,gift:false,link:'',place:'',sample:false},o);
 function samples(){const t=now(),d=n=>t-n*DAY;
  S.wishes.push(
-  mk({name:'Kabellose Kopfhörer',price:79,cat:'tech',why:'besser',urge:4,place:'Schreibtisch',created:d(12),due:d(1),checks:[{t:d(8),u:3},{t:d(4),u:3},{t:d(2),u:2}],sample:true}),
-  mk({name:'Leinenhemd',price:49,cat:'kleid',why:'angebot',urge:3,place:'',created:d(3),due:d(-4),checks:[{t:d(1),u:2}],sample:true}),
-  mk({name:'Espressomaschine',price:349,saved:90,cat:'haus',why:'lust',urge:5,place:'Küche, neben dem Toaster',gift:true,created:d(6),due:d(-24),checks:[{t:d(3),u:4}],sample:true}),
-  mk({name:'Hängesessel',price:89,cat:'deko',why:'lust',urge:4,place:'',gift:true,created:d(1),due:d(-6),sample:true}),
-  mk({name:'Puzzle mit 1000 Teilen',price:19,cat:'hobby',why:'lust',urge:3,created:d(30),due:d(27),checks:[{t:d(28),u:1}],outcome:'let',decided:d(26),sample:true}),
-  mk({name:'Duftkerzen-Set',price:24,cat:'deko',why:'angebot',urge:2,created:d(22),due:d(19),outcome:'let',decided:d(18),sample:true}),
-  mk({name:'Smartwatch',price:199,cat:'tech',why:'lust',urge:4,created:d(40),due:d(26),checks:[{t:d(33),u:3},{t:d(28),u:1}],outcome:'let',decided:d(25),sample:true}),
-  mk({name:'Laufschuhe',price:110,cat:'kleid',why:'ersatz',urge:4,place:'Schuhregal im Flur',created:d(40),due:d(33),outcome:'buy',paid:95,home:'Schuhregal im Flur',out:'Alte Laufschuhe',outDone:true,decided:d(33),sample:true}),
-  mk({name:'Brettspiel „Wald“',price:45,cat:'spiel',why:'anlass',urge:3,created:d(14),due:d(7),outcome:'alt',paid:15,home:'Spieleregal',out:'Doppeltes Kartenspiel',decided:d(6),sample:true,kk:'kultur'}));
+  mk({trig:'werbung',name:'Kabellose Kopfhörer',price:79,cat:'tech',why:'besser',urge:4,place:'Schreibtisch',created:d(12),due:d(1),checks:[{t:d(8),u:3},{t:d(4),u:3},{t:d(2),u:2}],sample:true}),
+  mk({trig:'social',name:'Leinenhemd',price:49,cat:'kleid',why:'angebot',urge:3,place:'',created:d(3),due:d(-4),checks:[{t:d(1),u:2}],sample:true}),
+  mk({trig:'andere',name:'Espressomaschine',price:349,saved:90,cat:'haus',why:'lust',urge:5,place:'Küche, neben dem Toaster',gift:true,created:d(6),due:d(-24),checks:[{t:d(3),u:4}],sample:true}),
+  mk({trig:'social',name:'Hängesessel',price:89,cat:'deko',why:'lust',urge:4,place:'',gift:true,created:d(1),due:d(-6),sample:true}),
+  mk({trig:'langeweile',name:'Puzzle mit 1000 Teilen',price:19,cat:'hobby',why:'lust',urge:3,created:d(30),due:d(27),checks:[{t:d(28),u:1}],outcome:'let',decided:d(26),sample:true}),
+  mk({trig:'social',name:'Duftkerzen-Set',price:24,cat:'deko',why:'angebot',urge:2,created:d(22),due:d(19),outcome:'let',decided:d(18),sample:true}),
+  mk({trig:'werbung',name:'Smartwatch',price:199,cat:'tech',why:'lust',urge:4,created:d(40),due:d(26),checks:[{t:d(33),u:3},{t:d(28),u:1}],outcome:'let',decided:d(25),sample:true}),
+  mk({trig:'bedarf',name:'Laufschuhe',price:110,cat:'kleid',why:'ersatz',urge:4,place:'Schuhregal im Flur',created:d(40),due:d(33),outcome:'buy',paid:95,home:'Schuhregal im Flur',out:'Alte Laufschuhe',outDone:true,decided:d(33),sample:true}),
+  mk({trig:'andere',name:'Brettspiel „Wald“',price:45,cat:'spiel',why:'anlass',urge:3,created:d(14),due:d(7),outcome:'alt',paid:15,home:'Spieleregal',out:'Doppeltes Kartenspiel',decided:d(6),sample:true,kk:'kultur'}));
+{const n0=new Date(),pk=n=>mkey(new Date(n0.getFullYear(),n0.getMonth()-n,15)),ab=o=>Object.assign({id:'a'+Math.random().toString(36).slice(2,8),per:'m',uses:[],sample:true,start:d(200)},o);
+  S.abos.push(ab({name:'Streamingdienst',price:13.99,cat:'stream',uses:[{m:pk(2),v:'ja'},{m:pk(1),v:'ja'}]}),ab({name:'Musik-Abo',price:10.99,cat:'musik',uses:[{m:pk(2),v:'kaum'},{m:pk(1),v:'nein'}]}),ab({name:'Fitnessstudio',price:29.9,cat:'sport',uses:[{m:pk(1),v:'kaum'}]}),
+   ab({name:'Cloud-Speicher',price:2.99,cat:'app'}),ab({name:'Hörbuch-Abo',price:9.95,cat:'musik',trial:d(-2),start:d(28)}),ab({name:'Zeitschrift',price:59.88,per:'y',cat:'zeit',cancelled:d(70)}),ab({name:'Zweiter Streamingdienst',price:8.99,cat:'stream',cancelled:d(40)}))}
  {const n0=new Date(),pm=mkey(new Date(n0.getFullYear(),n0.getMonth()-1,15)),pm2=mkey(new Date(n0.getFullYear(),n0.getMonth()-2,15)),pd=new Date(n0.getFullYear(),n0.getMonth()-1,12).getTime(),td=new Date(n0.getFullYear(),n0.getMonth(),Math.max(1,n0.getDate()-2)).getTime();
   if(!S.set.budget)S.set.budget=150;S.startM=pm2;S.closed[pm2]={b:150,sp:105,left:45,toVault:45,ans:['','',''],t:now(),sample:true};
   if(!(S.set.goal||{}).amount)S.set.goal={name:'Fahrrad-Anhänger',amount:300};
@@ -824,8 +979,8 @@ const A={
  close:()=>closeSheet(),
  start:()=>{S.seen=true;save();A.add()},
  samples:()=>{samples();toast('Beispiele eingepflanzt')},
- samplesOff:()=>{S.wishes=S.wishes.filter(w=>!w.sample);save();render();toast('Beispiele entfernt')},
- add:()=>{F={name:'',price:'',cat:'sonst',why:'lust',place:'',urge:3,link:'',gift:false,wait:null,wz:0};if(!own().length){sheet('');wzRender()}else sheet(addHTML())},
+ samplesOff:()=>{S.wishes=S.wishes.filter(w=>!w.sample);S.abos=(S.abos||[]).filter(a=>!a.sample);save();render();toast('Beispiele entfernt')},
+ add:()=>{F={name:'',price:'',cat:'sonst',why:'lust',trig:null,place:'',urge:3,link:'',gift:false,wait:null,wz:0};if(!own().length){sheet('');wzRender()}else sheet(addHTML())},
  wzOn:()=>{F.wz=0;wzRender()},
  wzFull:()=>{sb().innerHTML=addHTML();sb().scrollTop=0},
  wzNext:()=>{const tp=WZ[F.wz];if(tp&&tp.k==='name'&&!String(F.name).trim()){toast('Wie heißt der Wunsch?');return}F.wz++;wzRender()},
@@ -842,7 +997,7 @@ const A={
   const h=$('#hint');if(h)h.textContent=hintText();if(k==='kk'){const e=$('#kkd');if(e)e.textContent=KKD[v]}},
  addSave:()=>{const name=String(F.name).trim();if(!name){toast('Wie heißt der Wunsch?');$('[data-f=name]').focus();return}
   const price=num(F.price),wait=F.wait??waitFor(price),t=now();
-  S.wishes.push(mk({name,price,cat:F.cat,why:F.why,place:String(F.place).trim(),urge:F.urge,link:String(F.link).trim(),gift:!!F.gift,created:t,due:t+wait*DAY,wait}));
+  const nw=mk({name,price,cat:F.cat,why:F.why,trig:F.trig||null,place:String(F.place).trim(),urge:F.urge,link:String(F.link).trim(),gift:!!F.gift,created:t,due:t+wait*DAY,wait});S.wishes.push(nw);S.digId=nw.id;
   S.seen=true;save();closeSheet();S.tab='garten';render();scrollTo(0,0);cheer('Ganbatte! 頑張って',`Eingegraben. In ${wait} Tagen schauen wir's zamme an.`,'n');if(!S.toured)setTimeout(()=>{if(!$('.modal'))tourStart()},3200)},
  open:b=>openWish(b.dataset.id),
  decide:b=>decide(b.dataset.id),
@@ -891,10 +1046,11 @@ const A={
 <p id="scanst" class="scanst" hidden></p>
 <label class="fl">Was hast du gekauft?<input type="text" id="qn" maxlength="80" placeholder="z. B. Pulli"></label><label class="fl">Preis in €<input type="text" inputmode="decimal" id="qp" placeholder="0"></label>
 <div class="fl">Was für ein Ding?<div class="seg" data-group="cat">${Object.entries(CATS).map(([k,v])=>`<button data-act="f" data-k="cat" data-v="${k}" aria-pressed="${F.cat===k}">${v}</button>`).join('')}</div></div>
+<div class="fl">Woher kam der Habenwill? (optional)${trigSeg(F.trig)}</div>
 ${isK()?kkSeg(F.kk,'f'):''}
 <button class="btn k" data-act="quickSave">Nachtragen</button>`)},
  quickSave:()=>{const n=$('#qn').value.trim();if(!n){toast('Was war\'s denn?');return}const p2=num($('#qp').value),t=now();
-  const dd=F.date&&F.date<=t?F.date:t;S.wishes.push(mk({name:n,price:p2,paid:p2,cat:F.cat,why:'lust',urge:3,created:dd,due:dd,outcome:'buy',decided:dd,quick:true,link:F.link||'',kk:F.kk}));save();closeSheet();render();
+  const dd=F.date&&F.date<=t?F.date:t;S.wishes.push(mk({name:n,price:p2,paid:p2,cat:F.cat,why:'lust',urge:3,created:dd,due:dd,outcome:'buy',decided:dd,quick:true,link:F.link||'',kk:F.kk,trig:F.trig||null}));save();closeSheet();render();
   const bi=budgetInfo();toast(bi?(bi.rest>=0?`Nachgetragen – im Glas noch ${eur(bi.rest)}`:`Nachgetragen – ${eur(-bi.rest)} über dem Budget`):'Nachgetragen')},
  mode:b=>{S.set.mode=b.dataset.v;save();render();if(isK()&&!S.set.budget)A.budgetSet();else if(isK())cheer('Kakeibo! 家計簿','Jeder Euro wird zur Nuss. Ich zähl mit.')},
  nutv:b=>{S.set.nut=+b.dataset.v;save();render()},
@@ -903,7 +1059,7 @@ ${isK()?kkSeg(F.kk,'f'):''}
  closeGo:b=>{const k=b.dataset.k,bud=+S.set.budget,sp=spentIn(k),left=bud-sp,dv=(document.querySelector('input[name=dest]:checked')||{}).value||'vault',to=left>0&&dv==='vault'?left:0;
   let toW='';if(left>0&&dv!=='vault'&&dv!=='none'){const w=W(dv);if(w){w.saved=(+w.saved||0)+left;toW=w.name}}
   const lets=[...document.querySelectorAll('.clet:checked')].map(x=>W(x.value)).filter(Boolean);lets.forEach(letGo);
-  S.closed[k]={b:bud,sp,left,toVault:to,toWish:toW,ans:['#q1','#q2','#q3'].map(q=>$(q).value.trim()),t:now()};save();closeSheet();render();
+  S.closed[k]={b:bud,sp,left,toVault:to,toWish:toW,aboVault:($('#tova')&&$('#tova').checked)?Math.round(aboSavedMonth(k)*100)/100:0,ans:['#q1','#q2','#q3'].map(q=>$(q).value.trim()),t:now()};save();closeSheet();render();
   if(lets.length)leaves();cheer('Otsukare! お疲れ',left>=0?`${mname(k)} geschafft.${to?` ${eur(to)} wandern in den Wintervorrat.`:''}${toW?` ${eur(left)} kommen ins Säckchen für „${toW}“.`:''}${lets.length?` ${lets.length} ${lets.length===1?'Wunsch':'Wünsche'} losgelassen.`:''}`:`${mname(k)} war ${eur(-left)} drüber. Neuer Monat, neues Glas!`);checkStamps()},
  goalSet:()=>{const g=S.set.goal||{};sheet(shead('Sparziel')+`<p class="soft">Wofür sammelt Kurumi im Wintervorrat? Was am Monatsende übrig bleibt, kommt dazu.</p>
 <label class="fl">Wofür sparst du?<input type="text" id="gn" maxlength="50" value="${esc(g.name)}" placeholder="z. B. Neues Fahrrad"></label>
@@ -916,6 +1072,23 @@ ${isK()?kkSeg(F.kk,'f'):''}
 <label class="fl">Betrag in €<input type="text" inputmode="decimal" id="va" placeholder="z. B. 20"></label><label class="fl">Wofür (optional)<input type="text" id="vn" maxlength="50" placeholder="z. B. Bücher bei Kaizen verkauft"></label>
 <button class="btn k" data-act="vaultSave">Einlegen</button>`),
  vaultSave:()=>{const a=num($('#va').value);if(!a){toast('Wie viel denn?');return}S.vaultX.push({a,t:now(),n:$('#vn').value.trim()});save();closeSheet();render();cheer('Yatta! やった！',`${eur(a)} liegen jetzt im Wintervorrat.`);checkStamps()},
+ aboForm:()=>sheet(aboFormHTML()),
+ aboPre:b=>{$('#an').value=b.dataset.v;const c={'Netflix':'stream','Disney+':'stream','Amazon Prime':'stream','YouTube Premium':'stream','Spotify':'musik','Audible':'musik','iCloud':'app','Fitnessstudio':'sport','Zeitung':'zeit','Handyvertrag':'sonst'}[b.dataset.v];if(c){F.cat=c;document.querySelectorAll('[data-group=cat] button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===c))}$('#ap').focus()},
+ aboSave:b=>{const n=$('#an').value.trim(),pr=num($('#ap').value);if(!n||!pr){toast('Name und Preis, bitte');return}const id=b.dataset.id,tr=dateVal($('#at').value),per=F.per;
+  if(id){Object.assign(AB(id),{name:n,price:pr,per:F.per,cat:F.cat,trial:tr})}else S.abos.push({id:'a'+now().toString(36)+Math.random().toString(36).slice(2,5),name:n,price:pr,per:F.per,cat:F.cat,trial:tr,uses:[],start:now(),cancelled:null});
+  save();closeSheet();S.tab='abo';render();scrollTo(0,0);if(!id)cheer('Ganbatte! 頑張って',`„${n}“ isch eingepflanzt: ${eur(Math.round(aboM({price:pr,per})*12))} im Jahr.`,'n')},
+ aboOpen:b=>sheet(aboOpenHTML(AB(b.dataset.id))),
+ aboEdit:b=>sheet(aboFormHTML(AB(b.dataset.id))),
+ aboUse:b=>{const a=AB(b.dataset.id),k=mkey(now());a.uses=(a.uses||[]).filter(u=>u.m!==k);a.uses.push({m:k,v:b.dataset.v});a.uses.sort((x,y)=>x.m<y.m?-1:1);save();
+  if(b.closest('.sheetd'))sb().innerHTML=aboOpenHTML(a);render();toast(b.dataset.v==='ja'?'Schön, des lohnt sich!':aboHint(a)?'Zweimal kaum genutzt – vielleicht kündigen?':'Notiert.');checkStamps()},
+ aboKeep:b=>{AB(b.dataset.id).trial=null;save();render();toast('Behalten. Ab jetzt läuft\'s als normales Abo.')},
+ aboCancel:b=>sheet(aboCancelHTML(AB(b.dataset.id))),
+ aboCancelGo:b=>{const a=AB(b.dataset.id);a.cancelled=dateVal($('#ac').value)||now();a.trial=null;S.lastTree=a.id;save();closeSheet();S.tab='abo';render();scrollTo(0,0);leaves();
+  cheer('Sayonara! さようなら',`„${a.name}“ isch gekündigt. Des spart ${eur(Math.round(aboM(a)*12))} im Jahr, und ein Kirschbaum blüht.`);checkStamps()},
+ aboUndo:b=>{const a=AB(b.dataset.id);a.cancelled=null;save();closeSheet();render();toast('Wieder im Beet')},
+ aboDel:b=>sheet(shead('Abo löschen?')+`<p class="soft">Das Abo verschwindet ganz, auch aus der Bilanz.</p><button class="btn" data-act="aboDelGo" data-id="${esc(b.dataset.id)}">Löschen</button><button class="btn text" data-act="close">Abbrechen</button>`),
+ aboDelGo:b=>{S.abos=S.abos.filter(a=>a.id!==b.dataset.id);save();closeSheet();render();toast('Gelöscht')},
+ friend:b=>{const f=FRIENDS.find(x=>x.id===b.dataset.v);if(f)sheet(friendHTML(f,false))},
  resetGo:()=>{S=blank();save();closeSheet();render();scrollTo(0,0)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=A[b.dataset.act];if(a){if(b.tagName!=='A')e.preventDefault();a(b)}});
