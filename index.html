@@ -363,12 +363,25 @@ select{width:100%;border:0;border-radius:14px;background:var(--paper);box-shadow
 .fopen.fresh .omi{animation:omi 1.4s cubic-bezier(.3,1.5,.5,1) both}@keyframes omi{0%,55%{transform:translate(-50%,90px) scale(.6);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}
 .omi .kj{display:block;font:700 30px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:#c8362b}.omi span{font-size:11.5px;color:#3a2a1e}
 </style>
+<style>
+.card.tipday{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding-right:56px;border-left:4px solid var(--kaki)}
+.tipday>svg{width:30px;height:30px}.tipday h4{margin:0 0 4px;font:400 17px var(--serif)}.tipday h4 span{font:600 12.5px var(--sans);color:var(--soft);margin-left:8px}.tipday p{font-size:15.5px}
+.tnext{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.tnext svg{width:18px;height:18px}.tnext:active svg{transform:translateX(3px)}
+details.wordacc{padding:0}.wordacc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;min-height:50px}
+.wordacc>summary::-webkit-details-marker{display:none}.wordacc>summary:after{content:"+";font:600 20px var(--sans);color:var(--soft);margin-left:6px}.wordacc[open]>summary:after{content:"–"}
+.wordacc .wk2{font:700 18px/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--hanko);flex:none}
+.wordacc .tprev{font-size:14px;color:var(--soft);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wordacc .accb{padding:0 16px 14px}.wordacc .accb>p{margin:0 0 8px;font-size:15px}
+.wbig{font:700 clamp(32px,11vw,46px)/1.2 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;text-align:center;color:var(--hanko);letter-spacing:.06em;margin:2px 0 4px}
+.wsay{font-style:italic}
+</style>
 <div class="app" id="app"><header class="noren"><div class="mon">我慢</div><p class="kick" style="color:#f6f0e4;opacity:.75">Gaman · geduldig bleiben</p><h1>Kruschtel-Gaman</h1><p>Pressiert's? Erst eingraben, dann entscheiden.</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header></div>
 <nav class="tabs" id="tabs"></nav>
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v12';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v13';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
@@ -414,9 +427,9 @@ const TIPS=[
  'Was neu einzieht, darf was Altes ablösen. Des isch mein Lieblingstrick aus Kaizen.'];
 
 let S=load(),F=null,D=null,tipI=Math.floor(Math.random()*TIPS.length);
-function blank(){return{v:1,wishes:[],stamps:[],set:{wage:0,strict:'std',theme:'auto',budget:0,city:'',mode:'gaman',nut:5,goal:{name:'',amount:0}},closed:{},vaultX:[],abos:[],vouchers:[],fuku:{},giftHint:null,startM:null,goalsDone:0,qinit:true,qseen:[],questOff:false,toured:false,hpick:null,seen:false,tab:'garten',filt:'wait',lastTree:null}}
+function blank(){return{v:1,startT:Date.now(),wishes:[],stamps:[],set:{wage:0,strict:'std',theme:'auto',budget:0,city:'',mode:'gaman',nut:5,goal:{name:'',amount:0}},closed:{},vaultX:[],abos:[],vouchers:[],fuku:{},giftHint:null,startM:null,goalsDone:0,qinit:true,qseen:[],questOff:false,toured:false,hpick:null,seen:false,tab:'garten',filt:'wait',lastTree:null}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v)return migrate(d)}catch(e){}return blank()}
-function migrate(d){const hq='qinit' in d,b=blank();d=Object.assign(b,d);if(!hq)d.qinit=false;d.set=Object.assign(blank().set,d.set||{});
+function migrate(d){const hq='qinit' in d,b=blank();d=Object.assign(b,d);if(!d.startT)d.startT=Date.now();if(!hq)d.qinit=false;d.set=Object.assign(blank().set,d.set||{});
  d.wishes=(d.wishes||[]).map(w=>Object.assign({checks:[],outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,gift:false,link:'',why:'lust',cat:'sonst',urge:3,sample:false,place:''},w));d.stamps=d.stamps||[];return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const W=id=>S.wishes.find(w=>w.id===id);
@@ -697,7 +710,8 @@ const TOUR=[
  {sel:'.mainact',t:'Links gräbst du einen neuen Wunsch ein: Je teurer, desto länger reift er, und den Habenwill zeigsch mit Flammen. Rechts trägsch du ein, was du schon gekauft hast, auch per Kassenbon-QR.'},
  {sel:'.card.quest',t:'Deine ersten Schritte. Ich sag dir immer, was als Nächstes kommt.'},
  {sel:'.tiles',t:'Deine Kacheln: was du gespart hast, des Nuss-Glas mit deinem Budget und des Abo-Beet. Nüsse sind bei mir Geld. Tipp drauf, dann geht\'s in die Ansicht.'},
- {sel:'#wort',t:'Jeden Tag ein Wort, mal japanisch, mal badisch. Mit ↻ gibt\'s noch eins.'},
+ {sel:'#tipbox',t:'Jeden Tag ein neuer Tipp von mir, kreuz und quer gemischt. Mit dem Pfeil gibt\'s gleich noch einen.'},
+ {sel:'#wort',t:'Und jede Woche ein japanisches Wort, mit einem badischen Spruch von mir dazu. Antippen zum Aufklappen.'},
  {sel:'#tabs [data-v=wuensche]',t:'Unter „Wünsche“ findest du alles, was wartet, reif oder schon entschieden isch.'},
  {sel:'#tabs [data-v=neu]',t:'„Neu da“: Was du kaufst, kriegt einen festen Platz, und dafür darf was Altes gehen.'},
  {sel:'#tabs [data-v=bilanz]',t:'In der Bilanz gibt\'s vier Reiter: Geduld, Geld, deine Habenwill-Auslöser und deine Sammlung mit Stempeln und Besuchern.'},
@@ -846,44 +860,55 @@ function checkFriends(){S.friends=S.friends||[];if(frPend)return;const o=ownProg
  const go=()=>{if($('.cheer')){setTimeout(go,1800);return}frPend=false;if($('.modal')||$('.tour')||S.friends.includes(f.id))return;S.friends.push(f.id);save();if(S.tab==='garten')render();sheet(friendHTML(f,true));leaves()};setTimeout(go,3400)}
 function friendsRow(){const m=(S.friends||[]).map(id=>FRIENDS.find(x=>x.id===id)).filter(Boolean);if(!m.length)return '';
  return `<div><h2>Besuch im Garten</h2><div class="frow">${m.map(f=>`<button class="frb" data-act="friend" data-v="${f.id}">${friendBig(f.id)}<b>${f.name}</b><span>${f.kind}</span></button>`).join('')}${FRIENDS.filter(f=>!m.includes(f)).map(f=>`<div class="frb off"><span class="q">?</span><b>Noch offen</b><span>${f.why}</span></div>`).join('')}</div></div>`}
-const WJ=[
- ['我慢','gaman','geduldig durchhalten','Des isch unser Wort! Nicht verzichten, sondern in Ruhe abwarten.'],
- ['もったいない','mottainai','zu schade zum Verschwenden','Was rumliegt und nie benutzt wird, isch mottainai. Drum grab ich Wünsche erst ein.'],
- ['足るを知る','taru o shiru','wissen, was genug ist','Genug isch ein schönes Gefühl. Man merkt\'s oft erst, wenn man nix Neues braucht.'],
- ['断捨離','danshari','ablehnen, loslassen, sich lösen','Danshari fängt beim Ablehnen an: Was gar nicht erst reinkommt, muss nie raus.'],
- ['一期一会','ichi-go ichi-e','jede Begegnung gibt\'s nur einmal','Ein Erlebnis bleibt, ein Ding verstaubt. Wünsch dir öfter mal einen Moment.'],
- ['侘び寂び','wabi-sabi','die Schönheit des Unvollkommenen','Des alte Ding mit Kratzer darf bleiben. Neu isch nicht immer besser.'],
- ['金継ぎ','kintsugi','Reparieren mit Gold','Erst reparieren, dann kaufen. Ein Riss erzählt eine Geschichte.'],
- ['間','ma','der freie Raum dazwischen','Leere Regalfächer sind kein Mangel. Des isch Ma, Platz zum Atmen.'],
- ['腹八分目','hara hachi bu','nur bis zu acht Zehnteln satt','Beim Essen wie beim Kaufen: aufhören, bevor\'s zu viel isch.'],
- ['積ん読','tsundoku','Bücher kaufen und ungelesen stapeln','Liegt bei dir auch ein Stapel? Dann darf des nächste Buch erst mal reifen.'],
- ['風呂敷','furoshiki','Tuch zum Einwickeln und Tragen','Ein Tuch statt hundert Tüten. Weniger Kruschtel fängt im Kleinen an.'],
- ['七転び八起き','nana korobi ya oki','siebenmal hinfallen, achtmal aufstehen','Spontan gekauft? Passiert. Morgen grabsch wieder ein.'],
- ['家計簿','kakeibo','Haushaltsbuch','Wer aufschreibt, wofür des Geld geht, gibt automatisch weniger aus.'],
- ['木漏れ日','komorebi','Sonnenlicht, das durch Blätter fällt','Jeder Baum in deinem Garten macht ein bissle mehr Komorebi.'],
- ['生き甲斐','ikigai','das, wofür es sich zu leben lohnt','Dinge sind selten dein Ikigai. Zeit für die Leute, die du magst, schon eher.']];
-const WB=[
- ['Kruschtel','','Kram, Krempel, Zeug','Was keinen festen Platz hat, wird zu Kruschtel. Drum frag ich immer: Wo soll\'s wohne?'],
- ['Furt demit!','','Weg damit!','Mein Lieblingsspruch aus Kaizen. Bei „1 rein, 1 raus“ heißt\'s: furt demit!'],
- ['Pressiert\'s?','','Ist es eilig?','Die wichtigste Frage vor jedem Kauf. Meistens: nä.'],
- ['Sach','','Sachen, Habseligkeiten','„Mei Sach“ wird schnell viel. Lieber weniger Sach und mehr Platz.'],
- ['ebbes','','etwas','Ebbes Neues muss nicht immer sein. Ebbes Altes reparieren tut\'s au.'],
- ['gschwind','','schnell','Gschwind gekauft isch selten gut gekauft. Lass es reifen.'],
- ['Grumbiere','','Kartoffeln','Grumbiere wachsen unter der Erde, so wie deine Wünsche. Beide brauchen Zeit.'],
- ['bruddle','','vor sich hin schimpfen','Wenn du über einen Fehlkauf bruddelsch: notier\'s bei „Bewährt?“, dann lernsch draus.'],
- ['schwätze','','reden, plaudern','Schwätz mit jemand, bevor du was Großes kaufsch. Vielleicht kann man\'s leihe.'],
- ['Gell?','','Nicht wahr?','Du wartesch jetzt erst mal ab, gell?'],
- ['Gugg emol!','','Schau mal!','Gugg emol in deinen Garten: Jeder Baum isch Geld, des noch da isch.'],
- ['nimmi','','nicht mehr','Was du nimmi brauchsch, darf zu Kaizen auf die Abgabe-Liste.'],
- ['e Muggeseggele','','ein winziges bisschen','Manchmal fehlt nur e Muggeseggele Geduld. Dann isch der Habenwill weg.'],
- ['Ade!','','Tschüss!','Ade sagen fällt bei Abos am leichtesten. Kündigen, Kirschbaum pflanzen, fertig.']];
-const WORDS=[];for(let i=0;i<Math.max(WJ.length,WB.length);i++){if(WJ[i])WORDS.push(['jp',...WJ[i]]);if(WB[i])WORDS.push(['bad',...WB[i]])}
-const dayNo=()=>{const d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/DAY)};
-let wOff=0;
-function wordCard(){const w=WORDS[((dayNo()+wOff)%WORDS.length+WORDS.length)%WORDS.length],jp=w[0]==='jp';
- return `<div class="card word ${jp?'jp':'bad'}" id="wort"><div class="sh-h"><p class="hl" style="margin:0">${wOff?'Noch ein Wort':'Wort des Tages'} · ${jp?'Japanisch':'Badisch'}</p><button class="wnext" data-act="wortNext" aria-label="Noch ein Wort">↻</button></div>
-<div class="wrd"><b class="${jp?'kj':''}" lang="${jp?'ja':'de'}">${esc(w[1])}</b>${jp?`<span class="rd">${esc(w[2])}</span>`:''}</div>
-<p class="wm">„${esc(w[3])}“</p><p class="kq" style="margin-bottom:0"><b>Kurumi:</b> ${esc(w[4])}</p></div>`}
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const GSEASON=[
+ ['Januar-Schlussverkauf: Ein Rabatt isch nur ein Grund, wenn du\'s sowieso gekauft hättsch.','Gutscheine von Weihnachten: Erst den Wunsch eingraben, dann einlösen.','Probier einen Monat Kaufpause: nur Verbrauch und Ersatz.'],
+ ['Valentinstag: Zeit schenken statt Dinge.','Fasching: Kostüm leihen oder tauschen statt neu kaufen.','Kurzer Monat, kleines Glas: Plan deine Käufe für die nächsten vier Wochen.'],
+ ['Erst Frühjahrsputz, dann Neues: Was du beim Ausmisten findest, musst du nicht nochmal kaufen.','Gartensaison: Werkzeug leihen statt kaufen. Nachbarn haben oft alles.','Osterdeko: Was du hast, reicht meistens.'],
+ ['Ostern: Schokolade wird gegessen, Kruschtel bleibt. Lieber kleine Geschenke.','Fahrrad-Saison: Erst reparieren lassen, dann über ein neues nachdenken.','Frühlingskleidung: Probier erst an, was du schon hast.'],
+ ['Flohmarkt-Zeit: Gebraucht kaufen spart Geld und Ressourcen.','Muttertag: Ein Ausflug bleibt länger in Erinnerung als ein Ding.','Grillsaison: Ein guter Grill reicht. Zubehör-Habenwill erst eingraben.'],
+ ['Urlaubsplanung: Reisezubehör, das du nur einmal brauchst, lieber leihen.','Bald kommt der Sommerschlussverkauf: Wunschliste jetzt anlegen, nicht erst im Laden.','Gartenparty: Geschirr leihen statt Einweg kaufen.'],
+ ['Sommerschlussverkauf: Rabatt-Wünsche dürfen bei mir länger reifen.','Urlaub: Souvenirs sind der Kruschtel von morgen. Fotos und Erinnerungen bleiben auch.','Ventilator gesucht? Im Sommer gibt\'s viele gebraucht.'],
+ ['Schulstart: Erst schauen, was vom letzten Jahr noch da isch.','Urlaubsmitbringsel: Ein Foto bewahrt die Erinnerung auch.','Gartenmöbel-Schnäppchen am Saisonende: nur, wenn sie einen Platz haben.'],
+ ['Herbstkleidung: Erst den Schrank durchsehen, dann die Wunschliste.','Neues Hobby im Herbst? Erst ausprobieren oder leihen, dann kaufen.','Einkochen? Gläser gibt\'s gebraucht oft geschenkt.'],
+ ['Halloween-Deko: Eine Kiste reicht, und die hast du vielleicht schon.','Bald kommt die Black-Week-Werbung: Abmelden, bevor der Habenwill kommt.','Wintersachen: Passt\'s noch? Dann brauchsch nix Neues.'],
+ ['Black Friday: Ich grab jedes Angebot ein. Wenn\'s im Dezember noch lohnt, gut.','Wunschzettel schreiben: Die Familie freut sich über Ideen, du über Dinge mit Platz.','Abo-Check vor dem Jahresende: Was verlängert sich von selbst?'],
+ ['Geschenke: Lieber eins, das bleibt, als drei, die verstauben.','Zwischen den Jahren: Geschenken einen Platz geben, dafür darf was gehen.','Jahresende: Bei Gutscheinen nachschauen, wann sie ablaufen.']];
+const SPR=['Pressiert\'s? Nä.','Erst eingraben, dann entscheiden.','Gaman! Des wird schon.','E Nuss im Beet isch besser als e Ding im Schrank.','Früher hab ich alles gehortet. Heut grab ich lieber.','Ohne Platz kein Kauf, gell?','Der Habenwill kommt und geht. Ich bleib.','Weniger Sach, mehr Platz.','Jede Nuss, die liegen bleibt, wird ein Baum.','Ganbatte! Du machsch des gut.','Kumm, mir gucke mol, was im Beet wächst.','Furt demit? Erst des Alte, dann des Neue.'];
+const dayNo=()=>{const d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime()/DAY)};
+function rng(a){a>>>=0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,cyc,salt){const r=rng(Math.floor(hash('gt|'+(S.startT||1)+'|'+salt+'|'+cyc)*4294967295)),b=arr.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+/* Zufall ohne Wiederholung: jeder Tag zieht zufällig aus allen Tipps, die in den letzten Tagen nicht dran waren */
+const seqC={};
+function seqPick(list,salt,n,gap){n=Math.abs(n);const key=salt+'|'+list.length+'|'+S.startT,c=seqC[key]||(seqC[key]=[]),r0=Math.floor(hash('gt|'+S.startT+'|'+salt)*4294967295);
+ while(c.length<=n){const i=c.length,recent=c.slice(-gap),pool=list.map((_,x)=>x).filter(x=>!recent.includes(x));c.push(pool[Math.floor(rng(r0+i*7919)()*pool.length)])}
+ return list[c[n]]}
+let tipOff=0,openWord=false,sprLast=-1;
+function tipFor(n){const k=dayNo()+n-Math.floor((S.startT||0)/DAY),m=new Date().getMonth();
+ /* jeder 6. Tag ein Tipp zum Monat, sonst die große Sammlung; beides zufällig, ohne kurze Wiederholung */
+ if(((k%6)+6)%6===0)return{t:seqPick(GSEASON[m],'s'+m,Math.floor(k/6),1),season:MON[m]};
+ return{t:seqPick(TIPS,'t',k,Math.min(10,TIPS.length-3))}}
+const NUT_IC='<svg viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="18" rx="8" ry="9" fill="#e0a43a"/><path d="M6 13q9-8 18 0v-2.5q-9-7-18 0z" fill="#9a6a4e"/><path d="M15 4v3.5" stroke="#9a6a4e" stroke-width="2" stroke-linecap="round"/></svg>';
+function tipBox(){const t=tipFor(tipOff);return `<section class="card tipday" id="tipbox" aria-live="polite"><button class="tnext" data-act="tipNext" aria-label="Nächster Tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${NUT_IC}<div><h4>Kurumis Tipp${t.season?`<span>für den ${t.season}</span>`:''}</h4><p>${esc(t.t)}</p></div></section>`}
+const GWORDS=[
+ ['我慢','Gaman','Geduldig durchhalten','Gaman heißt nicht verzichten. Es heißt, einen Moment auszuhalten, bis du in Ruhe entscheiden kannst.','Abwarte und Tee trinke.'],
+ ['物欲','Butsuyoku','Das Verlangen nach Dingen','Der Habenwill hat in Japan ein eigenes Wort. Wer ihn kennt, erkennt ihn schneller.','Habenwill isch ganz normal. Mer muss ihm bloß net folge.'],
+ ['衝動買い','Shōdōgai','Impulskauf','Ein Kauf aus dem Moment heraus. Die Wartezeit im Beet ist das Gegenmittel.','Gschwind gekauft isch selten gut gekauft.'],
+ ['待つ','Matsu','Warten','Ein ganz einfaches Wort, und doch das schwerste beim Einkaufen.','Wer warte kann, spart.'],
+ ['節約','Setsuyaku','Sparsam sein','Nicht geizig, sondern sorgfältig: Geld für das ausgeben, was wirklich zählt.','Spare isch keine Strafe.'],
+ ['貯金','Chokin','Erspartes','In Japan haben viele Kinder ein Sparschwein in Katzenform. Dein Wintervorrat ist das Gleiche für Große.','E Nuss zur andere, dann wird\'s e Vorrat.'],
+ ['無駄遣い','Mudazukai','Geldverschwendung','Wörtlich: unnützes Ausgeben. Das Gegenteil von dem, was im Beet passiert.','Des Geld isch furt, und de Kruschtel bleibt.'],
+ ['家計簿','Kakeibo','Haushaltsbuch','Seit über hundert Jahren schreiben Menschen in Japan von Hand auf, wofür ihr Geld geht. Das Nuss-Glas macht es spielerisch.','Wer\'s uffschreibt, gibt weniger aus.'],
+ ['中古','Chūko','Gebraucht','Secondhand hat in Japan einen guten Ruf: gepflegt, geprüft, günstiger. Ein guter erster Gedanke vor jedem Kauf.','Gebraucht isch net verbraucht.'],
+ ['金継ぎ','Kintsugi','Reparieren mit Gold','Zerbrochene Schalen werden mit Goldlack geflickt. Der Riss gehört danach zur Geschichte.','Flicke statt neu kaufe.'],
+ ['大切に','Taisetsu ni','Sorgsam behandeln','Wer Dinge pflegt, braucht seltener neue. Und hat länger Freude daran.','Was mer gern hat, hebt länger.'],
+ ['積ん読','Tsundoku','Bücher stapeln, ohne sie zu lesen','Ein ganz eigenes Wort für den Bücherstapel, der immer höher wird. Kommt dir bekannt vor?','Erst lese, dann kaufe.'],
+ ['腹八分目','Hara hachi bu','Nur zu acht Zehnteln satt','Eine alte Regel aus Okinawa: aufhören, bevor es zu viel wird. Gilt auch fürs Einkaufen.','E bissle Luft lasse, au im Schrank.'],
+ ['福袋','Fukubukuro','Glückstüte','Zu Neujahr kaufen viele in Japan Tüten mit unbekanntem Inhalt. Der Spontankauf schlechthin.','Glück kriegsch net in de Tüt.'],
+ ['木漏れ日','Komorebi','Sonnenlicht zwischen Blättern','Das Licht, das durch die Bäume fällt. In deinem Garten wird es mit jedem losgelassenen Wunsch mehr.','Jeder Baum macht\'s e bissle heller.'],
+ ['森林浴','Shinrin-yoku','Waldbaden','Einfach im Wald sein, ohne Ziel. Kostet nichts und tut gut.','Raus in de Wald, des koscht nix.']];
+const wordOf=()=>{const k=Math.floor((dayNo()+3)/7);return GWORDS[((k%GWORDS.length)+GWORDS.length)%GWORDS.length]};
+function wordAcc(){const w=wordOf();return `<details class="card wordacc" id="wort"${openWord?' open':''}><summary><span class="wk2" lang="ja">${w[0]}</span><span class="tprev">Wort der Woche: ${w[1]}</span></summary><div class="accb"><div class="wbig" lang="ja">${w[0]}</div><p class="center"><b>${w[1]}</b><br><span class="soft small">${w[2]}</span></p><p>${esc(w[3])}</p><p class="wsay">Kurumi: „${esc(w[4])}“</p><p class="soft small">Jeden Montag gibt es ein neues Wort.</p></div></details>`}
 const flameP='<path d="M12 1.8c.6 3.4 4 5.3 5.9 8.6 2 3.6.9 8.6-3.1 10.4-2.3 1-5.3.9-7.3-.6-3-2.3-3.5-6.8-1.4-9.9.6 1.6 1.7 2.6 3 2.9-.9-3.9.4-8.6 2.9-11.4z" fill="currentColor"/><path d="M12.3 11.2c1.9 1.6 3.2 3.6 2.6 6-.5 1.9-2.2 2.9-3.9 2.7-1.8-.2-3-1.9-2.6-3.8.3-1.4 1.2-2 1.7-3.4.7.8 1.3 1.2 2 1.2-.4-1-.2-1.9.2-2.7z" fill="#ffd27a"/>';
 function tiles(s){const bi=budgetInfo(),A1=aboActive(),m=A1.reduce((x,a)=>x+aboM(a),0),open=QUESTS[2].ok()||S.wishes.some(w=>w.sample),T=[];
  T.push(`<button class="tile" data-act="tabB" data-v="geduld">${IC.tree.replace('class="ic"','class="ic big2"')}<b>${eur(s.saved)}</b><span>gespart · ${s.let.length} ${s.let.length===1?'Baum':'Bäume'}</span></button>`);
@@ -958,7 +983,7 @@ function render(){const s=stats(),t=S.tab;checkQuests();checkFriends();
  if(S.lastTree||S.digId){S.lastTree=null;S.digId=null;save()}
  applyTheme()}
 function noren(){const k=false;return `<header class="noren"><div class="mon${k?' m3':''}" aria-hidden="true">${k?'家計簿':'我慢'}</div><p class="kick" style="color:#f6f0e4;opacity:.75">${k?'Kakeibo · Haushaltsbuch':'Gaman · geduldig bleiben'}</p><h1>Kruschtel-Gaman</h1><p>${k?'Jeder Euro zählt. Was übrig bleibt, kommt in den Wintervorrat.':'Pressiert\'s? Erst eingraben, dann entscheiden.'}</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header>`}
-function sayLine(s){if(isK()&&pendingClose())return 'Ein neuer Monat! Komm, wir schließen den alten ab und füllen den Wintervorrat.';if(s.ripe.length)return `Do isch was reif! ${s.ripe.length===1?'Ein Wunsch wartet':s.ripe.length+' Wünsche warten'} aufs Ausgraben.`;return TIPS[tipI%TIPS.length]}
+function sayLine(s){if(isK()&&pendingClose())return 'Ein neuer Monat! Komm, wir schließen den alten ab und füllen den Wintervorrat.';if(s.ripe.length)return `Do isch was reif! ${s.ripe.length===1?'Ein Wunsch wartet':s.ripe.length+' Wünsche warten'} aufs Ausgraben.`;const n=s.wait.length;return n?`Hallo zamme! ${n===1?'Ein Wunsch wächst':n+' Wünsche wachsen'} grad im Beet. Gaman!`:'Hallo zamme! Grad isch nix eingegraben. Wenn dich was reizt: erst zu mir.'}
 function vGarten(s){
  if(!S.wishes.length&&!S.seen)return noren()+`<div class="stack" style="margin-top:40px">
 <div class="say" style="grid-template-columns:96px 1fr"><div>${kuruSVG('happy')}</div><div class="bubble">Hallo zamme, ich bin Kurumi! Vom Ausmisten kennsch mich vielleicht. Jetzt pass ich auf, dass nix Neues reinkruschtelt.</div></div>
@@ -971,7 +996,8 @@ ${heute(s)}
 <div class="mainact"><button class="btn k" data-act="add">Wunsch eingraben</button><button class="btn scanq" data-act="quickScan" aria-label="Gekauft? Kassenbon scannen oder Kauf nachtragen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3z" fill="currentColor"/></svg><span>Gekauft?</span></button></div>
 ${questCard()}
 ${tiles(s)}
-${wordCard()}</div>`}
+${tipBox()}
+${wordAcc()}</div>`}
 
 function ring(w){const p=prog(w),r=st(w),c=2*Math.PI*18;
  const col=r==='let'?'var(--matcha)':r==='buy'?'var(--ai)':r==='alt'||r==='ripe'?'var(--kaki)':'var(--matcha)',f=r==='wait'?p:1;
@@ -1181,7 +1207,7 @@ const A={
   if(today>=0)w.checks[today]={t:now(),u};else w.checks.push({t:now(),u});save();
   const inSheet=b.closest('.sheetd');if(inSheet){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.u<=u))}
   render();toast(u<w.urge?'Dein Habenwill wird kleiner. Gaman wirkt!':u>w.urge?'Dein Habenwill wächst? Dann erst recht warten.':'Notiert.')},
- kuru:b=>{tipI++;const t=$('#tip');if(t)t.textContent=TIPS[tipI%TIPS.length];const m=b.closest('.mascot');if(m){m.classList.remove('hop');void m.getBBox();m.classList.add('hop');m.querySelectorAll('.pop').forEach(x=>x.remove());const e=['♪','!','✦','♡','?'][tipI%5];
+ kuru:b=>{tipI++;let r;do{r=Math.floor(Math.random()*SPR.length)}while(r===sprLast&&SPR.length>1);sprLast=r;const t=$('#tip');if(t)t.textContent=SPR[r];const m=b.closest('.mascot');if(m){m.classList.remove('hop');void m.getBBox();m.classList.add('hop');m.querySelectorAll('.pop').forEach(x=>x.remove());const e=['♪','!','✦','♡','?'][tipI%5];
   m.insertAdjacentHTML('beforeend',`<g class="pop"><circle cx="90" cy="4" r="11" fill="#fff" stroke="#4a2a18" stroke-width="1.6"/><path d="M82 12l-4 6 8-3z" fill="#fff" stroke="#4a2a18" stroke-width="1.4" stroke-linejoin="round"/><text x="90" y="9.5" text-anchor="middle" font-size="15" font-weight="700" fill="#e07b39">${e}</text></g>`);setTimeout(()=>m.querySelectorAll('.pop').forEach(x=>x.remove()),1400)}},
  ans:b=>{D.ans[b.dataset.k]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('#verdict').innerHTML='<b style="font-family:var(--serif);font-weight:400">Kurumi meint:</b> '+esc(verdict())},
@@ -1265,7 +1291,7 @@ ${isK()?kkSeg(F.kk,'f'):''}
  aboDel:b=>sheet(shead('Abo löschen?')+`<p class="soft">Das Abo verschwindet ganz, auch aus der Bilanz.</p><button class="btn" data-act="aboDelGo" data-id="${esc(b.dataset.id)}">Löschen</button><button class="btn text" data-act="close">Abbrechen</button>`),
  aboDelGo:b=>{S.abos=S.abos.filter(a=>a.id!==b.dataset.id);save();closeSheet();render();toast('Gelöscht')},
  friend:b=>{const f=FRIENDS.find(x=>x.id===b.dataset.v);if(f)sheet(friendHTML(f,false))},
- wortNext:()=>{wOff++;const e=$('#wort');if(e){e.outerHTML=wordCard()}},
+ tipNext:()=>{tipOff++;const e=$('#tipbox');if(e)e.outerHTML=tipBox()},
  btab:b=>{S.btab=b.dataset.v;save();render()},
  tabB:b=>{S.btab=b.dataset.v;S.tab='bilanz';save();render();scrollTo(0,0)},
  guide:()=>sheet(guideHTML()),
@@ -1302,6 +1328,7 @@ document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&F){F[f]=e
  if(f==='price'){const c=$('#waitc');if(c)c.innerHTML=waitChips()}const h=$('#hint');if(h)h.textContent=hintText()}
  if(e.target.id==='wage'){S.set.wage=num(e.target.value);save()}if(e.target.id==='city'){S.set.city=e.target.value;save()}});
 document.addEventListener('change',e=>{if(e.target.id==='scanf'){onScan(e.target.files[0]);e.target.value=''}});
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='wort')openWord=e.target.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('wzin')){e.preventDefault();A.wzNext();return}if(e.key==='Escape'&&$('.tour')){tourEnd();return}if(e.key==='Escape')closeSheet()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kzSync()});addEventListener('storage',e=>{if(e.key===TKEY)kzSync()});
 render();setTimeout(kzSync,400);
