@@ -345,12 +345,30 @@ details.how p{padding-bottom:12px;font-size:15px}
 .btn.scanq svg{width:24px;height:24px;color:var(--ai)}.btn.scanq span{font-weight:600}
 :root[data-theme=dark] .btn.scanq svg{color:#9fbdf0}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.scanq svg{color:#9fbdf0}}
 </style>
+<style>
+.neuact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.neuact .scanbtn{border:0;font:inherit;text-align:left;grid-template-columns:40px minmax(0,1fr);padding:10px 12px;gap:10px}
+.neuact .qri{width:40px;height:40px;border-radius:12px}.neuact .qri svg{width:24px;height:24px}
+.neuact small{font-size:12px;line-height:1.25}.neuact b{font-size:14.5px;line-height:1.2}
+.scanbtn.giftb{background:#b8392c;box-shadow:0 4px 0 #7e2219}.scanbtn.giftb .qri{color:#b8392c}
+.qri.big{width:52px;height:52px;border-radius:14px;background:#b8392c;color:#faf3ea;display:grid;place-items:center}.qri.big svg{width:30px;height:30px}
+.card.giftc{box-shadow:inset 0 0 0 2px #b8392c,0 4px 0 #b8392c}
+.vic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f6dcd6;color:#b8392c}.vic svg{width:24px;height:24px}
+select{width:100%;border:0;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair);padding:12px;font-size:16px}
+.card.fukuc{background:linear-gradient(135deg,#fbe9d8,#f6d6c8);color:#2a1a10;box-shadow:inset 0 0 0 2px #c8362b,0 4px 0 #c8362b}.card.fukuc .bud-g{grid-template-columns:72px minmax(0,1fr)}
+.bag{width:100%;height:auto;display:block;overflow:visible}
+.fopen{position:relative;width:150px;margin:6px auto 0;height:190px}.fopen .bag{position:absolute;bottom:0;left:0;width:150px}
+.fopen.fresh .bag{animation:bshake .9s ease-in-out}@keyframes bshake{20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}
+.omi{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#faf3ea;border:2px solid #4a2a18;border-radius:6px;padding:8px 10px;text-align:center;width:120px;box-shadow:0 4px 0 rgba(0,0,0,.15);z-index:2}
+.fopen.fresh .omi{animation:omi 1.4s cubic-bezier(.3,1.5,.5,1) both}@keyframes omi{0%,55%{transform:translate(-50%,90px) scale(.6);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+.omi .kj{display:block;font:700 30px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:#c8362b}.omi span{font-size:11.5px;color:#3a2a1e}
+</style>
 <div class="app" id="app"><header class="noren"><div class="mon">我慢</div><p class="kick" style="color:#f6f0e4;opacity:.75">Gaman · geduldig bleiben</p><h1>Kruschtel-Gaman</h1><p>Pressiert's? Erst eingraben, dann entscheiden.</p><div class="flaps"><i></i><i></i><i></i><i></i></div></header></div>
 <nav class="tabs" id="tabs"></nav>
 
 <script>
 {
-const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v11';
+const KEY='kruschtel-gaman-v1',DAY=864e5,APP_VERSION='kg-v12';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>{n=+n||0;return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n)};
@@ -396,7 +414,7 @@ const TIPS=[
  'Was neu einzieht, darf was Altes ablösen. Des isch mein Lieblingstrick aus Kaizen.'];
 
 let S=load(),F=null,D=null,tipI=Math.floor(Math.random()*TIPS.length);
-function blank(){return{v:1,wishes:[],stamps:[],set:{wage:0,strict:'std',theme:'auto',budget:0,city:'',mode:'gaman',nut:5,goal:{name:'',amount:0}},closed:{},vaultX:[],abos:[],startM:null,goalsDone:0,qinit:true,qseen:[],questOff:false,toured:false,hpick:null,seen:false,tab:'garten',filt:'wait',lastTree:null}}
+function blank(){return{v:1,wishes:[],stamps:[],set:{wage:0,strict:'std',theme:'auto',budget:0,city:'',mode:'gaman',nut:5,goal:{name:'',amount:0}},closed:{},vaultX:[],abos:[],vouchers:[],fuku:{},giftHint:null,startM:null,goalsDone:0,qinit:true,qseen:[],questOff:false,toured:false,hpick:null,seen:false,tab:'garten',filt:'wait',lastTree:null}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v)return migrate(d)}catch(e){}return blank()}
 function migrate(d){const hq='qinit' in d,b=blank();d=Object.assign(b,d);if(!hq)d.qinit=false;d.set=Object.assign(blank().set,d.set||{});
  d.wishes=(d.wishes||[]).map(w=>Object.assign({checks:[],outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,gift:false,link:'',why:'lust',cat:'sonst',urge:3,sample:false,place:''},w));d.stamps=d.stamps||[];return d}
@@ -409,7 +427,7 @@ const prog=w=>Math.max(0,Math.min(1,(now()-w.created)/Math.max(1,w.due-w.created
 const lastU=w=>w.checks.length?w.checks[w.checks.length-1].u:w.urge;
 const checkedToday=w=>dk(w.created)===dk(now())||w.checks.some(c=>dk(c.t)===dk(now()));
 const hours=p=>S.set.wage>0&&p>0?' · ≈ '+(p/S.set.wage).toFixed(1).replace('.',',')+' Std. Arbeit':'';
-const revDue=w=>w.decided+30*DAY;
+const revDue=w=>w.decided+(w.outcome==='gift'?14:30)*DAY;
 function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967295}
 
 function stats(){const ws=S.wishes,L=ws.filter(w=>w.outcome==='let'),B=ws.filter(w=>w.outcome==='buy'),A=ws.filter(w=>w.outcome==='alt');
@@ -630,7 +648,7 @@ ${bi?`<div class="card"><h3>${esc(bi.mon)}: ${eur(bi.sp)} von ${eur(bi.b)}</h3><
 ${hist.length?`<div class="card"><h3>Abgeschlossene Monate</h3><ul class="hist">${hist.map(([k,c])=>`<li><b>${esc(mname(k))}</b><i class="${c.left>=0?'ok':'no'}">${c.left>=0?'im Budget':eur(-c.left)+' drüber'}</i><span>${eur(c.sp)} von ${eur(c.b)}${c.toVault?` · ${eur(c.toVault)} in den Vorrat`:''}</span>${c.ans&&c.ans.some(Boolean)?`<small>${c.ans.filter(Boolean).map(esc).join(' · ')}</small>`:''}</li>`).join('')}</ul></div>`:''}`}
 const isSpar=w=>!!+S.set.budget&&+w.price>+S.set.budget;
 const effPrice=w=>Math.max(0,(+w.price||0)-(+w.saved||0));
-const paidNet=w=>Math.max(0,(+w.paid||0)-(+w.fromSaved||0));
+const paidNet=w=>Math.max(0,(+w.paid||0)-(+w.fromSaved||0)-(+w.fromVoucher||0));
 function reserved(){const ws=S.wishes.filter(w=>!w.outcome&&!isSpar(w));return{sum:ws.reduce((a,w)=>a+(+w.price||0),0),n:ws.length}}
 function sparPlan(w){const need=effPrice(w),r=Math.max(10,Math.round(+S.set.budget*.25/5)*5),m=Math.max(1,Math.ceil(need/r)),d=new Date();const t=new Date(d.getFullYear(),d.getMonth()+m,1);
  return{r,m,when:t.toLocaleDateString('de-DE',{month:'long',year:'numeric'}),need}}
@@ -646,7 +664,7 @@ const own=()=>S.wishes.filter(w=>!w.sample);
 const QUESTS=[
  {k:'wish',t:'Ersten Wunsch eingraben',h:'Tipp auf „Los geht\'s“, dann gehen wir\'s zusammen durch.',ok:()=>own().length>0,go:'add'},
  {k:'urge',t:'Dein Habenwill zum ersten Mal eintragen',h:'Ab dem Tag nach dem Eingraben frag ich dich hier im Garten danach.',ok:()=>own().some(w=>w.checks.length),go:'wishes'},
- {k:'decide',t:'Einen Wunsch entscheiden',h:'Wenn ein Wunsch reif isch, machst du den Gaman-Check. Loslassen geht auch schon vorher.',ok:()=>own().some(w=>w.outcome),go:'wishes'},
+ {k:'decide',t:'Einen Wunsch entscheiden',h:'Wenn ein Wunsch reif isch, machst du den Gaman-Check. Loslassen geht auch schon vorher.',ok:()=>own().some(w=>['let','buy','alt'].includes(w.outcome)),go:'wishes'},
  {k:'let',t:'Einen Wunsch loslassen',h:'Jeder losgelassene Wunsch pflanzt einen Baum.',ok:()=>own().some(w=>w.outcome==='let'),go:'wishes'},
  {k:'budget',t:'Ein Monatsbudget festlegen',h:'Dann führe ich auch Haushaltsbuch: Wochen-Ration, Monatsabschluss, Wintervorrat.',ok:()=>!!+S.set.budget&&!S.set.budgetSample,go:'budget'},
  {k:'home',t:'Einem Neuzugang einen Platz geben',h:'Unter „Neu da“ bekommt jeder Kauf einen festen Platz.',ok:()=>own().some(w=>(w.outcome==='buy'||w.outcome==='alt')&&w.home),go:'neu'},
@@ -667,6 +685,9 @@ function heute(s){const items=[],pc=isK()?pendingClose():null,todo=s.wait.filter
  if(todo.length)items.push({k:'lust',l:'Habenwill-Check',html:`<div class="card"><h3>Wie stark ist dein Habenwill heute?</h3><p class="soft small">Pro Wunsch einmal antippen. So siehst du, ob dein Habenwill bleibt oder verfliegt.</p><div style="margin-top:8px">${todo.map(w=>`<div class="lc"><span><b style="font-weight:600">${esc(w.name)}</b><br><span class="soft small">am Anfang ${nm(w.urge)}</span></span><div class="nuts">${[1,2,3,4,5].map(n=>`<button data-act="urge" data-id="${esc(w.id)}" data-u="${n}" aria-label="${n} von 5" aria-pressed="false">${nut()}</button>`).join('')}</div></div>`).join('')}</div></div>`});
  const ac=new Date().getDate()>=20?aboActive().filter(a=>!aboUse(a,mkey(now()))&&now()-(a.start||0)>7*DAY):[];
  if(ac.length)items.push({k:'abo',l:'Abo-Check',html:`<div class="card"><h3>Abo-Check für den ${esc(new Date().toLocaleDateString('de-DE',{month:'long'}))}</h3><p class="soft small">Hast du diese Abos diesen Monat wirklich genutzt?</p><div style="margin-top:8px">${ac.map(a=>`<div class="lc"><span><b style="font-weight:600">${esc(a.name)}</b><br><span class="soft small">${eur(aboM(a))} im Monat</span></span><div class="seg">${Object.entries(USEL).map(([v,l])=>`<button data-act="aboUse" data-id="${esc(a.id)}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div></div>`).join('')}</div></div>`});
+ (S.vouchers||[]).filter(vSoon).forEach(v=>items.push({k:'v-'+v.id,l:'Gutschein läuft ab',html:`<div class="card ripe">${IC.glow}<h3>Gutschein läuft bald ab</h3><p>„${esc(v.name)}“ mit noch ${eur(v.rest)} gilt nur bis ${new Date(v.exp).toLocaleDateString('de-DE')}.</p><div class="row" style="margin-top:12px"><button class="btn" style="margin-top:0" data-act="vOpen" data-id="${esc(v.id)}">Anschauen</button></div></div>`}));
+ if(fukuTime()&&!(S.fuku||{})[new Date().getFullYear()])items.push({k:'fuku',l:'Glückstüte',html:fukuCard()});
+ if(giftSeason()&&S.giftHint!==giftKey()&&!S.wishes.some(w=>w.outcome==='gift'&&now()-w.decided<30*DAY))items.push({k:'gift',l:'Geschenke',html:`<div class="card giftc"><div class="bud-g"><span class="qri big">${GIFT_IC}</span><div><h3>Geschenke bekommen?</h3><p class="small">Gib ihnen gleich einen festen Platz und überleg, ob dafür was gehen darf. Kein Muss, nur eine Einladung.</p></div></div><div class="row" style="margin-top:12px"><button class="btn k" data-act="giftForm">Geschenk eintragen</button><button class="btn line" data-act="giftLater">Später</button></div></div>`});
  if(!items.length)return `<div id="heute"><p class="hl">Heute</p><div class="card calm"><h3>Heute isch alles erledigt</h3><p class="soft">Gaman! Wenn dich was reizt, grab's einfach ein.</p></div></div>`;
  const i=Math.max(0,items.findIndex(x=>x.k===S.hpick)),main=items[i],rest=items.filter((_,j)=>j!==i);
  return `<div id="heute"><p class="hl">Heute dran</p>${main.html}${rest.length?`<div class="also"><span>Danach:</span>${rest.map(r=>`<button class="chip2" data-act="hpick" data-v="${r.k}">${r.l}</button>`).join('')}</div>`:''}</div>`}
@@ -887,10 +908,51 @@ ${sec('5. Nuss-Glas und Haushaltsbuch','Nüsse sind Geld. Mit einem Monatsbudget
 ${sec('6. Abo-Beet','Abos sind Ranken, die jeden Monat Nüsse ziehen. Ab dem 20. fragt Kurumi, welche du genutzt hast, und erinnert vor dem Ende von Probeabos. Kündigst du, blüht ein Kirschbaum.')}
 ${sec('7. Belohnungen','Bäume für Losgelassenes, Kirschbäume für gekündigte Abos, Hanko-Stempel für besondere Momente und Besuch aus Kaizen: Pon, Hari, Fuku und Tsuru kommen bei Meilensteinen vorbei.')}</div>
 <button class="btn line" data-act="tour">Führung durch die App</button><button class="btn k" data-act="close">Alles klar!</button>`}
+const GIFT_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="10" width="17" height="11" rx="1.5" fill="currentColor"/><rect x="2.5" y="7" width="19" height="4.5" rx="1.2" fill="currentColor"/><path d="M12 7v14" stroke="#e9c46a" stroke-width="2.4"/><path d="M2.5 9.2h19" stroke="#e9c46a" stroke-width="2"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zM12 7c2-4 6-4 6-1.5S14 7 12 7z" fill="none" stroke="#e9c46a" stroke-width="1.8"/></svg>';
+const QR_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3z" fill="currentColor"/></svg>';
+const giftSeason=()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();return (m===11&&t>=24)||(m===0&&t<=15)};
+const giftKey=()=>{const d=new Date();return d.getMonth()===11?d.getFullYear():d.getFullYear()-1};
+function giftFormHTML(){F={cat:'sonst'};return shead('Geschenk bekommen')+`<div class="wzk">${kuruSVG('happy')}<div class="bubble">Geschenke sind Freude, kein Kruschtel. Solang sie einen festen Platz haben. Fürs Budget zählen sie nicht.</div></div>
+<label class="fl">Was hast du bekommen?<input type="text" id="gn" maxlength="80" placeholder="z. B. Teekanne"></label>
+<label class="fl">Von wem? (optional)<input type="text" id="gf" maxlength="40" placeholder="z. B. Oma"></label>
+<div class="fl">Was für ein Ding?<div class="seg" data-group="cat">${Object.entries(CATS).map(([k,v])=>`<button data-act="f" data-k="cat" data-v="${k}" aria-pressed="${F.cat===k}">${v}</button>`).join('')}</div></div>
+<label class="fl">Wo wohnt es?<input type="text" id="gh" maxlength="60" placeholder="z. B. Küchenregal"></label>
+<label class="fl">1 rein, 1 raus: Was darf dafür gehen?<input type="text" id="go" maxlength="60" placeholder="z. B. die alte Teekanne"></label>
+<label class="cb"><input type="checkbox" id="gno"> Nichts, dafür ist Platz da</label>
+<button class="btn k" data-act="giftSave">Einziehen lassen</button>`}
+const vAct=()=>(S.vouchers||[]).filter(v=>!v.done&&(v.kind==='geld'||!v.exp||v.exp>=now()-DAY));
+const vSoon=v=>v.kind==='gutschein'&&!v.done&&v.exp&&v.exp-now()<30*DAY&&v.exp>=now()-DAY;
+const VO=id=>(S.vouchers||[]).find(v=>v.id===id);
+function voucherCard(){const V=(S.vouchers||[]).filter(v=>!v.done).sort((a,b)=>(a.exp||9e15)-(b.exp||9e15));
+ if(!V.length)return `<button class="linkb" data-act="vForm" style="margin-top:10px">+ Gutschein oder Geldgeschenk eintragen</button>`;
+ return `<div class="card" style="margin-top:16px"><div class="sh-h"><h3>Gutscheine und Geldgeschenke</h3><button class="linkb" data-act="vForm">+ Neu</button></div>
+<ul class="wl vl" style="margin-top:8px">${V.map(v=>{const ex=v.kind==='gutschein'&&v.exp&&v.exp<now()-DAY;return `<li><button class="wrow" data-act="vOpen" data-id="${esc(v.id)}"><span class="ring">${v.kind==='geld'?IC.coin.replace('class="ic"','class="ic big2"'):`<span class="vic">${GIFT_IC}</span>`}</span><span><b>${esc(v.name)}</b><small>${v.kind==='geld'?'Geldgeschenk':'Gutschein'} · ${eur(v.rest)}${v.rest!==v.value?' von '+eur(v.value):''}${v.kind==='gutschein'?(v.exp?` · ${ex?'abgelaufen':'gültig bis'} ${new Date(v.exp).toLocaleDateString('de-DE')}`:''):''}</small></span><span>${ex?'<span class="tag" style="background:var(--hanko);color:#fff">abgelaufen</span>':vSoon(v)?'<span class="tag ripe">bald fällig</span>':''}</span></button></li>`}).join('')}</ul>
+<p class="kq" style="margin-bottom:0"><b>Kurumi:</b> Ein Gutschein isch kein Freifahrtschein. Was du damit kaufen willsch, grab ich trotzdem erst ein.</p></div>`}
+function vFormHTML(){F={vk:'gutschein'};return shead('Gutschein oder Geldgeschenk')+`<div class="fl">Was isch es?<div class="seg" data-group="vk">${[['gutschein','Gutschein'],['geld','Geldgeschenk']].map(([k,l])=>`<button data-act="vk" data-v="${k}" aria-pressed="${F.vk===k}">${l}</button>`).join('')}</div></div>
+<label class="fl"><span id="vnl">Für welchen Laden?</span><input type="text" id="vn" maxlength="50" placeholder="z. B. Buchhandlung"></label>
+<label class="fl">Wert in €<input type="text" inputmode="decimal" id="vv" placeholder="z. B. 25"></label>
+<div class="fl" id="vexp">Gültig bis<input type="date" id="vd"><button class="linkb small" data-act="vNoDate" style="align-self:flex-start">Kein Datum drauf? Dann gilt meist die gesetzliche Frist von drei Jahren zum Jahresende</button></div>
+${isK()?'<label class="cb" id="vtov" hidden><input type="checkbox" id="vvault" checked> Gleich in den Wintervorrat legen</label>':''}
+<button class="btn k" data-act="vSave">Speichern</button>`}
+function vOpenHTML(v){const ex=v.kind==='gutschein'&&v.exp&&v.exp<now()-DAY;
+ return shead(esc(v.name))+`<p class="soft">${v.kind==='geld'?'Geldgeschenk':'Gutschein'} · noch ${eur(v.rest)}${v.rest!==v.value?' von '+eur(v.value):''}${v.kind==='gutschein'&&v.exp?` · ${ex?'abgelaufen am':'gültig bis'} ${new Date(v.exp).toLocaleDateString('de-DE')}`:''}</p>
+${v.kind==='gutschein'?`<p class="kq"><b>Kurumi:</b> Weißt du schon, was du damit willsch? Dann grab's erst ein. Beim Kauf kannst du den Gutschein dann anrechnen, und des Budget bleibt unberührt.</p>
+<button class="btn k" data-act="vWish">Wunsch dafür eingraben</button>
+<div class="add2"><input type="text" inputmode="decimal" id="vua" placeholder="Eingelöst für … €"><button class="btn sm line" data-act="vUse" data-id="${esc(v.id)}">Abziehen</button></div>`:`${isK()?`<button class="btn k" data-act="vVault" data-id="${esc(v.id)}">In den Wintervorrat legen</button>`:''}`}
+<button class="btn line" data-act="vDone" data-id="${esc(v.id)}">${v.kind==='geld'?'Erledigt':'Ganz eingelöst'}</button><button class="btn text" data-act="vDel" data-id="${esc(v.id)}">Löschen</button>`}
+const OMI=[['大吉','Daikichi','Großes Glück','Dein Habenwill verfliegt dieses Jahr wie Schnee in der Sonne.'],['中吉','Chūkichi','Mittleres Glück','Der eine Wunsch, auf den du am längsten wartest, wird sich lohnen. Grad weil du gewartet hast.'],['小吉','Shōkichi','Kleines Glück','Im Februar findest du ebbes, des du schon hast. Des spart doppelt.'],['吉','Kichi','Glück','Ein Abo, des du vergessen hast, verabschiedet sich. Ein Kirschbaum blüht.'],['末吉','Suekichi','Spätes Glück','Was jetzt noch fehlt, kommt später. Und dann umso schöner.']];
+const FTIP=['Lösch in einem Online-Shop deine gespeicherten Zahlungsdaten. Drei Klicks mehr sind oft genug Gaman.','Melde dich heute von einem Newsletter ab, der dir nur Wünsche macht.','Schreib drei Dinge auf, die du dieses Jahr nicht mehr kaufen willst.','Plane für Januar einen Ausflug, der nix kostet: Schlossgarten, Wald, Museum am freien Tag.','Leg im Shop eine Merkliste statt eines Warenkorbs an. Und dann: eingraben.'];
+const fukuTime=()=>{const d=new Date();return d.getMonth()===0&&d.getDate()<=7};
+const BAG='<svg viewBox="0 0 100 100" class="bag" aria-hidden="true"><ellipse cx="50" cy="92" rx="30" ry="4" fill="#000" opacity=".14"/><path d="M22 44q-6 44 28 44t28-44q-28-10-56 0z" fill="#c8362b" stroke="#4a2a18" stroke-width="2"/><path d="M30 40q20-18 40 0q-20 7-40 0z" fill="#a82a20" stroke="#4a2a18" stroke-width="2"/><path d="M36 33q-8-12 2-14 6 0 12 12 6-12 12-12 10 2 2 14" fill="none" stroke="#e9c46a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="64" r="13" fill="#faf3ea" stroke="#e9c46a" stroke-width="2"/><text x="50" y="70.5" text-anchor="middle" font-size="17" font-weight="700" fill="#c8362b" font-family="Hiragino Mincho ProN,Yu Mincho,Noto Serif JP,serif">福</text></svg>';
+function fukuCard(){return `<div class="card fukuc"><div class="bud-g"><div>${BAG}</div><div><h3>Deine Gaman-Glückstüte</h3><p class="small">In Japan kauft man an Neujahr Glückstüten mit Überraschung, der ultimative Spontankauf. Deine hier kostet nix.</p></div></div><button class="btn k" data-act="fukuOpen" style="margin-top:12px">Glückstüte öffnen</button></div>`}
+function fukuHTML(r,fresh){const o=OMI[r.k];return shead('Glückstüte '+r.y)+`<div class="fopen${fresh?' fresh':''}">${BAG}<div class="omi"><b class="kj">${o[0]}</b><span>${o[1]} · ${o[2]}</span></div></div>
+<p class="center wq" style="margin-top:6px">${esc(o[3])}</p><p class="soft small center">In Kurumis Glückstüte gibt's kein Pech, nur Glück in verschiedenen Größen.</p>
+<div class="card" style="padding:14px"><b style="font-weight:600">Spar-Tipp fürs neue Jahr</b><p class="small" style="margin-top:4px">${esc(FTIP[r.tip])}</p></div>
+<button class="btn k" data-act="close">Akemashite omedetō!</button>`}
 function render(){const s=stats(),t=S.tab;checkQuests();checkFriends();
  const v={garten:vGarten,wuensche:vWuensche,neu:vNeu,bilanz:vBilanz,mehr:vMehr,abo:vAbo,glas:vGlas}[t]||vGarten;
  $('#app').innerHTML=v(s);
- const neuDue=[...s.buy,...s.alt].filter(w=>!w.review&&now()>=revDue(w)).length;
+ const neuDue=[...s.buy,...s.alt,...S.wishes.filter(w=>w.outcome==='gift')].filter(w=>!w.review&&now()>=revDue(w)).length;
  const tb=[['garten','Garten'],['wuensche','Wünsche',s.ripe.length],['neu','Neu da',neuDue],['bilanz','Bilanz'],['mehr','Mehr']];
  $('#tabs').innerHTML='<div role="tablist">'+tb.map(([k,l,c])=>`<button role="tab" data-act="tab" data-v="${k}" class="${t===k?'on':''}" aria-selected="${t===k}">${l}${c?`<span class="dot">${c}</span>`:''}</button>`).join('')+'</div>';
  if(S.lastTree||S.digId){S.lastTree=null;S.digId=null;save()}
@@ -915,7 +977,7 @@ function ring(w){const p=prog(w),r=st(w),c=2*Math.PI*18;
  const col=r==='let'?'var(--matcha)':r==='buy'?'var(--ai)':r==='alt'||r==='ripe'?'var(--kaki)':'var(--matcha)',f=r==='wait'?p:1;
  return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" style="stroke:var(--hair)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" style="stroke:${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/><g transform="translate(14 13) scale(.66)" style="color:${r==='wait'?'var(--soil)':col}">${nutP}</g></svg>`}
 const OUT={let:'Losgelassen',buy:'Gekauft',alt:'Gebraucht / geliehen'};
-function vWuensche(s){const f=S.filt,ws=S.wishes.filter(w=>f==='done'?w.outcome:f==='ripe'?st(w)==='ripe':['wait','fit'].includes(st(w))).sort((a,b)=>f==='done'?b.decided-a.decided:a.due-b.due);
+function vWuensche(s){const f=S.filt,ws=S.wishes.filter(w=>f==='done'?w.outcome&&w.outcome!=='gift':f==='ripe'?st(w)==='ripe':['wait','fit'].includes(st(w))).sort((a,b)=>f==='done'?b.decided-a.decided:a.due-b.due);
  const c={wait:s.wait.length-s.ripe.length,ripe:s.ripe.length,done:s.dec};
  return `<div class="top"><h1 class="title">Wünsche</h1><button class="linkb" data-act="list">Wunschzettel</button></div>
 <div class="stack" style="margin-top:16px"><div class="seg">${[['wait','Wartet'],['ripe','Reif'],['done','Entschieden']].map(([k,l])=>`<button data-act="filt" data-v="${k}" aria-pressed="${f===k}">${l} · ${c[k]}</button>`).join('')}</div>
@@ -923,15 +985,27 @@ ${ws.length?`<ul class="wl">${ws.map(w=>`<li><button class="wrow" data-act="open
  :`<p class="empty">${f==='wait'?'Gerade ist nichts eingegraben. Prima!':f==='ripe'?'Noch ist nichts reif. Gaman!':'Noch nichts entschieden.'}</p>`}
 <button class="btn k" data-act="add">Wunsch eingraben</button></div>`}
 
-function vNeu(s){const ws=[...s.buy,...s.alt].sort((a,b)=>b.decided-a.decided);
- return `<div class="top"><h1 class="title">Neu da</h1></div><button class="scanbtn" data-act="quick" style="margin:14px 0 16px;width:100%;border:0;font:inherit;text-align:left"><span class="qri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3z" fill="currentColor"/></svg></span><span><b>Kauf nachtragen</b><small>Was ohne Eingraben gekauft wurde – auch per Kassenbon-QR</small></span></button><p class="soft" style="margin-top:8px">Was neu einzieht, braucht einen festen Platz. Und dafür darf etwas Altes gehen: 1 rein, 1 raus.</p>
-<div class="stack" style="margin-top:20px">${ws.length?ws.map(w=>{const rd=now()>=revDue(w),dl=Math.ceil((revDue(w)-now())/DAY);
- return `<article class="neu"><div class="sh-h"><div><h3>${esc(w.name)}</h3><p class="soft small">${w.outcome==='alt'?'Gebraucht / geliehen':'Gekauft'} am ${fdate(w.decided)} · ${eur(w.paid)}${w.sample?' · Beispiel':''}</p></div><button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Ändern</button></div>
+function neuCard(w){const g=w.outcome==='gift',rd=now()>=revDue(w),dl=Math.ceil((revDue(w)-now())/DAY);
+ return `<article class="neu${g?' giftc':''}"><div class="sh-h"><div><h3>${esc(w.name)}</h3><p class="soft small">${g?`Geschenkt${w.from?' von '+esc(w.from):''} am ${fdate(w.decided)}`:`${w.outcome==='alt'?'Gebraucht / geliehen':'Gekauft'} am ${fdate(w.decided)} · ${eur(w.paid)}${w.fromVoucher?' (davon '+eur(w.fromVoucher)+' per Gutschein)':''}`}${w.sample?' · Beispiel':''}</p></div><button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Ändern</button></div>
 <div class="kv"><span>Platz</span>${w.home?`<b style="font-weight:600">${esc(w.home)}</b>`:`<button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Platz festlegen</button>`}</div>
-<div class="kv"><span>Dafür geht</span>${w.outNone?'<span class="soft">nichts – Ersatz oder Verbrauchsware</span>':w.out?`<button class="chk" data-act="outDone" data-id="${esc(w.id)}" aria-pressed="${w.outDone}"><i>${w.outDone?tick:''}</i><span>${esc(w.out)}${w.outDone?' – isch furt':' – noch da'}</span></button>`:`<button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Was geht dafür?</button>`}</div>
-<div class="kv"><span>Bewährt?</span>${w.review?(w.review.v==='hit'?'<b style="font-weight:600;color:var(--matcha)">Ja, wird genutzt</b>':`<span>Eher nicht. <a class="linkb" href="https://jazzwalk.github.io/kruschtel-kaizen/" target="_blank" rel="noopener">Ab zu Kaizen auf die Abgabe-Liste</a></span>`)
- :rd?`<div class="row"><button class="btn sm" data-act="rev" data-v="hit" data-id="${esc(w.id)}">Ja, nutze ich</button><button class="btn sm line" data-act="rev" data-v="miss" data-id="${esc(w.id)}">Eher nicht</button></div>`:`<span class="soft">Ich frage in ${dl} ${dl===1?'Tag':'Tagen'} nach</span>`}</div></article>`}).join('')
- :`<p class="empty">Noch ist nichts eingezogen. Was du nach der Wartezeit kaufst, landet hier.</p>`}</div>`}
+<div class="kv"><span>Dafür geht</span>${w.outNone?'<span class="soft">nichts, dafür ist Platz da</span>':w.out?`<button class="chk" data-act="outDone" data-id="${esc(w.id)}" aria-pressed="${w.outDone}"><i>${w.outDone?tick:''}</i><span>${esc(w.out)}${w.outDone?' – isch furt':' – noch da'}</span></button>${kzBtn(w,'o')}`:`<button class="linkb" data-act="editNeu" data-id="${esc(w.id)}">Was geht dafür?</button>`}</div>
+<div class="kv"><span>${g?'Passt\'s?':'Bewährt?'}</span>${w.review?(w.review.v==='hit'?`<b style="font-weight:600;color:var(--matcha)">${g?'Ja, mag ich':'Ja, wird genutzt'}</b>`:(g?`<span>Eher nicht. Weitergeben oder umtauschen? <br>${kzBtn(w,'i')}<br><span class="small soft">Umtausch ist beim Händler meist Kulanz, viele verlängern die Frist über die Feiertage.</span></span>`:`<span>Eher nicht. Darf es weiterziehen?<br>${kzBtn(w,'i')}</span>`))
+ :rd?`<div class="row"><button class="btn sm" data-act="rev" data-v="hit" data-id="${esc(w.id)}">${g?'Ja, mag ich':'Ja, nutze ich'}</button><button class="btn sm line" data-act="rev" data-v="miss" data-id="${esc(w.id)}">Eher nicht</button></div>`:`<span class="soft">Ich frage in ${dl} ${dl===1?'Tag':'Tagen'} nach</span>`}</div></article>`}
+/* Nuss-Tausch: schickt Altes (k 'o') oder Fehlkauf/Geschenk (k 'i') auf Kaizens Abgabe-Liste. Gleicher Browser: Briefkasten, sonst Link */
+const KZ='https://jazzwalk.github.io/kruschtel-kaizen/',TKEY='kruschtel-tausch',KZC={kleid:'kl',tech:'el',haus:'hm',deko:'hm',medien:'bm',spiel:'sp'};
+function kzBox(){let b=null;try{b=JSON.parse(localStorage.getItem(TKEY))}catch(e){}b=b&&typeof b==='object'?b:{};if(!Array.isArray(b.in))b.in=[];if(!b.done||typeof b.done!=='object')b.done={};return b}
+function kzItem(w,k){return k==='o'?{id:w.id+'-o'+(w.kzn||0),t:w.out,f:w.name,c:'so'}:{id:w.id+'-i',t:w.name,f:'',c:KZC[w.cat]||'so'}}
+function kzLink(it){let r='';new TextEncoder().encode(JSON.stringify(it)).forEach(x=>r+=String.fromCharCode(x));return KZ+'#t'+btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function kzBtn(w,k){if(w.sample||(k==='o'&&w.outDone&&!w.kzo))return '';const v=w['kz'+k],a=`data-act="kz" data-k="${k}" data-id="${esc(w.id)}"`,s=k==='o'?' style="grid-column:2"':'';
+ return v==='d'?`<span class="soft small"${s}>Bei Kaizen abgegeben</span>`:v==='s'?`<span class="soft small"${s}>Liegt auf Kaizens Abgabe-Liste</span>`:v==='l'?`<button class="linkb"${s} ${a}>An Kaizen geschickt. Nochmal?</button>`:`<button class="linkb"${s} ${a}>Auf Kaizens Abgabe-Liste</button>`}
+function kzSync(){const b=kzBox();let n='',c=0;S.wishes.forEach(w=>['o','i'].forEach(k=>{if(w['kz'+k]&&w['kz'+k]!=='d'&&b.done[kzItem(w,k).id]){w['kz'+k]='d';if(k==='o')w.outDone=true;n=k==='o'?w.out:w.name;c++}}));
+ if(c){save();if(!$('.modal'))render();toast(c===1?`Furt demit! „${n.length>20?n.slice(0,19)+'…':n}“ isch abgegeben`:`Furt demit! ${c} Dinge sind abgegeben`);checkStamps()}}
+function vNeu(s){const G=S.wishes.filter(w=>w.outcome==='gift'),ws=[...s.buy,...s.alt,...G].sort((a,b)=>b.decided-a.decided);
+ return `<div class="top"><h1 class="title">Neu da</h1></div>
+<div class="neuact"><button class="scanbtn" data-act="quick"><span class="qri">${QR_IC}</span><span><b>Kauf nachtragen</b><small>auch per Kassenbon-QR</small></span></button><button class="scanbtn giftb" data-act="giftForm"><span class="qri">${GIFT_IC}</span><span><b>Geschenk bekommen</b><small>Platz geben, kein Budget</small></span></button></div>
+<p class="soft" style="margin-top:14px">Was neu einzieht, braucht einen festen Platz. Und dafür darf etwas Altes gehen: 1 rein, 1 raus.</p>
+${voucherCard()}
+<div class="stack" style="margin-top:20px">${ws.length?ws.map(neuCard).join(''):`<p class="empty">Noch ist nichts eingezogen. Was du nach der Wartezeit kaufst oder geschenkt bekommst, landet hier.</p>`}</div>`}
 
 function vBilanz(s){const cats=Object.keys(CATS).map(k=>{const L=s.let.filter(w=>w.cat===k).length,B=[...s.buy,...s.alt].filter(w=>w.cat===k).length;return{k,L,B,t:L+B}}).filter(x=>x.t);const mx=Math.max(1,...cats.map(x=>x.t));
  const bt=S.btab||'geduld',tabs=[['geduld','Geduld'],['geld','Geld'],['ausl','Auslöser'],['samm','Sammlung']];
@@ -943,7 +1017,7 @@ ${cats.length?`<div class="card"><h3>Was du loslässt, was du kaufst</h3><div cl
 <div class="say"><div>${kuruSVG(s.let.length?'happy':'')}</div><div class="bubble">${s.let.length?`${s.let.length} ${s.let.length===1?'Baum wächst':'Bäume wachsen'} in deinem Garten. Jeder isch ein Ding, des nie Kruschtel wird.`:'Noch kein Baum. Der erste losgelassene Wunsch pflanzt einen.'}</div></div>`;
  if(bt==='geld')body=(isK()?bilanzK():`<div class="card budin" style="cursor:default">${jar(.7)}<span><b>Noch kein Budget</b><small>Mit einem Monatsbudget führe ich Haushaltsbuch: Wochen-Ration, Monatsabschluss, Wintervorrat.${s.spent?` Bisher bewusst ausgegeben: ${eur(s.spent)}.`:''}</small></span></div><button class="btn line" data-act="budgetSet">Budget festlegen</button>`)+aboBtn;
  if(bt==='ausl')body=trigCard()||`<p class="empty">Noch keine Auslöser gesammelt. Beim Eingraben fragt Kurumi, woher der Habenwill kam.</p>`;
- if(bt==='samm')body=`${friendsRow()}<div><h2>Hanko-Heft</h2><p class="soft small" style="margin:4px 0 12px">Stempel für deine Geduld. Tipp einen an, dann erkläre ich ihn.</p><div class="hanko">${STAMPS.map(x=>{const on=S.stamps.find(y=>y.k===x.k);return `<button class="hk${on?'':' off'}" data-act="stamp" data-k="${x.k}">${stampSVG(x,!!on)}<b>${x.n}</b><span>${on?fdate(on.t):'offen'}</span></button>`}).join('')}</div></div>`;
+ if(bt==='samm')body=`${friendsRow()}${Object.keys(S.fuku||{}).length?`<div><h2>Glückstüten</h2><div class="row" style="margin-top:10px">${Object.values(S.fuku).map(r=>`<button class="chip2" data-act="fukuShow" data-v="${r.y}">${r.y}: ${OMI[r.k][0]} ${OMI[r.k][2]}</button>`).join('')}</div></div>`:''}<div><h2>Hanko-Heft</h2><p class="soft small" style="margin:4px 0 12px">Stempel für deine Geduld. Tipp einen an, dann erkläre ich ihn.</p><div class="hanko">${STAMPS.map(x=>{const on=S.stamps.find(y=>y.k===x.k);return `<button class="hk${on?'':' off'}" data-act="stamp" data-k="${x.k}">${stampSVG(x,!!on)}<b>${x.n}</b><span>${on?fdate(on.t):'offen'}</span></button>`}).join('')}</div></div>`;
  return `<div class="top"><h1 class="title">Bilanz</h1></div>
 <div class="btabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-act="btab" data-v="${k}" aria-selected="${bt===k}">${l}</button>`).join('')}</div>
 <div class="stack" style="margin-top:16px">${body}</div>`}
@@ -958,7 +1032,7 @@ ${isK()?`<div class="panel"><h3>Wert einer Nuss</h3><div class="seg">${[1,2,5,10
 <div class="panel"><h3>Secondhand in der Nähe</h3><label class="fl" style="font-weight:400">Deine Stadt oder PLZ<input type="text" id="city" maxlength="40" value="${esc(S.set.city)}" placeholder="z. B. Karlsruhe"></label><p class="soft small">Dann zeige ich beim Gebrauchtkauf auch Läden und Sozialkaufhäuser auf der Karte.</p></div>
 <div class="panel"><h3>Preis in Arbeitsstunden</h3><label class="fl" style="font-weight:400">Netto-Stundenlohn in € (bleibt nur auf diesem Gerät)<input type="number" inputmode="decimal" min="0" step="0.5" id="wage" value="${S.set.wage||''}" placeholder="z. B. 22"></label><p class="soft small">Dann zeige ich bei jedem Wunsch, wie viele Stunden Arbeit er kostet.</p></div>
 <div class="panel"><h3>Erscheinungsbild</h3><div class="seg">${[['auto','Automatisch'],['light','Hell'],['dark','Dunkel']].map(([k,l])=>`<button data-act="theme" data-v="${k}" aria-pressed="${S.set.theme===k}">${l}</button>`).join('')}</div></div>
-<div class="panel"><h3>Zusammen mit Kruschtel-Kaizen</h3><p class="soft small">Kaizen bringt Kram raus, Gaman passt auf, was reinkommt. Fehlkäufe und alles, was bei „1 rein, 1 raus“ gehen soll, kommen am besten auf Kaizens Abgabe-Liste.</p><a class="btn line" href="https://jazzwalk.github.io/kruschtel-kaizen/" target="_blank" rel="noopener">Kruschtel-Kaizen öffnen</a></div>
+<div class="panel"><h3>Zusammen mit Kruschtel-Kaizen</h3><p class="soft small">Kaizen bringt Kram raus, Gaman passt auf, was reinkommt. Mit dem Nuss-Tausch schickst du Altes, Fehlkäufe und Geschenke, die nicht passen, unter „Neu da“ mit einem Tipp auf Kaizens Abgabe-Liste. Gibst du es dort ab, hakt Gaman es hier ab, wenn beide Apps im selben Browser laufen.</p><a class="btn line" href="https://jazzwalk.github.io/kruschtel-kaizen/" target="_blank" rel="noopener">Kruschtel-Kaizen öffnen</a></div>
 <div class="panel"><h3>Sicherung</h3><p class="soft small">Dein Spielstand ist nur in diesem Browser gespeichert. Kopiere ihn ab und zu als Sicherung.</p><button class="btn line" data-act="copyBak">Sicherung kopieren</button><textarea id="imp" placeholder="Sicherung hier einfügen …"></textarea><button class="btn line" data-act="imp">Sicherung laden</button></div>
 ${S.wishes.some(w=>w.sample)?'<button class="btn line" data-act="samplesOff">Beispiele entfernen</button>':''}
 <button class="btn text" data-act="reset">Alles neu starten</button></div>`}
@@ -1038,6 +1112,7 @@ function decHTML(){const w=W(D.id);
  const alt=D.step==='alt';
  return shead(alt?'Gebraucht oder geliehen':'Willkommen, '+esc(w.name))+`<p class="soft">${alt?'Gute Wahl. Die Differenz zum Neupreis zählt als gespart.':'Damit\'s kein Kruschtel wird: fester Platz, und dafür darf was gehen.'}</p>
 ${alt?`<div class="fl">Wo finde ich's gebraucht oder zum Leihen?${usedLinks(w)}</div>`:budNote(effPrice(w))}
+${vAct().filter(v=>v.kind==='gutschein'&&v.rest>0).length?`<label class="fl">Mit Gutschein bezahlt?<select id="bv"><option value="">Nein</option>${vAct().filter(v=>v.kind==='gutschein'&&v.rest>0).map(v=>`<option value="${esc(v.id)}">${esc(v.name)} (noch ${eur(v.rest)})</option>`).join('')}</select></label>`:''}
 <label class="fl">Was hast du bezahlt (€)?<input type="text" inputmode="decimal" id="paid" value="${alt?'':esc(w.price)}" placeholder="${alt?'z. B. 0 bei geliehen':''}"></label>
 <label class="fl">Wo wohnt es?<input type="text" id="home" maxlength="60" value="${esc(w.place)}" placeholder="z. B. Regal im Flur"></label>
 <label class="fl">1 rein, 1 raus: Was geht dafür?<input type="text" id="out" maxlength="60" placeholder="z. B. die alten Kopfhörer"></label>
@@ -1116,7 +1191,7 @@ const A={
  sparAdd:b=>{const w=W(b.dataset.id),a=num($('#spa').value);if(!a){toast('Wie viel denn?');return}w.saved=(+w.saved||0)+a;save();closeSheet();render();cheer('Yatta! やった！',`${eur(a)} im Säckchen für „${w.name}“. Jetzt sind's ${eur(w.saved)} von ${eur(w.price)}.`);checkStamps()},
  wait7:b=>{const w=W(b.dataset.id);w.due=now()+7*DAY;save();closeSheet();render();toast('Noch 7 Tage Gaman')},
  buySave:()=>{const w=W(D.id),alt=D.step==='alt',no=$('#noout').checked;
-  w.outcome=alt?'alt':'buy';w.paid=num($('#paid').value);w.home=$('#home').value.trim();w.out=no?'':$('#out').value.trim();w.outNone=no;w.outDone=false;w.decided=now();w.kk=D.kk;w.fromSaved=Math.min(w.paid,+w.saved||0);
+  w.outcome=alt?'alt':'buy';w.paid=num($('#paid').value);w.home=$('#home').value.trim();w.out=no?'':$('#out').value.trim();w.outNone=no;w.outDone=false;w.decided=now();w.kk=D.kk;w.fromSaved=Math.min(w.paid,+w.saved||0);{const bv=$('#bv'),v=bv&&bv.value?VO(bv.value):null;if(v){const a=Math.min(v.rest,Math.max(0,w.paid-w.fromSaved));v.rest=Math.round((v.rest-a)*100)/100;w.fromVoucher=a;if(v.rest<=0)v.done=true}}
   save();closeSheet();S.tab='neu';render();scrollTo(0,0);cheer(alt?'Kashikoi! 賢い':'Okaeri! おかえり',(alt?`Gebraucht geholt – ${eur(Math.max(0,w.price-w.paid))} gespart.`:'Willkommen daheim! Jetzt fehlen nur noch ein Platz und ein Ausgleich.')+(budgetInfo()?(budgetInfo().rest>=0?` Im Glas noch ${eur(budgetInfo().rest)}.`:` Damit bisch du ${eur(-budgetInfo().rest)} über dem Budget.`):''));checkStamps()},
  undo:b=>{const w=W(b.dataset.id);Object.assign(w,{fromSaved:0,outcome:null,paid:null,home:'',out:'',outNone:false,outDone:false,review:null,decided:null});save();closeSheet();render();toast('Wieder eingegraben')},
  del:b=>sheet(shead('Wirklich löschen?')+`<p class="soft">Der Wunsch verschwindet ganz und zählt in keiner Bilanz.</p><button class="btn" data-act="delGo" data-id="${esc(b.dataset.id)}">Löschen</button><button class="btn text" data-act="close">Abbrechen</button>`),
@@ -1125,7 +1200,7 @@ const A={
  rev:b=>{const w=W(b.dataset.id);w.review={v:b.dataset.v,t:now()};save();render();toast(b.dataset.v==='hit'?'Gut gewählt!':'Passiert. Jetzt weißt du\'s fürs nächste Mal.');checkStamps()},
  outDone:b=>{const w=W(b.dataset.id);w.outDone=!w.outDone;save();render();if(w.outDone)toast('Furt demit! 1 rein, 1 raus');checkStamps()},
  editNeu:b=>neuEdit(b.dataset.id),
- neuSave:b=>{const w=W(b.dataset.id),no=$('#noout').checked,o=$('#out').value.trim();if(o!==w.out)w.outDone=false;w.home=$('#home').value.trim();w.out=no?'':o;w.outNone=no;save();closeSheet();render();checkStamps()},
+ neuSave:b=>{const w=W(b.dataset.id),no=$('#noout').checked,o=$('#out').value.trim();if(o!==w.out){w.outDone=false;if(w.kzo){w.kzo=null;w.kzn=(w.kzn||0)+1}}w.home=$('#home').value.trim();w.out=no?'':o;w.outNone=no;save();closeSheet();render();checkStamps()},
  list:()=>{const g=S.wishes.filter(w=>w.gift&&!w.outcome);const txt='Mein Wunschzettel:\n'+g.map(w=>`– ${w.name}${w.price?' (ca. '+eur(w.price)+')':''}`).join('\n');
   sheet(shead('Wunschzettel')+`<p class="soft">Hier stehen die Wünsche mit Häkchen bei „Darf auf den Wunschzettel“. Geschenkt ist schön, aber auch Geschenke brauchen einen Platz.</p>${g.length?`<ul class="wl">${g.map(w=>`<li class="wrow" style="cursor:default"><span class="ring">${ring(w)}</span><span><b>${esc(w.name)}</b><small>${eur(w.price)}</small></span><span></span></li>`).join('')}</ul><textarea id="wz" readonly>${esc(txt)}</textarea><button class="btn" data-act="copyList">Text kopieren</button>`:'<p class="empty">Noch kein Wunsch markiert. Das geht beim Eingraben.</p>'}`)},
  copyList:()=>{const t=$('#wz').value;navigator.clipboard.writeText(t).then(()=>toast('Kopiert')).catch(()=>{$('#wz').select();toast('Markiert – jetzt kopieren')})},
@@ -1194,7 +1269,32 @@ ${isK()?kkSeg(F.kk,'f'):''}
  btab:b=>{S.btab=b.dataset.v;save();render()},
  tabB:b=>{S.btab=b.dataset.v;S.tab='bilanz';save();render();scrollTo(0,0)},
  guide:()=>sheet(guideHTML()),
+ kz:b=>{const w=W(b.dataset.id),k=b.dataset.k,it=kzItem(w,k);let da=false;try{da=!!localStorage.getItem('leerraum-v1')}catch(e){}
+  if(da){const x=kzBox();if(!x.in.some(y=>y.id===it.id))x.in.push(it);try{localStorage.setItem(TKEY,JSON.stringify(x))}catch(e){}w['kz'+k]='s';save();render();toast('Liegt jetzt auf Kaizens Abgabe-Liste');return}
+  sheet(shead('Zu Kaizen schicken')+`<p class="soft">„${esc(it.t)}“ kommt auf die Abgabe-Liste in Kruschtel-Kaizen, der Ausmist-App.</p><a class="btn k" data-act="kzGo" data-k="${k}" data-id="${esc(w.id)}" href="${kzLink(it)}" target="_blank" rel="noopener">In Kaizen öffnen</a><button class="btn line" data-act="kzCopy" data-k="${k}" data-id="${esc(w.id)}">Link kopieren</button><p class="soft small">Kaizen liegt auf dem iPhone-Home-Bildschirm? Dann Link kopieren und dort unter Mehr → Geräte und Sicherung → „Einfügen“ einfügen. Abgegebenes hakst du hier dann selbst ab.</p>`)},
+ kzGo:b=>{const w=W(b.dataset.id);w['kz'+b.dataset.k]='l';save();setTimeout(()=>{closeSheet();render()},300)},
+ kzCopy:b=>{const w=W(b.dataset.id),l=kzLink(kzItem(w,b.dataset.k)),ok=()=>{w['kz'+b.dataset.k]='l';save();closeSheet();render();toast('Link kopiert. Jetzt in Kaizen einfügen')},no=()=>{sb().innerHTML=shead('Link kopieren')+`<p class="soft">Alles markieren und kopieren, dann in Kaizen einfügen.</p><textarea readonly rows="4" style="width:100%">${esc(l)}</textarea><button class="btn text" data-act="close">Fertig</button>`};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(l).then(ok,no):no()},
  quickScan:()=>{A.quick();const f=$('#scanf');if(f)try{f.click()}catch(e){}},
+ giftForm:()=>sheet(giftFormHTML()),
+ giftLater:()=>{S.giftHint=giftKey();save();render()},
+ giftSave:()=>{const n=$('#gn').value.trim();if(!n){toast('Was isch\'s denn?');return}const t=now(),no=$('#gno').checked;
+  S.wishes.push(mk({name:n,price:0,paid:0,cat:F.cat,why:'anlass',urge:3,created:t,due:t,outcome:'gift',decided:t,from:$('#gf').value.trim(),home:$('#gh').value.trim(),out:no?'':$('#go').value.trim(),outNone:no}));
+  save();closeSheet();S.tab='neu';render();scrollTo(0,0);cheer('Arigatō! ありがとう',`„${n}“ isch eingezogen.${no?'':' Und was dafür gehen darf, kommt am besten zu Kaizen.'}`);checkStamps()},
+ vForm:()=>sheet(vFormHTML()),
+ vk:b=>{F.vk=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const g=F.vk==='geld';$('#vnl').textContent=g?'Von wem?':'Für welchen Laden?';$('#vn').placeholder=g?'z. B. Tante Erika':'z. B. Buchhandlung';$('#vexp').hidden=g;const tv=$('#vtov');if(tv)tv.hidden=!g},
+ vNoDate:()=>{const y=new Date().getFullYear()+3;$('#vd').value=y+'-12-31';toast('31.12.'+y+' eingetragen')},
+ vSave:()=>{const n=$('#vn').value.trim(),v=num($('#vv').value);if(!n||!v){toast('Name und Wert, bitte');return}const g=F.vk==='geld',t=now();
+  if(g&&$('#vvault')&&$('#vvault').checked){S.vaultX.push({a:v,t,n:'Geldgeschenk: '+n});save();closeSheet();render();cheer('Yatta! やった！',`${eur(v)} von ${n} liegen jetzt im Wintervorrat.`);checkStamps();return}
+  S.vouchers.push({id:'v'+t.toString(36),kind:F.vk,name:n,value:v,rest:v,exp:g?null:dateVal($('#vd').value),t,done:false});save();closeSheet();S.tab='neu';render();toast(g?'Geldgeschenk eingetragen':'Gutschein eingetragen – ich pass aufs Datum auf')},
+ vOpen:b=>sheet(vOpenHTML(VO(b.dataset.id))),
+ vUse:b=>{const v=VO(b.dataset.id),a=num($('#vua').value);if(!a){toast('Wie viel denn?');return}v.rest=Math.max(0,Math.round((v.rest-a)*100)/100);if(!v.rest)v.done=true;save();closeSheet();render();toast(v.done?'Ganz eingelöst':`Noch ${eur(v.rest)} übrig`)},
+ vDone:b=>{VO(b.dataset.id).done=true;save();closeSheet();render();toast('Erledigt')},
+ vVault:b=>{const v=VO(b.dataset.id);S.vaultX.push({a:v.rest,t:now(),n:'Geldgeschenk: '+v.name});v.done=true;save();closeSheet();render();cheer('Yatta! やった！',`${eur(v.rest)} liegen jetzt im Wintervorrat.`);checkStamps()},
+ vDel:b=>{S.vouchers=S.vouchers.filter(v=>v.id!==b.dataset.id);save();closeSheet();render();toast('Gelöscht')},
+ vWish:()=>{closeSheet();A.add()},
+ fukuOpen:()=>{const y=new Date().getFullYear();S.fuku=S.fuku||{};if(!S.fuku[y])S.fuku[y]={y,k:Math.floor(Math.random()*OMI.length),tip:Math.floor(Math.random()*FTIP.length),t:now()};save();sheet(fukuHTML(S.fuku[y],true));setTimeout(leaves,1300);render()},
+ fukuShow:b=>sheet(fukuHTML(S.fuku[b.dataset.v],false)),
  resetGo:()=>{S=blank();save();closeSheet();render();scrollTo(0,0)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=A[b.dataset.act];if(a){if(b.tagName!=='A')e.preventDefault();a(b)}});
@@ -1203,7 +1303,8 @@ document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&F){F[f]=e
  if(e.target.id==='wage'){S.set.wage=num(e.target.value);save()}if(e.target.id==='city'){S.set.city=e.target.value;save()}});
 document.addEventListener('change',e=>{if(e.target.id==='scanf'){onScan(e.target.files[0]);e.target.value=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('wzin')){e.preventDefault();A.wzNext();return}if(e.key==='Escape'&&$('.tour')){tourEnd();return}if(e.key==='Escape')closeSheet()});
-render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kzSync()});addEventListener('storage',e=>{if(e.key===TKEY)kzSync()});
+render();setTimeout(kzSync,400);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
